@@ -112,7 +112,11 @@ function Target({ m, className }: { m: Model; className?: string }) {
   const remaining = m.result.ipCredits + m.result.need + retaking;
   const [credits, setCredits] = useState<number | null>(null);
   const cr = credits ?? remaining;
-  const sol = solveTarget(adj.qp - replaced.pts + fQp, stats.att - replaced.att + fAtt, Math.max(0, cr - (credits === null ? fAtt : 0)), target);
+  // `cr` counts a registered retake's credits (as "Reset to" does). Once its grade is picked those credits sit in the base,
+  // so the average is solved over the rest, typed in or not.
+  const other = Math.max(0, cr - fAtt);
+  const overLabel = fAtt ? `the other ${other}` : `${other}`;
+  const sol = solveTarget(adj.qp - replaced.pts + fQp, stats.att - replaced.att + fAtt, other, target);
   const pos = (v: number) => `${(Math.min(4, Math.max(0, v)) / 4) * 100}%`;
   const hasRetakes = all.some((o) => picks[o.code]);
   const still = useReducedMotion();
@@ -137,13 +141,13 @@ function Target({ m, className }: { m: Model; className?: string }) {
 
         <div className="mt-6 rounded-[16px] bg-surface-2 px-5 pb-5 pt-4">
           <div className="min-h-[76px]">
-            {cr === 0 ? (
+            {other === 0 ? (
               <p className="pt-2 text-md">With nothing left to grade, CGPA stays at <span className="tnum font-medium">{num(sol.required)}</span>.</p>
             ) : sol.already ? (
               <p className="pt-2 text-md">You finish at <span className="tnum font-medium">{num(target)}</span> or above whatever you score.</p>
             ) : sol.reachable ? (
               <>
-                <p className="text-sm text-fg-3">Average needed over {cr} credits</p>
+                <p className="text-sm text-fg-3">Average needed over {overLabel} credits</p>
                 <div className="mt-2 flex items-baseline gap-3">
                   <motion.span
                     key={sol.required.toFixed(2)}
@@ -160,11 +164,11 @@ function Target({ m, className }: { m: Model; className?: string }) {
             ) : (
               <>
                 <p className="text-sm text-bad">Out of reach</p>
-                <p className="mt-2 text-md">Straight A's over {cr} credits reach <span className="tnum font-medium">{num(sol.maxPossible)}</span>.</p>
+                <p className="mt-2 text-md">Straight A's over {overLabel} credits reach <span className="tnum font-medium">{num(sol.maxPossible)}</span>.</p>
               </>
             )}
           </div>
-          {cr > 0 ? (
+          {other > 0 ? (
             <div className="mt-5">
               {/* The CGPA you end on: anywhere from all F to all A over those credits. The tick is the target. */}
               <div className="mb-2.5 flex justify-between text-2xs text-fg-3">
