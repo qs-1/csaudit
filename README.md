@@ -16,13 +16,15 @@ The transcript stays in the browser. It's never uploaded, and it's forgotten whe
 - **Planner**: search every section offered next term, see clashes as you pick, and check your credit load.
 - **Suggested timetables**: set your start and finish times and days off. Keep sections you like, mark courses you'd only take if they fit, and pick a credit range. If nothing fits, it tells you why.
 - **Share and export**: send a timetable as a link, add it to your calendar (.ics), or save it as an image.
-- **GPA**: term-by-term history, the grades you'd need for a target CGPA, and what retakes would do.
+- **GPA**: term-by-term history, the grades you'd need for a target CGPA, what retakes would do, and where this term's expected grades leave your CGPA.
 - **Seat alerts**: watch a full section and get a notification when a seat opens, usually within two minutes. Watch a whole course to hear when a new section is added. Counts are checked every minute. Works without a transcript.
 - **Transcript**: every course it read with its instructor, checked against the transcript's own totals, and editable.
 
 ![Planner](.github/screenshots/planner.png)
 
-![Suggested timetables](.github/screenshots/suggest.png)
+![Suggested timetables: add courses, find timetables, compare options and use one](.github/screenshots/suggest.gif)
+
+![GPA: pick expected grades for this term and see the term GPA and CGPA move](.github/screenshots/gpa.gif)
 
 <p align="center">
   <img src=".github/screenshots/phone-overview.png" width="200" alt="Overview on a phone">
