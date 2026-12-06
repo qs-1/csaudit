@@ -588,6 +588,16 @@ describe('gpa', () => {
     expect(spring!.cgpa).toBeCloseTo((s.qp + 12 + 9) / (s.att + 6), 9);
     expect(spring!.cgpa).toBeCloseTo(projectTerm(s, cs, { 'COMP 311': 'A', 'COMP 421': 'B' }).cgpa, 9);
   });
+  it('retakes go on top of the grades picked for the terms in progress', () => {
+    const rows = t.rows.map((r) => (r.code === 'CSCS 203' ? { ...r, grade: 'D', pts: 3 } : r));
+    const s = stats(rows, cat);
+    const cs = termCourses(rows, audit({ rows }, cat, DEFAULT_ASSUMPTIONS), cat);
+    const picks = { 'COMP 311': 'A', 'CSCS 203': 'A' };
+    const last = projectTerms(s, cs, picks).at(-1)!;
+    const opts = retakeOptions(rows, cat);
+    expect(opts.map((o) => o.code)).toEqual(['CSCS 203']);
+    expect(applyRetakes(last, opts, picks).cgpa).toBeCloseTo((s.qp + 12 + 12 - 3) / (s.att + 3), 9);
+  });
   it('names the grade an average needs', () => {
     expect(gradeHint(3.2)).toBe('B+ or better');
     expect(gradeHint(3.7)).toBe('A- or better');

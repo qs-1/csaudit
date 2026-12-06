@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { ScreenHeader } from '@/app/Shell';
-import { applyRetakes, GP, GRADES, gradeHint, projectTerms, replacedByIp, retakeOptions, shortTerm, solveTarget, termCourses, termLabel, type TermCourse, type TermProjection, type TermStep } from '@/engine';
+import { applyRetakes, GP, GRADES, gradeHint, projectTerms, replacedByIp, retakeOptions, shortTerm, solveTarget, termCourses, termLabel, type Stats, type TermCourse, type TermProjection, type TermStep } from '@/engine';
 import { cn, num, signed } from '@/lib/utils';
 import { useModel, type Model } from '@/state/model';
 import { actions, useStore } from '@/state/store';
@@ -33,7 +33,7 @@ export function Gpa() {
         <History m={m} t={t} className="lg:col-span-7" />
         <Target m={m} t={t} className="lg:col-span-5" />
         {t.terms.map((step, i) => <ThisTerm key={step.term} m={m} t={t} step={step} next={i > 0} className="lg:col-span-12" />)}
-        <Retakes m={m} className="lg:col-span-12" />
+        <Retakes m={m} t={t} className="lg:col-span-12" />
       </div>
     </>
   );
@@ -302,9 +302,11 @@ function TermRow({ c, pick }: { c: TermCourse; pick: string | undefined }) {
 
 const RETAKE_GRADES = ['C', 'C+', 'B-', 'B', 'B+', 'A-', 'A'];
 
-function Retakes({ m, className }: { m: Model; className?: string }) {
+function Retakes({ m, t, className }: { m: Model; t: ThisTermState; className?: string }) {
   const picks = useStore((s) => s.retakes);
-  const stats = m.result.stats;
+  // Retakes go on top of the grades picked for the terms in progress: the CGPA after the last of them.
+  const termPicked = t.terms.some((x) => x.picked);
+  const stats: Stats = t.terms[t.terms.length - 1] ?? m.result.stats;
   // A retake already registered is graded in This term.
   const opts = retakeOptions(m.transcript.rows, m.catalog).filter((o) => !o.ipTerm);
   const adj = applyRetakes(stats, opts, picks);
@@ -313,7 +315,7 @@ function Retakes({ m, className }: { m: Model; className?: string }) {
     <Card className={cn('pb-3', className)}>
       <CardHead
         title="Retakes"
-        sub={opts.length ? 'A C- or lower can be retaken. The new grade replaces the old one.' : undefined}
+        sub={opts.length ? `A C- or lower can be retaken. The new grade replaces the old one${termPicked ? ', on top of the grades you picked above' : ''}.` : undefined}
         action={any ? (
           <div className="text-right">
             <p className="tnum text-[22px] font-medium leading-7">{num(adj.cgpa)}</p>
