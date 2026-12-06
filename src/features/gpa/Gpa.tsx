@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { ScreenHeader } from '@/app/Shell';
-import { applyRetakes, GP, GRADES, gradeHint, projectTerm, replacedByIp, retakeOptions, shortTerm, solveTarget, termCourses, termLabel, type TermCourse, type TermProjection } from '@/engine';
+import { applyRetakes, GP, GRADES, gradeHint, projectTerms, replacedByIp, retakeOptions, shortTerm, solveTarget, termCourses, termLabel, type TermCourse, type TermProjection, type TermStep } from '@/engine';
 import { cn, num, signed } from '@/lib/utils';
 import { useModel, type Model } from '@/state/model';
 import { actions, useStore } from '@/state/store';
@@ -11,13 +11,15 @@ import { Slider, Stepper } from '@/ui/controls';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** This term's courses and what the picked grades would make of the CGPA. Picks share the store with retakes. */
+/**
+ * The courses in progress, by term (the current one and the next, once registered), and what the picked grades would
+ * make of the CGPA. Picks share the store with retakes.
+ */
 function useThisTerm(m: Model | null) {
   const picks = useStore((s) => s.retakes);
   const courses = useMemo(() => (m ? termCourses(m.transcript.rows, m.result, m.catalog) : []), [m]);
-  const term = useMemo(() => m?.transcript.rows.find((r) => r.ip && !r.rep && r.code)?.term ?? null, [m]);
-  const proj = m ? projectTerm(m.result.stats, courses, picks) : null;
-  return { courses, term, picks, proj };
+  const terms = m ? projectTerms(m.result.stats, courses.filter((c) => c.term), picks) : [];
+  return { courses, terms, picks };
 }
 
 export function Gpa() {
@@ -30,7 +32,7 @@ export function Gpa() {
       <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-12 lg:items-start">
         <History m={m} t={t} className="lg:col-span-7" />
         <Target m={m} t={t} className="lg:col-span-5" />
-        {t.courses.length && t.term ? <ThisTerm m={m} t={t} term={t.term} className="lg:col-span-12" /> : null}
+        {t.terms.map((step, i) => <ThisTerm key={step.term} m={m} t={t} step={step} next={i > 0} className="lg:col-span-12" />)}
         <Retakes m={m} className="lg:col-span-12" />
       </div>
     </>
@@ -43,17 +45,17 @@ type ThisTermState = ReturnType<typeof useThisTerm>;
 
 function History({ m, t, className }: { m: Model; t: ThisTermState; className?: string }) {
   const s = m.result.stats;
-  // With grades picked for this term, the line ends on a dashed point: where the CGPA would land.
-  const ghost = t.proj && t.proj.picked && t.term && !m.series.some((p) => p.term === t.term)
-    ? { term: t.term, gpa: t.proj.termGpa, cgpa: t.proj.cgpa, credits: t.proj.credits, att: t.proj.credits }
-    : null;
-  const pts = ghost ? [...m.series, ghost] : m.series;
+  // With grades picked for a term in progress, the line goes on dotted: where the CGPA would land after each term.
+  const ghosts = t.terms
+    .filter((x) => x.picked && !m.series.some((p) => p.term === x.term))
+    .map((x) => ({ term: x.term, gpa: x.termGpa, cgpa: x.cgpa, credits: x.credits, att: x.credits }));
   const real = m.series;
+  const pts = [...real, ...ghosts];
   const [active, setActive] = useState<number | null>(null);
   const best = real.reduce((a, p) => (p.gpa > (a?.gpa ?? -1) ? p : a), real[0]);
   const first = real[0];
   const a = active !== null ? pts[active] : null;
-  const aGhost = !!ghost && active === pts.length - 1;
+  const aGhost = active !== null && active >= real.length;
   const lo = Math.min(m.catalog.minCgpa, ...pts.map((p) => Math.min(p.cgpa, p.gpa))) - 0.2;
   const below = s.att > 0 && s.cgpa < m.catalog.minCgpa;
 
@@ -88,7 +90,7 @@ function History({ m, t, className }: { m: Model; t: ThisTermState; className?: 
             max={4}
             guide={m.catalog.minCgpa}
             onActive={setActive}
-            points={pts.map((p) => ({ label: shortTerm(p.term), value: p.cgpa, bar: p.gpa, ghost: p === ghost }))}
+            points={pts.map((p, i) => ({ label: shortTerm(p.term), value: p.cgpa, bar: p.gpa, ghost: i >= real.length }))}
           />
         ) : <p className="py-10 text-center text-sm text-fg-3">No graded terms yet</p>}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-fg-3">
@@ -96,7 +98,7 @@ function History({ m, t, className }: { m: Model; t: ThisTermState; className?: 
           <span className="inline-flex items-center gap-2"><span className="h-[2px] w-3.5 rounded-full bg-doing-ink" />Down</span>
           <span className="inline-flex items-center gap-2"><span className="h-2.5 w-1.5 rounded-[2px] bg-done/50" />Term</span>
           <span className="inline-flex items-center gap-2"><span className="w-3.5 border-t border-dashed border-fg-3" />Min</span>
-          {ghost ? <span className="inline-flex items-center gap-2"><span className="w-3.5 border-t-2 border-dotted border-fg-3" />With your picks</span> : null}
+          {ghosts.length ? <span className="inline-flex items-center gap-2"><span className="w-3.5 border-t-2 border-dotted border-fg-3" />With your picks</span> : null}
         </div>
       </div>
     </Card>
@@ -120,7 +122,7 @@ function Target({ m, t, className }: { m: Model; t: ThisTermState; className?: s
   const stats = m.result.stats;
   const target = useStore((s) => s.target) ?? Math.min(4, Math.max(2, Math.ceil((stats.cgpa + 0.05) * 10) / 10));
   const all = retakeOptions(m.transcript.rows, m.catalog);
-  // New retakes change the base. A grade picked for a course this term (a registered retake too) is fixed below.
+  // New retakes change the base. A grade picked for a course in progress (a registered retake too) is fixed below.
   const opts = all.filter((o) => !o.ipTerm);
   const fixed = t.courses.filter((c) => c.credits > 0 && picks[c.code]! in GP);
   const fAtt = fixed.reduce((a, c) => a + c.credits, 0);
@@ -139,7 +141,8 @@ function Target({ m, t, className }: { m: Model; t: ThisTermState; className?: s
   const sol = solveTarget(adj.qp - replaced.pts + fQp, stats.att - replaced.att + fAtt, other, target);
   const pos = (v: number) => `${(Math.min(4, Math.max(0, v)) / 4) * 100}%`;
   const hasRetakes = opts.some((o) => picks[o.code]);
-  const sub = hasRetakes && fixed.length ? 'Includes your retakes and this term’s picks' : hasRetakes ? 'Includes your retakes' : fixed.length ? 'Includes this term’s picks' : 'What it takes to finish where you want';
+  const picksFor = t.terms.length > 1 ? 'the grades you picked' : 'this term’s picks';
+  const sub = hasRetakes && fixed.length ? `Includes your retakes and ${picksFor}` : hasRetakes ? 'Includes your retakes' : fixed.length ? `Includes ${picksFor}` : 'What it takes to finish where you want';
   const still = useReducedMotion();
 
   return (
@@ -224,19 +227,20 @@ function Target({ m, t, className }: { m: Model; t: ThisTermState; className?: s
 
 /* ---------- This term: pick the grade you expect in each course, see the GPA it makes ---------- */
 
-function ThisTerm({ m, t, term, className }: { m: Model; t: ThisTermState; term: string; className?: string }) {
+/** One card per term in progress: the current term, then the next once registered. The next term's CGPA counts this term's picks. */
+function ThisTerm({ m, t, step, next, className }: { m: Model; t: ThisTermState; step: TermStep; next: boolean; className?: string }) {
   const s = m.result.stats;
-  const p = t.proj!;
-  const clear = () => t.courses.forEach((c) => actions.retake(c.code, undefined));
+  const label = termLabel(step.term);
+  const clear = () => step.courses.forEach((c) => actions.retake(c.code, undefined));
   return (
     <Card className={cn('pb-3', className)}>
       <CardHead
-        title="This term"
-        sub={p.picked ? <>{termLabel(term)} · <button type="button" onClick={clear} className="underline decoration-line underline-offset-4 hover:text-fg">Clear</button></> : `${termLabel(term)}. Pick the grade you expect in each course.`}
-        action={p.picked ? <Projected s={s} p={p} /> : undefined}
+        title={next ? 'Next term' : 'This term'}
+        sub={step.picked ? <>{label} · <button type="button" onClick={clear} className="underline decoration-line underline-offset-4 hover:text-fg">Clear</button></> : `${label}. Pick the grade you expect in each course.`}
+        action={step.picked ? <Projected s={s} p={step} /> : undefined}
       />
       <ul className="mt-4">
-        {t.courses.map((c) => <TermRow key={c.code} c={c} pick={t.picks[c.code]} />)}
+        {step.courses.map((c) => <TermRow key={c.code} c={c} pick={t.picks[c.code]} />)}
       </ul>
     </Card>
   );

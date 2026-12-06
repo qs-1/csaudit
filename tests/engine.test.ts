@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import catalog from '../src/data/programs/cs-2023-24.json';
 import catalog26 from '../src/data/programs/cs-2026-27.json';
 import { audit, creditChanges, matchSlots } from '../src/engine/audit';
-import { applyRetakes, gradeHint, projectTerm, replacedByIp, retakeOptions, solveTarget, stats, termCourses, termSeries } from '../src/engine/gpa';
+import { applyRetakes, gradeHint, projectTerm, projectTerms, replacedByIp, retakeOptions, solveTarget, stats, termCourses, termSeries } from '../src/engine/gpa';
 import { isScheduleTranscript, linesFromItems, markdownTable, parseTranscript, selfCheck, tableText } from '../src/engine/parse';
 import { autofill, clash, coverage, explainNone, groupByCourse, isLabSection, labCourses, loadOf, roleContext, unfit, zoneFor } from '../src/engine/plan';
 import { notices } from '../src/engine/notices';
@@ -573,6 +573,20 @@ describe('gpa', () => {
     expect(de.old?.grade).toBe('C');
     expect(projectTerm(s, cs, {}).cgpa).toBeCloseTo(s.cgpa, 9);
     expect(projectTerm(s, cs, { 'CSCS 203': 'A' }).cgpa).toBeCloseTo((s.qp - de.old!.pts + 4 * de.credits) / (s.att - de.old!.att + de.credits), 9);
+  });
+  it('keeps two terms in progress apart, and the second term counts the picks before it', () => {
+    const rows = [...t.rows, { term: '2027 Spring', code: 'COMP 421', title: 'Information Security', lab: false, ip: true, grade: '', rep: false, att: 0, ern: 0, pts: 0 }];
+    const s = stats(rows, cat);
+    const cs = termCourses(rows, audit({ rows }, cat, DEFAULT_ASSUMPTIONS), cat);
+    expect(cs.find((c) => c.code === 'COMP 421')?.term).toBe('2027 Spring');
+    const none = projectTerms(s, cs, {});
+    expect(none.map((x) => [x.term, x.courses.map((c) => c.code)])).toEqual([['2026 Fall', ['COMP 311', 'COMP 401', 'COMP 497A']], ['2027 Spring', ['COMP 421']]]);
+    const [fall, spring] = projectTerms(s, cs, { 'COMP 311': 'A', 'COMP 421': 'B' });
+    expect(fall!.termGpa).toBeCloseTo(4, 9);
+    expect(fall!.cgpa).toBeCloseTo((s.qp + 12) / (s.att + 3), 9);
+    expect(spring!.termGpa).toBeCloseTo(3, 9);
+    expect(spring!.cgpa).toBeCloseTo((s.qp + 12 + 9) / (s.att + 6), 9);
+    expect(spring!.cgpa).toBeCloseTo(projectTerm(s, cs, { 'COMP 311': 'A', 'COMP 421': 'B' }).cgpa, 9);
   });
   it('names the grade an average needs', () => {
     expect(gradeHint(3.2)).toBe('B+ or better');

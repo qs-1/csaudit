@@ -132,8 +132,8 @@ export function solveTarget(qp: number, att: number, credits: number, target: nu
   };
 }
 
-/** A course being taken now, with its credits. `old` is the grade it replaces when it's a retake. */
-export interface TermCourse { code: string; title: string; credits: number; major: boolean; old?: { grade: string; att: number; pts: number } }
+/** A course being taken now or already registered for, with its credits and term. `old` is the grade it replaces when it's a retake. */
+export interface TermCourse { code: string; title: string; credits: number; major: boolean; term: string; old?: { grade: string; att: number; pts: number } }
 
 /**
  * The courses in progress, from the audit's own lists (so credits match the checklist), each with the graded
@@ -144,7 +144,8 @@ export function termCourses(rows: Row[], r: Pick<Result, 'lines' | 'extra' | 're
   const add = (code: string, title: string, credits: number) => {
     if (!code || out.has(code)) return;
     const old = rows.find((x) => x.code === code && !x.ip && !x.rep && x.grade in GP && x.att > 0);
-    out.set(code, { code, title, credits, major: isMajor(code, cat), ...(old ? { old: { grade: old.grade, att: old.att, pts: old.pts } } : {}) });
+    const term = rows.find((x) => x.code === code && x.ip)?.term ?? '';
+    out.set(code, { code, title, credits, major: isMajor(code, cat), term, ...(old ? { old: { grade: old.grade, att: old.att, pts: old.pts } } : {}) });
   };
   for (const l of r.lines) if (l.state === 'ip') add(l.code, l.title, l.credits);
   for (const e of r.extra) if (e.state === 'ip') add(e.code, e.title, e.credits);
@@ -152,7 +153,7 @@ export function termCourses(rows: Row[], r: Pick<Result, 'lines' | 'extra' | 're
   return [...out.values()].sort((a, b) => a.code.localeCompare(b.code));
 }
 
-export interface TermProjection { picked: number; credits: number; termGpa: number; cgpa: number; mgpa: number; att: number; qp: number }
+export interface TermProjection { picked: number; credits: number; termGpa: number; cgpa: number; mgpa: number; att: number; qp: number; matt: number; mqp: number }
 
 /** The CGPA if the picked grades come true. A course without a pick leaves things as they are (a retake keeps its old grade). */
 export function projectTerm(s: Stats, courses: TermCourse[], picks: Record<string, string | undefined>): TermProjection {
@@ -167,5 +168,24 @@ export function projectTerm(s: Stats, courses: TermCourse[], picks: Record<strin
     if (c.major) { mqp += dq; matt += da; }
     tqp += GP[g]! * c.credits; tcr += c.credits;
   }
-  return { picked, credits: tcr, termGpa: tcr ? tqp / tcr : 0, cgpa: att ? qp / att : 0, mgpa: matt ? mqp / matt : 0, att, qp };
+  return { picked, credits: tcr, termGpa: tcr ? tqp / tcr : 0, cgpa: att ? qp / att : 0, mgpa: matt ? mqp / matt : 0, att, qp, matt, mqp };
+}
+
+export interface TermStep extends TermProjection { term: string; courses: TermCourse[] }
+
+/**
+ * The courses grouped by term, oldest first, each with its own term GPA and the CGPA after it. A transcript can hold
+ * two terms in progress (the current one and the next, once registered), and each term's CGPA counts the picks before it.
+ */
+export function projectTerms(s: Stats, courses: TermCourse[], picks: Record<string, string | undefined>): TermStep[] {
+  const terms = sortTerms([...new Set(courses.map((c) => c.term))]);
+  const out: TermStep[] = [];
+  let base = s;
+  for (const term of terms) {
+    const these = courses.filter((c) => c.term === term);
+    const p = projectTerm(base, these, picks);
+    out.push({ ...p, term, courses: these });
+    base = { att: p.att, qp: p.qp, cgpa: p.cgpa, matt: p.matt, mqp: p.mqp, mgpa: p.mgpa };
+  }
+  return out;
 }
