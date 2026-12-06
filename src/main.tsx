@@ -38,13 +38,23 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.documentElement.classList.toggle('dark', dark);
 }
 
-// An update waits until the tab is in the background, then reloads there. Reloading the moment it finished
-// installing (a few seconds after opening the site following a deploy) flashed the page white mid-use.
+// An update waits until the tab has been in the background for a minute, then reloads there. Reloading the moment
+// it finished installing flashed the page white mid-use, and reloading the moment the page was hidden lost the PDF
+// picked on Android: the file picker hides the page, so the reload ran while the picker was open.
 if (import.meta.env.PROD) {
   const update = registerSW({
     immediate: true,
     onNeedRefresh() {
-      const apply = () => { if (document.visibilityState === 'hidden') { document.removeEventListener('visibilitychange', apply); void update(); } };
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const apply = () => {
+        clearTimeout(timer);
+        if (document.visibilityState !== 'hidden') return;
+        timer = setTimeout(() => {
+          if (document.visibilityState !== 'hidden') return;
+          document.removeEventListener('visibilitychange', apply);
+          void update();
+        }, 60_000);
+      };
       document.addEventListener('visibilitychange', apply);
       apply();
     },
