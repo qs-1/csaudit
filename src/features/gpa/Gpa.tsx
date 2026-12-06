@@ -261,6 +261,9 @@ function Projected({ s, p }: { s: { cgpa: number; att: number }; p: TermProjecti
   );
 }
 
+/** Low to high, as the retake grades run. */
+const TERM_GRADES = [...GRADES].reverse();
+
 function TermRow({ c, pick }: { c: TermCourse; pick: string | undefined }) {
   const counts = c.credits > 0;
   return (
@@ -274,7 +277,7 @@ function TermRow({ c, pick }: { c: TermCourse; pick: string | undefined }) {
       </div>
       {counts ? (
         <div className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 md:mx-0 md:px-0" role="radiogroup" aria-label={`Expected grade for ${c.code}`}>
-          {GRADES.map((g) => (
+          {TERM_GRADES.map((g) => (
             <button
               key={g}
               type="button"
