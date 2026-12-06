@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { ScreenHeader } from '@/app/Shell';
-import { GP, GRADES, parseTranscript, sortTerms, tableText, termLabel, type Row } from '@/engine';
+import { GP, GRADES, markdownTable, parseTranscript, sortTerms, termLabel, type Row } from '@/engine';
 import { cn, num } from '@/lib/utils';
 import { useModel, type Model } from '@/state/model';
 import { actions, regrade, useStore } from '@/state/store';
@@ -42,7 +42,7 @@ export function TranscriptScreen() {
   const terms = sortTerms([...new Set(rows.map((r) => r.term))]).reverse();
 
   const copy = () => {
-    navigator.clipboard.writeText(tableText(rows.map((r) => ({ ...r, instructor: who(r) })))).then(() => toast.success('Copied as a table'), () => toast.error('Copy failed'));
+    navigator.clipboard.writeText(markdownTable(rows.map((r) => ({ ...r, instructor: who(r) })))).then(() => toast.success('Copied as a table'), () => toast.error('Copy failed'));
   };
   // pdf-lib and the fonts only load when a PDF is asked for.
   const pdf = () => {

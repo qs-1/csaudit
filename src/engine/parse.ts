@@ -71,10 +71,33 @@ export function tableText(rows: Row[]): string {
   ].join('\n');
 }
 
+/**
+ * The same rows as a Markdown table, for "Copy as a table": it pastes as a table into notes, chats and docs that
+ * read Markdown. `parseTable` reads this back too.
+ */
+export function markdownTable(rows: Row[]): string {
+  const head = ['Term', 'Code', 'Title', 'Grade', 'Attempted', 'Earned', 'Points', 'Replaced', 'Section', 'Instructor'];
+  const right = new Set([4, 5, 6]); // the numbers
+  const cell = (v: string | number) => String(v).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  const line = (cells: (string | number)[]) => `| ${cells.map(cell).join(' | ')} |`;
+  return [
+    line(head),
+    `|${head.map((_, i) => (right.has(i) ? ' ---: ' : ' --- ')).join('|')}|`,
+    ...rows.map((r) => line([r.term, r.code, (r.lab ? '*' : '') + r.title, r.ip ? 'In progress' : r.grade, r.att, r.ern, r.pts, r.rep ? 'Yes' : '', r.sec ?? '', r.instructor ?? ''])),
+  ].join('\n');
+}
+
+/** A Markdown table row as the tab-separated line `TABLE_ROW` reads. Other lines pass through. */
+function fromMarkdown(line: string): string {
+  const t = line.trim();
+  if (!t.startsWith('|')) return t;
+  return t.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|')).join('\t').trim();
+}
+
 function parseTable(t: string): Transcript {
   const rows: Row[] = [];
   for (const line of t.split(/\r?\n/)) {
-    const m = line.trim().match(TABLE_ROW);
+    const m = fromMarkdown(line).match(TABLE_ROW);
     if (!m) continue;
     const ip = /^in progress$/i.test(m[6]!);
     const grade = ip ? '' : m[6]!.toUpperCase();
