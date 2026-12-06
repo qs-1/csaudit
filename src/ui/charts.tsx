@@ -46,7 +46,8 @@ export function useStepStroke(xs: number[], vals: number[]) {
 
 /* ---------- Trend: one ink line, term bars in the palette, a y axis in the gutter ---------- */
 
-export interface TrendPoint { label: string; value: number; bar?: number; detail?: string }
+/** `ghost`: not real yet (a projection). Only the last point can be one: it's drawn dotted, its bar faint. */
+export interface TrendPoint { label: string; value: number; bar?: number; detail?: string; ghost?: boolean }
 
 export function Trend({ points, min, max, guide, height = 180, format = (v: number) => v.toFixed(2), className, onActive }: {
   points: TrendPoint[];
@@ -70,7 +71,9 @@ export function Trend({ points, min, max, guide, height = 180, format = (v: numb
   const step = n <= 1 ? 0 : plotW / (n - 1);
   const x = (i: number) => gutter + (n <= 1 ? plotW / 2 : i * step);
   const y = (v: number) => padTop + h - ((Math.min(max, Math.max(min, v)) - min) / (max - min || 1)) * h;
-  const line = points.map((p, i) => `${i ? 'L' : 'M'} ${x(i)} ${y(p.value)}`).join(' ');
+  const ghost = n > 1 && !!points[n - 1]!.ghost;
+  const solid = ghost ? points.slice(0, -1) : points;
+  const line = solid.map((p, i) => `${i ? 'L' : 'M'} ${x(i)} ${y(p.value)}`).join(' ');
   const active = hover ?? selected ?? n - 1;
   const every = Math.max(1, Math.ceil(56 / Math.max(1, step))); // a 10px mono label is about 32px wide
   const showLabel = (i: number) => i === active || ((i === 0 || i === n - 1 || i % every === 0) && Math.abs(i - active) * step >= 40);
@@ -80,7 +83,7 @@ export function Trend({ points, min, max, guide, height = 180, format = (v: numb
   const barW = Math.min(14, Math.max(4, step * 0.35));
   const picked = hover ?? selected;
   const vals = points.map((p) => p.value);
-  const step$ = useStepStroke(points.map((_, i) => x(i)), vals);
+  const step$ = useStepStroke(solid.map((_, i) => x(i)), solid.map((p) => p.value));
   useEffect(() => { onActive?.(picked); }, [picked, onActive]);
 
   const pointAt = (clientX: number, el: HTMLElement) => {
@@ -122,13 +125,18 @@ export function Trend({ points, min, max, guide, height = 180, format = (v: numb
                 initial={still ? false : { y: padTop + h, height: 0 }}
                 animate={{ y: y(p.bar), height: Math.max(0, padTop + h - y(p.bar)) }}
                 transition={{ duration: 0.6, ease: EASE, delay: still ? 0 : i * 0.03 }}
-                className={cn('transition-[fill-opacity] duration-150 fill-done', i === active ? '[fill-opacity:0.85]' : '[fill-opacity:0.3]')}
+                strokeDasharray={p.ghost ? '2 3' : undefined}
+                className={cn('transition-[fill-opacity] duration-150 fill-done', p.ghost ? cn('stroke-done', i === active ? '[fill-opacity:0.35]' : '[fill-opacity:0.12]') : i === active ? '[fill-opacity:0.85]' : '[fill-opacity:0.3]')}
               />
             ) : null,
           )}
           <m.path d={line} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" stroke={step$.stroke} initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: EASE }} />
+          {ghost ? (
+            <line x1={x(n - 2)} y1={y(points[n - 2]!.value)} x2={x(n - 1)} y2={y(points[n - 1]!.value)} stroke={stepColor(vals, n - 1)} strokeWidth={2} strokeLinecap="round" strokeDasharray="0.5 5" />
+          ) : null}
           {ap && picked !== null ? <line x1={x(active)} x2={x(active)} y1={padTop} y2={padTop + h} className="stroke-fg/15" strokeWidth={1} /> : null}
-          {ap ? <circle cx={x(active)} cy={y(ap.value)} r={4} stroke={stepColor(vals, active)} style={{ fill: picked !== null ? 'rgb(var(--surface))' : stepColor(vals, active) }} strokeWidth={1.75} /> : null}
+          {ap ? <circle cx={x(active)} cy={y(ap.value)} r={4} stroke={stepColor(vals, active)} style={{ fill: picked !== null || ap.ghost ? 'rgb(var(--surface))' : stepColor(vals, active) }} strokeWidth={1.75} /> : null}
+          {ghost && active !== n - 1 ? <circle cx={x(n - 1)} cy={y(points[n - 1]!.value)} r={3.5} stroke={stepColor(vals, n - 1)} style={{ fill: 'rgb(var(--surface))' }} strokeWidth={1.5} /> : null}
           {points.map((p, i) => (
             <g
               key={`hit-${i}`}

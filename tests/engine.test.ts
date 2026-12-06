@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import catalog from '../src/data/programs/cs-2023-24.json';
 import catalog26 from '../src/data/programs/cs-2026-27.json';
 import { audit, creditChanges, matchSlots } from '../src/engine/audit';
-import { applyRetakes, gradeHint, replacedByIp, retakeOptions, solveTarget, stats, termSeries } from '../src/engine/gpa';
+import { applyRetakes, gradeHint, projectTerm, replacedByIp, retakeOptions, solveTarget, stats, termCourses, termSeries } from '../src/engine/gpa';
 import { isScheduleTranscript, linesFromItems, parseTranscript, selfCheck, tableText } from '../src/engine/parse';
 import { autofill, clash, coverage, explainNone, groupByCourse, isLabSection, labCourses, loadOf, roleContext, unfit, zoneFor } from '../src/engine/plan';
 import { notices } from '../src/engine/notices';
@@ -545,6 +545,31 @@ describe('gpa', () => {
     const old = t.rows.find((r) => r.code === 'CSCS 203' && !r.rep)!;
     expect(replacedByIp(rows)).toEqual({ att: old.att, pts: old.pts, codes: ['CSCS 203'] });
     expect(replacedByIp(t.rows).att).toBe(0);
+  });
+  it('lists the courses in progress with their credits', () => {
+    const r = audit(t, cat, DEFAULT_ASSUMPTIONS);
+    const cs = termCourses(t.rows, r, cat);
+    expect(cs.map((c) => c.code)).toEqual(['COMP 311', 'COMP 401', 'COMP 497A']);
+    expect(cs.reduce((a, c) => a + c.credits, 0)).toBe(r.ipCredits);
+    expect(cs.every((c) => !c.old)).toBe(true);
+  });
+  it('projects the CGPA from picked grades, and leaves it alone with none', () => {
+    const s = stats(t.rows, cat);
+    const cs = termCourses(t.rows, audit(t, cat, DEFAULT_ASSUMPTIONS), cat);
+    expect(projectTerm(s, cs, {}).cgpa).toBeCloseTo(s.cgpa, 9);
+    const p = projectTerm(s, cs, { 'COMP 311': 'A', 'COMP 401': 'B' });
+    expect(p.picked).toBe(2);
+    expect(p.termGpa).toBeCloseTo((4 * 3 + 3 * 1) / 4, 9);
+    expect(p.cgpa).toBeCloseTo((s.qp + 15) / (s.att + 4), 9);
+  });
+  it('a picked retake replaces its old grade; an unpicked one keeps it', () => {
+    const rows = [...t.rows, { term: '2026 Fall', code: 'CSCS 203', title: 'DE', lab: false, ip: true, grade: '', rep: false, att: 0, ern: 0, pts: 0 }];
+    const s = stats(rows, cat);
+    const cs = termCourses(rows, audit({ rows }, cat, DEFAULT_ASSUMPTIONS), cat);
+    const de = cs.find((c) => c.code === 'CSCS 203')!;
+    expect(de.old?.grade).toBe('C');
+    expect(projectTerm(s, cs, {}).cgpa).toBeCloseTo(s.cgpa, 9);
+    expect(projectTerm(s, cs, { 'CSCS 203': 'A' }).cgpa).toBeCloseTo((s.qp - de.old!.pts + 4 * de.credits) / (s.att - de.old!.att + de.credits), 9);
   });
   it('names the grade an average needs', () => {
     expect(gradeHint(3.2)).toBe('B+ or better');

@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ScreenHeader } from '@/app/Shell';
-import { applyRetakes, GP, gradeHint, replacedByIp, retakeOptions, shortTerm, solveTarget, termLabel } from '@/engine';
+import { applyRetakes, GP, GRADES, gradeHint, projectTerm, replacedByIp, retakeOptions, shortTerm, solveTarget, termCourses, termLabel, type TermCourse, type TermProjection } from '@/engine';
 import { cn, num, signed } from '@/lib/utils';
 import { useModel, type Model } from '@/state/model';
 import { actions, useStore } from '@/state/store';
@@ -11,15 +11,26 @@ import { Slider, Stepper } from '@/ui/controls';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** This term's courses and what the picked grades would make of the CGPA. Picks share the store with retakes. */
+function useThisTerm(m: Model | null) {
+  const picks = useStore((s) => s.retakes);
+  const courses = useMemo(() => (m ? termCourses(m.transcript.rows, m.result, m.catalog) : []), [m]);
+  const term = useMemo(() => m?.transcript.rows.find((r) => r.ip && !r.rep && r.code)?.term ?? null, [m]);
+  const proj = m ? projectTerm(m.result.stats, courses, picks) : null;
+  return { courses, term, picks, proj };
+}
+
 export function Gpa() {
   const m = useModel();
+  const t = useThisTerm(m);
   if (!m) return null;
   return (
     <>
       <ScreenHeader eyebrow={`${m.result.stats.att} graded credits`} title="GPA" />
       <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-12 lg:items-start">
-        <History m={m} className="lg:col-span-7" />
-        <Target m={m} className="lg:col-span-5" />
+        <History m={m} t={t} className="lg:col-span-7" />
+        <Target m={m} t={t} className="lg:col-span-5" />
+        {t.courses.length && t.term ? <ThisTerm m={m} t={t} term={t.term} className="lg:col-span-12" /> : null}
         <Retakes m={m} className="lg:col-span-12" />
       </div>
     </>
@@ -28,13 +39,21 @@ export function Gpa() {
 
 /* ---------- CGPA over time: the number, then the line ---------- */
 
-function History({ m, className }: { m: Model; className?: string }) {
+type ThisTermState = ReturnType<typeof useThisTerm>;
+
+function History({ m, t, className }: { m: Model; t: ThisTermState; className?: string }) {
   const s = m.result.stats;
-  const pts = m.series;
+  // With grades picked for this term, the line ends on a dashed point: where the CGPA would land.
+  const ghost = t.proj && t.proj.picked && t.term && !m.series.some((p) => p.term === t.term)
+    ? { term: t.term, gpa: t.proj.termGpa, cgpa: t.proj.cgpa, credits: t.proj.credits, att: t.proj.credits }
+    : null;
+  const pts = ghost ? [...m.series, ghost] : m.series;
+  const real = m.series;
   const [active, setActive] = useState<number | null>(null);
-  const best = pts.reduce((a, p) => (p.gpa > (a?.gpa ?? -1) ? p : a), pts[0]);
-  const first = pts[0];
+  const best = real.reduce((a, p) => (p.gpa > (a?.gpa ?? -1) ? p : a), real[0]);
+  const first = real[0];
   const a = active !== null ? pts[active] : null;
+  const aGhost = !!ghost && active === pts.length - 1;
   const lo = Math.min(m.catalog.minCgpa, ...pts.map((p) => Math.min(p.cgpa, p.gpa))) - 0.2;
   const below = s.att > 0 && s.cgpa < m.catalog.minCgpa;
 
@@ -42,14 +61,14 @@ function History({ m, className }: { m: Model; className?: string }) {
     <Card className={cn('px-5 pb-5 pt-6 md:px-7 md:pb-7 md:pt-7', className)}>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <p className="text-sm text-fg-3">{a ? termLabel(a.term) : 'Cumulative GPA'}</p>
+          <p className="text-sm text-fg-3">{a ? `${termLabel(a.term)}${aGhost ? ', with your picks' : ''}` : 'Cumulative GPA'}</p>
           <p className={cn('display tnum mt-2 text-[48px] leading-none md:text-[56px]', below && !a && 'text-bad')}>
             {a ? num(a.cgpa) : s.att ? num(s.cgpa) : '–'}
           </p>
           <p className="mt-2.5 h-5 text-sm text-fg-3">
             {a ? (
               <>Term <span className="tnum text-fg-2">{num(a.gpa)}</span> over {a.credits} cr</>
-            ) : first && pts.length > 1 ? (
+            ) : first && real.length > 1 ? (
               <><span className="tnum text-fg-2">{signed(s.cgpa - first.cgpa)}</span> since {termLabel(first.term)}</>
             ) : null}
           </p>
@@ -69,7 +88,7 @@ function History({ m, className }: { m: Model; className?: string }) {
             max={4}
             guide={m.catalog.minCgpa}
             onActive={setActive}
-            points={pts.map((p) => ({ label: shortTerm(p.term), value: p.cgpa, bar: p.gpa }))}
+            points={pts.map((p) => ({ label: shortTerm(p.term), value: p.cgpa, bar: p.gpa, ghost: p === ghost }))}
           />
         ) : <p className="py-10 text-center text-sm text-fg-3">No graded terms yet</p>}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-fg-3">
@@ -77,6 +96,7 @@ function History({ m, className }: { m: Model; className?: string }) {
           <span className="inline-flex items-center gap-2"><span className="h-[2px] w-3.5 rounded-full bg-doing-ink" />Down</span>
           <span className="inline-flex items-center gap-2"><span className="h-2.5 w-1.5 rounded-[2px] bg-done/50" />Term</span>
           <span className="inline-flex items-center gap-2"><span className="w-3.5 border-t border-dashed border-fg-3" />Min</span>
+          {ghost ? <span className="inline-flex items-center gap-2"><span className="w-3.5 border-t-2 border-dotted border-fg-3" />With your picks</span> : null}
         </div>
       </div>
     </Card>
@@ -95,16 +115,16 @@ function Fig({ label, value, sub, bad }: { label: string; value: string; sub?: s
 
 /* ---------- What it takes to finish at a given CGPA ---------- */
 
-function Target({ m, className }: { m: Model; className?: string }) {
+function Target({ m, t, className }: { m: Model; t: ThisTermState; className?: string }) {
   const picks = useStore((s) => s.retakes);
   const stats = m.result.stats;
   const target = useStore((s) => s.target) ?? Math.min(4, Math.max(2, Math.ceil((stats.cgpa + 0.05) * 10) / 10));
   const all = retakeOptions(m.transcript.rows, m.catalog);
-  // New retakes change the base. A retake already registered is a grade for credits still to be graded, so it is fixed below.
+  // New retakes change the base. A grade picked for a course this term (a registered retake too) is fixed below.
   const opts = all.filter((o) => !o.ipTerm);
-  const fixed = all.filter((o) => o.ipTerm && picks[o.code]);
-  const fAtt = fixed.reduce((a, o) => a + o.att, 0);
-  const fQp = fixed.reduce((a, o) => a + GP[picks[o.code]!]! * o.att, 0);
+  const fixed = t.courses.filter((c) => c.credits > 0 && picks[c.code]! in GP);
+  const fAtt = fixed.reduce((a, c) => a + c.credits, 0);
+  const fQp = fixed.reduce((a, c) => a + GP[picks[c.code]!]! * c.credits, 0);
   const adj = applyRetakes(stats, opts, picks);
   // A retake already registered replaces its old grade: that grade leaves the CGPA and the course is graded again.
   const replaced = replacedByIp(m.transcript.rows);
@@ -118,12 +138,13 @@ function Target({ m, className }: { m: Model; className?: string }) {
   const overLabel = fAtt ? `the other ${other}` : `${other}`;
   const sol = solveTarget(adj.qp - replaced.pts + fQp, stats.att - replaced.att + fAtt, other, target);
   const pos = (v: number) => `${(Math.min(4, Math.max(0, v)) / 4) * 100}%`;
-  const hasRetakes = all.some((o) => picks[o.code]);
+  const hasRetakes = opts.some((o) => picks[o.code]);
+  const sub = hasRetakes && fixed.length ? 'Includes your retakes and this term’s picks' : hasRetakes ? 'Includes your retakes' : fixed.length ? 'Includes this term’s picks' : 'What it takes to finish where you want';
   const still = useReducedMotion();
 
   return (
     <Card className={cn('flex flex-col', className)}>
-      <CardHead title="Target" sub={hasRetakes ? 'Includes your retakes' : 'What it takes to finish where you want'} />
+      <CardHead title="Target" sub={sub} />
       <div className="px-5 pb-6 pt-5 md:px-6">
         <div className="flex items-baseline justify-between">
           <span className="text-sm text-fg-2">Finish with</span>
@@ -201,6 +222,75 @@ function Target({ m, className }: { m: Model; className?: string }) {
   );
 }
 
+/* ---------- This term: pick the grade you expect in each course, see the GPA it makes ---------- */
+
+function ThisTerm({ m, t, term, className }: { m: Model; t: ThisTermState; term: string; className?: string }) {
+  const s = m.result.stats;
+  const p = t.proj!;
+  const clear = () => t.courses.forEach((c) => actions.retake(c.code, undefined));
+  return (
+    <Card className={cn('pb-3', className)}>
+      <CardHead
+        title="This term"
+        sub={p.picked ? <>{termLabel(term)} · <button type="button" onClick={clear} className="underline decoration-line underline-offset-4 hover:text-fg">Clear</button></> : `${termLabel(term)}. Pick the grade you expect in each course.`}
+        action={p.picked ? <Projected s={s} p={p} /> : undefined}
+      />
+      <ul className="mt-4">
+        {t.courses.map((c) => <TermRow key={c.code} c={c} pick={t.picks[c.code]} />)}
+      </ul>
+    </Card>
+  );
+}
+
+function Projected({ s, p }: { s: { cgpa: number; att: number }; p: TermProjection }) {
+  return (
+    <div className="flex items-start gap-5 text-right md:gap-7">
+      <div>
+        <p className="tnum text-[22px] font-medium leading-7">{num(p.termGpa)}</p>
+        <p className="text-xs text-fg-3">Term</p>
+      </div>
+      <div>
+        <p className="tnum text-[22px] font-medium leading-7">{num(p.cgpa)}</p>
+        <p className="text-xs text-fg-3">CGPA {s.att ? <span className={cn('tnum', p.cgpa >= s.cgpa ? 'text-fg-2' : 'text-bad')}>{signed(p.cgpa - s.cgpa)}</span> : null}</p>
+      </div>
+    </div>
+  );
+}
+
+function TermRow({ c, pick }: { c: TermCourse; pick: string | undefined }) {
+  const counts = c.credits > 0;
+  return (
+    <li className="flex flex-col gap-3 border-t border-line px-5 py-4 first:border-t-0 md:flex-row md:items-center md:gap-6 md:px-6">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-base"><Code className="mr-2">{c.code}</Code>{c.title}</p>
+        <p className="mt-0.5 text-xs text-fg-3">
+          {counts ? `${c.credits} cr` : 'No credits, not in the GPA'}{c.major ? ' · major' : ''}
+          {c.old ? <> · retake, replaces <span className="num text-fg-2">{c.old.grade}</span></> : null}
+        </p>
+      </div>
+      {counts ? (
+        <div className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 md:mx-0 md:px-0" role="radiogroup" aria-label={`Expected grade for ${c.code}`}>
+          {GRADES.map((g) => (
+            <button
+              key={g}
+              type="button"
+              role="radio"
+              aria-checked={pick === g}
+              onClick={() => actions.retake(c.code, pick === g ? undefined : g)}
+              className={cn(
+                'num h-8 min-w-[38px] shrink-0 rounded-[9px] px-2 text-sm transition-colors',
+                pick === g ? 'bg-fg text-bg' : 'bg-surface-2 text-fg-2 hover:bg-fg/[0.08] hover:text-fg',
+              )}
+            >
+              {g}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
 /* ---------- Retakes: pick a grade, see the CGPA move ---------- */
 
 const RETAKE_GRADES = ['C', 'C+', 'B-', 'B', 'B+', 'A-', 'A'];
@@ -208,7 +298,8 @@ const RETAKE_GRADES = ['C', 'C+', 'B-', 'B', 'B+', 'A-', 'A'];
 function Retakes({ m, className }: { m: Model; className?: string }) {
   const picks = useStore((s) => s.retakes);
   const stats = m.result.stats;
-  const opts = retakeOptions(m.transcript.rows, m.catalog);
+  // A retake already registered is graded in This term.
+  const opts = retakeOptions(m.transcript.rows, m.catalog).filter((o) => !o.ipTerm);
   const adj = applyRetakes(stats, opts, picks);
   const any = opts.some((o) => picks[o.code]);
   return (
@@ -236,7 +327,7 @@ function Retakes({ m, className }: { m: Model; className?: string }) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-base"><Code className="mr-2">{o.code}</Code>{o.title}</p>
                   <p className="mt-0.5 text-xs text-fg-3">
-                    Got <span className="num text-fg-2">{o.grade}</span> · {o.att} cr · {termLabel(o.term)}{o.major ? ' · major' : ''}{o.ipTerm ? ` · retaking in ${termLabel(o.ipTerm)}` : ''}
+                    Got <span className="num text-fg-2">{o.grade}</span> · {o.att} cr · {termLabel(o.term)}{o.major ? ' · major' : ''}
                     {pick ? <span className="num text-fg-2 md:hidden"> · {signed(gain, 3)} CGPA</span> : null}
                   </p>
                 </div>

@@ -1,5 +1,5 @@
 import { sortTerms } from './terms';
-import type { Catalog, Row, Stats } from './types';
+import type { Catalog, Result, Row, Stats } from './types';
 
 export const GP: Record<string, number> = {
   A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, F: 0,
@@ -130,4 +130,42 @@ export function solveTarget(qp: number, att: number, credits: number, target: nu
     target, credits, required: Math.max(0, required), reachable: required <= 4 + 1e-9, maxPossible, minPossible,
     letter: letterToReach(Math.max(0, required)), already: required <= 0,
   };
+}
+
+/** A course being taken now, with its credits. `old` is the grade it replaces when it's a retake. */
+export interface TermCourse { code: string; title: string; credits: number; major: boolean; old?: { grade: string; att: number; pts: number } }
+
+/**
+ * The courses in progress, from the audit's own lists (so credits match the checklist), each with the graded
+ * attempt it replaces when it's a retake.
+ */
+export function termCourses(rows: Row[], r: Pick<Result, 'lines' | 'extra' | 'retakes'>, cat: Catalog): TermCourse[] {
+  const out = new Map<string, TermCourse>();
+  const add = (code: string, title: string, credits: number) => {
+    if (!code || out.has(code)) return;
+    const old = rows.find((x) => x.code === code && !x.ip && !x.rep && x.grade in GP && x.att > 0);
+    out.set(code, { code, title, credits, major: isMajor(code, cat), ...(old ? { old: { grade: old.grade, att: old.att, pts: old.pts } } : {}) });
+  };
+  for (const l of r.lines) if (l.state === 'ip') add(l.code, l.title, l.credits);
+  for (const e of r.extra) if (e.state === 'ip') add(e.code, e.title, e.credits);
+  for (const x of r.retakes) add(x.code, x.title, x.credits);
+  return [...out.values()].sort((a, b) => a.code.localeCompare(b.code));
+}
+
+export interface TermProjection { picked: number; credits: number; termGpa: number; cgpa: number; mgpa: number; att: number; qp: number }
+
+/** The CGPA if the picked grades come true. A course without a pick leaves things as they are (a retake keeps its old grade). */
+export function projectTerm(s: Stats, courses: TermCourse[], picks: Record<string, string | undefined>): TermProjection {
+  let qp = s.qp, att = s.att, mqp = s.mqp, matt = s.matt, tqp = 0, tcr = 0, picked = 0;
+  for (const c of courses) {
+    const g = picks[c.code];
+    if (!g || !(g in GP) || c.credits <= 0) continue;
+    picked++;
+    const dq = GP[g]! * c.credits - (c.old?.pts ?? 0);
+    const da = c.credits - (c.old?.att ?? 0);
+    qp += dq; att += da;
+    if (c.major) { mqp += dq; matt += da; }
+    tqp += GP[g]! * c.credits; tcr += c.credits;
+  }
+  return { picked, credits: tcr, termGpa: tcr ? tqp / tcr : 0, cgpa: att ? qp / att : 0, mgpa: matt ? mqp / matt : 0, att, qp };
 }
