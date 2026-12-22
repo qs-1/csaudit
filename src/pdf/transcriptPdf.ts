@@ -175,9 +175,9 @@ export async function downloadTranscriptPdf(m: Model, who: (r: Row) => string | 
       const fade = r.rep ? 0.45 : 1;
       text(r.code || '—', x, base, 8.5, mono, { color: c.fg2, opacity: fade });
       const tx = x + 70;
-      // The instructor sits right-aligned before the credits, muted; the title gets what's left.
+      // The section and instructor sit right-aligned before the credits, muted; the title gets what's left.
       const ix = right - 56;
-      const inst = r.instructor ? fit(r.instructor, sans, 8.5, 120) : '';
+      const inst = r.sec || r.instructor ? fit([r.sec, r.instructor].filter(Boolean).join(' · '), sans, 8.5, 135) : '';
       if (inst) text(inst, ix, base, 8.5, sans, { color: c.fg3, opacity: fade }, 'right');
       const title = fit(r.title || 'Untitled', sans, 10, (inst ? ix - sans.widthOfTextAtSize(inst, 8.5) - 14 : right - 76) - tx);
       const tw = text(title, tx, base, 10, sans, { color: c.fg, opacity: fade });

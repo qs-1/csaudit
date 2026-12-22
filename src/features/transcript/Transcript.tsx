@@ -115,7 +115,7 @@ export function TranscriptScreen() {
                         <Code className="hidden w-[84px] shrink-0 text-[13px] text-fg-2 md:block">{r.code || '—'}</Code>
                         <div className="min-w-0 flex-1">
                           <p className={cn('truncate text-base', r.rep && 'line-through decoration-fg-3')}>{r.title || 'Untitled'}</p>
-                          <p className="truncate text-xs text-fg-3"><span className="num md:hidden">{r.code || '—'}{who(r) ? ' · ' : ''}</span>{who(r)}</p>
+                          <p className="truncate text-xs text-fg-3"><span className="num md:hidden">{r.code || '—'}{r.sec || who(r) ? ' · ' : ''}</span>{[r.sec ? `Section ${r.sec}` : '', who(r)].filter(Boolean).join(' · ')}</p>
                           {r.rep ? <p className="text-xs text-fg-3">Replaced by a later attempt</p> : null}
                           {r.odd && !r.rep ? <p className="text-xs text-warn">Grade not recognised, counted as in progress</p> : null}
                           {retakeOf(m, r) ? <p className="text-xs text-fg-2">Retake: replaces the {retakeOf(m, r)!.replaces}, adds no credits</p> : null}
@@ -266,8 +266,9 @@ function EditRow({ index, onClose, terms }: { index: number | null; onClose: () 
     >
       {r ? (
         <div className="flex flex-col gap-4 pt-1">
-          <div className="grid grid-cols-[1fr_2fr] gap-2">
+          <div className="grid grid-cols-[2fr_1fr_4fr] gap-2">
             <Field label="Code"><Input className="num uppercase" value={r.code} onChange={(e) => set({ code: e.target.value.toUpperCase() })} placeholder="COMP 101" /></Field>
+            <Field label="Section"><Input className="num uppercase" value={r.sec ?? ''} maxLength={3} onChange={(e) => set({ sec: e.target.value.trim().toUpperCase() || undefined })} placeholder="A" /></Field>
             <Field label="Title"><Input value={r.title} onChange={(e) => set({ title: e.target.value })} /></Field>
           </div>
           <Field label="Term">
