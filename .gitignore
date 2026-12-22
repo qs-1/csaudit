@@ -4,7 +4,6 @@ dist
 test-results
 playwright-report
 __pycache__/
-.claude/
 
 # Design guide and reference images (local only)
 design/
