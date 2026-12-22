@@ -1,0 +1,237 @@
+{
+  "id": "plsc",
+  "program": "Political Science",
+  "short": "Pol. Science",
+  "depts": ["PLSC"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies (Hons) Political Science",
+      "page": 161,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 24, "major": 48 },
+      "core": [
+        "PLSC 101", "PLSC 102", "PLSC 203", "PLSC 212", "PLSC 301/PHIL 301", "PLSC 302", "PLSC 304", "PLSC 403"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Political Science electives",
+          "slot": "Political Science elective",
+          "credits": 24,
+          "depts": ["PLSC"]
+        }
+      ],
+      "notes": [],
+      "known": [
+        "The table of streams also marks PLSC 204 as a core course required for all streams, but the list of requirements leaves it out."
+      ],
+      "minors": [
+        {
+          "id": "plsc-minor",
+          "label": "Political Science",
+          "page": 161,
+          "stated": { "major": 18 },
+          "core": ["PLSC 101"],
+          "electives": [
+            {
+              "id": "lower",
+              "label": "100 or 200-level courses",
+              "slot": "100 or 200-level PLSC course",
+              "need": 2,
+              "each": 3,
+              "depts": ["PLSC"],
+              "courses": ["PLSC 102", "PLSC 201", "PLSC 202", "PLSC 203", "PLSC 204", "PLSC 212"]
+            },
+            {
+              "id": "upper",
+              "label": "300 or 400-level courses",
+              "slot": "300 or 400-level PLSC course",
+              "need": 3,
+              "each": 3,
+              "depts": ["PLSC"],
+              "minLevel": 300
+            }
+          ],
+          "notes": [
+            "Open to students from any discipline with a CGPA of at least 2.50.",
+            "Three 100 or 200-level courses are required, PLSC 101 included."
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies (Hons) Political Science",
+      "page": 217,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 24, "major": 48 },
+      "core": [
+        "PLSC 101", "PLSC 102", "PLSC 203", "PLSC 212", "PLSC 301/PHIL 301", "PLSC 302", "PLSC 304", "PLSC 403"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Political Science electives",
+          "slot": "Political Science elective",
+          "credits": 24,
+          "depts": ["PLSC"]
+        }
+      ],
+      "notes": [],
+      "known": [
+        "The table of streams also marks PLSC 204 as a core course required for all streams, but the list of requirements leaves it out."
+      ],
+      "minors": [
+        {
+          "id": "plsc-minor",
+          "label": "Political Science",
+          "page": 217,
+          "stated": { "major": 18 },
+          "core": ["PLSC 101"],
+          "electives": [
+            {
+              "id": "lower",
+              "label": "100 or 200-level courses",
+              "slot": "100 or 200-level PLSC course",
+              "need": 2,
+              "each": 3,
+              "depts": ["PLSC"],
+              "courses": ["PLSC 102", "PLSC 201", "PLSC 202", "PLSC 203", "PLSC 204", "PLSC 212"]
+            },
+            {
+              "id": "upper",
+              "label": "300 or 400-level courses",
+              "slot": "300 or 400-level PLSC course",
+              "need": 3,
+              "each": 3,
+              "depts": ["PLSC"],
+              "minLevel": 300
+            }
+          ],
+          "notes": [
+            "Open to students from any discipline with a CGPA of at least 2.50.",
+            "Three 100 or 200-level courses are required, PLSC 101 included."
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies Political Science",
+      "page": 259,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 24, "major": 48 },
+      "core": [
+        "PLSC 101", "PLSC 102", "PLSC 203", "PLSC 212", "PLSC 301/PHIL 301", "PLSC 302", "PLSC 304", "PLSC 403"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Political Science electives",
+          "slot": "Political Science elective",
+          "credits": 24,
+          "depts": ["PLSC"]
+        }
+      ],
+      "notes": [],
+      "minors": [
+        {
+          "id": "plsc-minor",
+          "label": "Political Science",
+          "page": 259,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["PLSC 101"],
+          "electives": [
+            {
+              "id": "lower",
+              "label": "100 or 200-level courses",
+              "slot": "100 or 200-level PLSC course",
+              "need": 2,
+              "each": 3,
+              "depts": ["PLSC"],
+              "courses": ["PLSC 102", "PLSC 201", "PLSC 202", "PLSC 203", "PLSC 204", "PLSC 212"]
+            },
+            {
+              "id": "upper",
+              "label": "300 or 400-level courses",
+              "slot": "300 or 400-level PLSC course",
+              "need": 3,
+              "each": 3,
+              "depts": ["PLSC"],
+              "minLevel": 300
+            }
+          ],
+          "notes": [
+            "Open to students from any discipline with a CGPA of at least 2.50.",
+            "Three 100 or 200-level courses are required, PLSC 101 included."
+          ],
+          "known": [
+            "The catalog's general rules say no minimum CGPA is needed to declare a minor, but this minor's own section asks for 2.50."
+          ]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Science in Political Science",
+      "page": 309,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 30, "elective": 24, "major": 54 },
+      "core": [
+        "PLSC 101", "PLSC 102", "PLSC 203", "PLSC 212", "PLSC 301/PHIL 301", "PLSC 302", "PLSC 304", "PLSC 321",
+        "PLSC 498", "PLSC 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Political Science electives",
+          "slot": "Political Science elective",
+          "credits": 24,
+          "depts": ["PLSC"]
+        }
+      ],
+      "notes": [
+        "PLSC 498 (internship) is required, and only open to Political Science majors with a CGPA of 3.00 or above."
+      ],
+      "minors": [
+        {
+          "id": "plsc-minor",
+          "label": "Political Science",
+          "page": 310,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["PLSC 101"],
+          "electives": [
+            {
+              "id": "lower",
+              "label": "100 or 200-level courses",
+              "slot": "100 or 200-level PLSC course",
+              "need": 2,
+              "each": 3,
+              "depts": ["PLSC"],
+              "courses": ["PLSC 102", "PLSC 201", "PLSC 202", "PLSC 203", "PLSC 204", "PLSC 212"]
+            },
+            {
+              "id": "upper",
+              "label": "300 or 400-level courses",
+              "slot": "300 or 400-level PLSC course",
+              "need": 3,
+              "each": 3,
+              "depts": ["PLSC"],
+              "minLevel": 300
+            }
+          ],
+          "notes": [
+            "Open to students from any discipline with a CGPA of at least 2.50.",
+            "Three 100 or 200-level courses are required, PLSC 101 included."
+          ],
+          "known": [
+            "The catalog's general rules say no minimum CGPA is needed to declare a minor, but this minor's own section asks for 2.50."
+          ]
+        }
+      ]
+    }
+  }
+}

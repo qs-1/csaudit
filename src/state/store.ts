@@ -26,6 +26,10 @@ export interface State {
   prefs: Prefs;
   target: number | null; // null: a little above the current CGPA
   theme: Theme;
+  /** Minors followed on the Overview, by id within the catalog year ("math-minor"). */
+  minors: string[];
+  /** The path to graduation: credits a term (null: even), and courses moved by hand. */
+  path: { load: number | null; pins: Record<string, string> };
 }
 
 const initial = (): State => ({
@@ -41,6 +45,8 @@ const initial = (): State => ({
   prefs: { ...DEFAULT_PREFS, daysOff: [] },
   target: null,
   theme: 'system',
+  minors: [],
+  path: { load: null, pins: {} },
 });
 
 /** Kept for this tab only (session storage): a reload keeps it, closing the tab forgets it. A reload happens
@@ -94,7 +100,7 @@ export function regrade(row: Row, grade: string): Row {
 export const actions = {
   /** Reads pasted or extracted text. Returns false when no courses were found. */
   /** `credits` fills in credits for transcripts that don't list them (see isScheduleTranscript). */
-  load(raw: string, credits?: CreditLookup): boolean {
+  load(raw: string, credits?: CreditLookup, programId: string | null = null): boolean {
     const tr = parseTranscript(raw, credits);
     if (!tr.rows.length) return false;
     toast.dismiss(UNDO); // the undo offer is about the transcript this one replaces
@@ -105,11 +111,11 @@ export const actions = {
       const registered = new Set(tr.rows.filter((r) => r.ip && r.term === key).map((r) => r.code));
       return [id, Object.fromEntries(Object.entries(plan).filter(([c]) => !registered.has(c)))];
     }));
-    set({ transcript: tr, transcriptText: raw, planOnly: false, programId: null, termId: null, plans });
+    set({ transcript: tr, transcriptText: raw, planOnly: false, programId, termId: null, plans, minors: [], path: { load: null, pins: {} } });
     return true;
   },
   /** Opens the planner without a transcript. One loaded earlier (back on the import screen) is dropped; plans stay. */
-  planOnly() { set({ planOnly: true, transcript: null, transcriptText: '', programId: null, termId: null }); },
+  planOnly() { set((s) => ({ planOnly: true, transcript: null, transcriptText: '', programId: s.transcript ? null : s.programId, termId: null })); },
   /** From the planner-only mode to the import screen, keeping the plan. */
   addTranscript() { set({ planOnly: false }); },
   setRows(rows: Row[]) { set((s) => ({ transcript: s.transcript ? { ...s.transcript, rows } : s.transcript })); },
@@ -121,7 +127,21 @@ export const actions = {
     const t = get().transcript;
     if (t) actions.setRows(t.rows.filter((_, j) => j !== i));
   },
-  setProgram(programId: string | null) { set({ programId }); },
+  /** Exemptions, the specialization and moved courses belong to one checklist, so they go with it. */
+  setProgram(programId: string | null) {
+    set((s) => (s.programId === programId ? s : { programId, assumptions: { ...DEFAULT_ASSUMPTIONS, exempt: [] }, path: { ...s.path, pins: {} } }));
+  },
+  toggleMinor(id: string) { set((s) => ({ minors: s.minors.includes(id) ? s.minors.filter((x) => x !== id) : [...s.minors, id] })); },
+  pathLoad(load: number | null) { set((s) => ({ path: { ...s.path, load } })); },
+  /** Moves a course to a term on the path; null lets it be placed again. */
+  movePath(key: string, term: string | null) {
+    set((s) => {
+      const { [key]: _, ...rest } = s.path.pins;
+      return { path: { ...s.path, pins: term ? { ...rest, [key]: term } : rest } };
+    });
+  },
+  /** Puts moved courses back. The credit limit stays. */
+  resetPath() { set((s) => ({ path: { ...s.path, pins: {} } })); },
   assume(p: Partial<Assumptions>) { set((s) => ({ assumptions: { ...s.assumptions, ...p } })); },
   toggleExempt(code: string, on: boolean) {
     set((s) => {
@@ -171,9 +191,10 @@ export const actions = {
   /** Back to the import screen, with a few seconds to undo. The cleared transcript is gone after that. */
   startOver() {
     const prev = get();
+    const hash = window.location.hash;
     actions.reset();
     // The sample is one click away on the import screen, so clearing it needs no undo.
     if (prev.transcriptText === SAMPLE_TRANSCRIPT) return;
-    toast('Transcript cleared', { id: UNDO, action: { label: 'Undo', onClick: () => set(prev) }, duration: 8000 });
+    toast('Transcript cleared', { id: UNDO, action: { label: 'Undo', onClick: () => { set(prev); window.location.hash = hash || '#/overview'; } }, duration: 8000 });
   },
 };

@@ -1,0 +1,189 @@
+{
+  "id": "urdu",
+  "program": "Urdu",
+  "short": "Urdu",
+  "depts": ["URDU"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies in Urdu",
+      "page": 215,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 27, "major": 48 },
+      "core": ["URDU 201", "URDU 204", "URDU 208", "URDU 302", "URDU 401", "URDU 405", "URDU 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Urdu electives",
+          "slot": "Urdu elective",
+          "credits": 27,
+          "depts": ["URDU"],
+          "courses": [
+            "URDU 103", "URDU 201", "URDU 202", "URDU 205", "URDU 206", "URDU 207", "URDU 301", "URDU 304", "URDU 305",
+            "URDU 306", "URDU 402", "URDU 403"
+          ]
+        }
+      ],
+      "notes": [],
+      "known": ["The catalog prints URDU 201 in both the core list and the elective list. It can only count once."],
+      "minors": [
+        {
+          "id": "urdu-minor",
+          "label": "Urdu",
+          "page": 215,
+          "stated": {},
+          "core": ["URDU 208", "URDU 303", "URDU 401"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Urdu electives",
+              "slot": "Urdu elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["URDU"],
+              "courses": [
+                "URDU 103", "URDU 201", "URDU 202", "URDU 205", "URDU 206", "URDU 207", "URDU 301", "URDU 304",
+                "URDU 305", "URDU 306", "URDU 401", "URDU 402", "URDU 403"
+              ]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."],
+          "known": [
+            "The catalog prints URDU 401 in both the core list and the elective list. It can only count once."
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in Urdu",
+      "page": 276,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 27, "major": 48 },
+      "core": ["URDU 201", "URDU 204", "URDU 208", "URDU 302", "URDU 401", "URDU 405", "URDU 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Urdu electives",
+          "slot": "Urdu elective",
+          "credits": 27,
+          "depts": ["URDU"],
+          "courses": [
+            "URDU 103", "URDU 201", "URDU 202", "URDU 205", "URDU 206", "URDU 207", "URDU 301", "URDU 304", "URDU 305",
+            "URDU 306", "URDU 402", "URDU 403"
+          ]
+        }
+      ],
+      "notes": [],
+      "known": ["The catalog prints URDU 201 in both the core list and the elective list. It can only count once."],
+      "minors": [
+        {
+          "id": "urdu-minor",
+          "label": "Urdu",
+          "page": 276,
+          "stated": {},
+          "core": ["URDU 208", "URDU 303", "URDU 401"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Urdu electives",
+              "slot": "Urdu elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["URDU"],
+              "courses": [
+                "URDU 103", "URDU 201", "URDU 202", "URDU 205", "URDU 206", "URDU 207", "URDU 301", "URDU 304",
+                "URDU 305", "URDU 306", "URDU 401", "URDU 402", "URDU 403"
+              ]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."],
+          "known": [
+            "The catalog prints URDU 401 in both the core list and the elective list. It can only count once."
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in Urdu",
+      "page": 332,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 27, "major": 48 },
+      "core": ["URDU 201", "URDU 204", "URDU 208", "URDU 302", "URDU 401", "URDU 405", "URDU 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Urdu electives",
+          "slot": "Urdu elective",
+          "credits": 27,
+          "depts": ["URDU"],
+          "courses": [
+            "URDU 103", "URDU 201", "URDU 202", "URDU 205", "URDU 206", "URDU 207", "URDU 301", "URDU 304", "URDU 305",
+            "URDU 306", "URDU 402", "URDU 403"
+          ]
+        }
+      ],
+      "notes": [],
+      "known": ["The catalog prints URDU 201 in both the core list and the elective list. It can only count once."],
+      "minors": [
+        {
+          "id": "urdu-minor",
+          "label": "Urdu",
+          "page": 332,
+          "stated": {},
+          "minGpa": 2,
+          "core": ["URDU 208", "URDU 303", "URDU 401"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Urdu electives",
+              "slot": "Urdu elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["URDU"],
+              "courses": [
+                "URDU 103", "URDU 201", "URDU 202", "URDU 205", "URDU 206", "URDU 207", "URDU 301", "URDU 304",
+                "URDU 305", "URDU 306", "URDU 401", "URDU 402", "URDU 403"
+              ]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."],
+          "known": [
+            "The catalog prints URDU 401 in both the core list and the elective list. It can only count once."
+          ]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Studies in Urdu",
+      "page": 402,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 30, "elective": 24, "major": 54 },
+      "core": [
+        "URDU 103", "URDU 104", "URDU 201", "URDU 208",
+        { "code": "URDU 308", "credits": 3, "title": "Urdu core course" }, "URDU 309", "URDU 404", "URDU 405",
+        "URDU 498", "URDU 499"
+      ],
+      "electives": [
+        { "id": "elec", "label": "Urdu electives", "slot": "Urdu elective", "need": 8, "each": 3, "depts": ["URDU"] }
+      ],
+      "notes": ["URDU 308 is in the core list, but the catalog has no description of it."],
+      "minors": [
+        {
+          "id": "urdu-minor",
+          "label": "Urdu",
+          "page": 403,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": [],
+          "electives": [
+            { "id": "elec", "label": "Urdu courses", "slot": "Urdu course", "need": 6, "each": 3, "depts": ["URDU"] }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}

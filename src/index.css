@@ -186,3 +186,31 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-reveal, .animate-rise { animation: none; }
 }
+
+/* The page printed for an advisor (features/print). Ink on paper, in both themes. */
+@media print {
+  @page { margin: 14mm; }
+  html, html.dark, html.dark body, body { background: #fff !important; color-scheme: light; }
+  [data-sonner-toaster], [data-vaul-overlay], [data-vaul-drawer], .sheet-fade, .sheet-panel { display: none !important; }
+  .print-page { color: #111; font-size: 9.5pt; line-height: 1.4; }
+  .print-page h1 { font-size: 18pt; font-weight: 500; letter-spacing: -0.02em; }
+  .print-page h2 { font-size: 10.5pt; font-weight: 600; margin: 12pt 0 3pt; border-bottom: 0.6pt solid #999; padding-bottom: 2pt; break-after: avoid; }
+  .print-page .sub { color: #555; }
+  .print-page .lead { margin-top: 8pt; font-size: 11pt; }
+  .print-page .notes { margin-top: 6pt; }
+  .print-page dl { display: grid; grid-template-columns: repeat(6, auto); gap: 4pt 14pt; margin-top: 10pt; }
+  .print-page dt { color: #555; font-size: 8pt; }
+  .print-page dd { font-variant-numeric: tabular-nums; font-weight: 500; }
+  .print-page .cols { columns: 2; column-gap: 18pt; margin-top: 4pt; }
+  /* Padding survives at the top of a column, a margin doesn't. */
+  .print-page .cols section { padding-top: 10pt; }
+  .print-page .cols h2 { margin-top: 0; }
+  .print-page table { width: 100%; border-collapse: collapse; }
+  .print-page td { padding: 1.6pt 4pt 1.6pt 0; vertical-align: top; }
+  .print-page tr { break-inside: avoid; }
+  .print-page .todo { font-weight: 600; }
+  .print-page .code { font-family: theme('fontFamily.mono'); font-size: 8.5pt; white-space: nowrap; width: 52pt; }
+  .print-page .term { white-space: nowrap; width: 80pt; }
+  .print-page .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: 6pt; }
+  .print-page .r:last-child { min-width: 14pt; }
+}

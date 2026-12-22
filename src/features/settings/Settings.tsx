@@ -7,6 +7,7 @@ import { ui, useUI } from '@/state/ui';
 import { Button } from '@/ui/button';
 import { Label } from '@/ui/card';
 import { Segmented } from '@/ui/controls';
+import { MajorPicker } from '@/features/overview/MajorPicker';
 import { PalettePicker } from '@/ui/PalettePicker';
 import { Sheet } from '@/ui/sheet';
 
@@ -48,6 +49,9 @@ export function Settings() {
           <PalettePicker />
         </PanelSection>
 
+        {/* Without a transcript the major still decides the credit limits in the planner. */}
+        {bare ? <PanelSection title="Major"><MajorPicker catalog={model.catalog} detect={false} /></PanelSection> : null}
+
         <PanelSection title="Transcript">
           <div className="flex min-h-12 items-center justify-between gap-4 py-2">
             <div className="min-w-0">
@@ -61,7 +65,7 @@ export function Settings() {
         </PanelSection>
 
         <PanelSection title="About">
-          <p className="pb-1 text-sm text-fg-3">Free and open source. Something wrong for your batch? Say so.</p>
+          <p className="pb-1 text-sm text-fg-3">Free and open source. Something wrong for your major or batch? Say so.</p>
           <a href={REPO} target="_blank" rel="noopener noreferrer" className="-mx-2 flex h-11 items-center justify-between rounded-lg px-2 text-base transition-colors hover:bg-surface-2">
             Source code
             <ArrowUpRight className="size-4 text-fg-3" strokeWidth={1.5} />

@@ -1,0 +1,137 @@
+{
+  "id": "biot",
+  "program": "Biotechnology",
+  "short": "Biotechnology",
+  "depts": ["BIOT", "BIOL"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Biotechnology",
+      "page": 227,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 51, "elective": 9, "major": 60 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 313/MBIO 313", "BIOL 315/MBIO 315", "BIOT 201",
+        "BIOT 202/MBIO 212", "BIOT 301/MBIO 301", "BIOT 302", "BIOT 313/MBIO 313", "BIOT 314", "BIOT 408/MBIO 408",
+        "BIOT 411", "BIOT 412/MBIO 412", "BIOT 498", "BIOT 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biotechnology electives, 200 level or above",
+          "slot": "Biotechnology elective",
+          "credits": 9,
+          "depts": ["BIOT", "BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Its degree completion rules count Biotechnology and Biology courses, so BIOT and BIOL are used here.",
+        "Students who did not study Biology at higher secondary school, A Level or equivalent have to take BIOL 100. Those who did should not take it, and should opt for BIOL 102, BIOL 105 or both.",
+        "Students who did not study Chemistry at that level must take CHEM 100, and those who did not study Physics must take PHYS 100.",
+        "MBIO 313 is printed for two courses: Biochemistry (BIOL 313) and Molecular Biology (BIOT 313). You need both.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "known": [
+        "The department section asks for 60 credits, but the degree completion rules on page 43 ask for at least 54 credits of Biotechnology and Biological Science courses."
+      ],
+      "minors": []
+    },
+    "2025-26": {
+      "degree": "BS Biotechnology",
+      "page": 196,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 45, "major": 54 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 313", "BIOL 315", "BIOT 201", "BIOT 202/MBIO 212",
+        "BIOT 301/MBIO 301", "BIOT 302", "BIOT 313", "BIOT 314", "BIOT 408/MBIO 408", "BIOT 411", "BIOT 412/MBIO 412"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biotechnology electives, 200 level or above",
+          "slot": "Biotechnology elective",
+          "credits": 9,
+          "depts": ["BIOT", "BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Its degree completion rules count Biotechnology and Biology courses, so BIOT and BIOL are used here.",
+        "Students who did not study Biology at higher secondary school, A Level or equivalent have to take BIOL 100. Those who did should not take it, and should opt for BIOL 102, BIOL 105 or both.",
+        "Students who did not study Chemistry at that level must take CHEM 100, and those who did not study Physics must take PHYS 100.",
+        "Only students with a CGPA of 2.75 or above are eligible for BIOT 498 (internship) or BIOT 499 (research), on the recommendation of the Departmental Committee.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "known": [
+        "The department section asks for at least 54 credits, but the degree completion rules on page 40 ask for at least 64 credits of Biotechnology and Biology courses, including the core."
+      ],
+      "minors": []
+    },
+    "2024-25": {
+      "degree": "BS Biotechnology",
+      "page": 164,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 45, "major": 54 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 313", "BIOL 315", "BIOT 201", "BIOT 202/MBIO 212",
+        "BIOT 301/MBIO 301", "BIOT 302", "BIOT 313", "BIOT 314", "BIOT 408/MBIO 408", "BIOT 411", "BIOT 412/MBIO 412"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biotechnology electives, 200 level or above",
+          "slot": "Biotechnology elective",
+          "credits": 9,
+          "depts": ["BIOT", "BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Its degree completion rules count Biotechnology and Biology courses, so BIOT and BIOL are used here.",
+        "Students who did not study Biology at higher secondary school, A Level or equivalent have to take BIOL 100. Those who did should not take it, and should opt for BIOL 102, BIOL 105 or both.",
+        "Students who did not study Chemistry at that level must take CHEM 100, and those who did not study Physics must take PHYS 100.",
+        "Only students with a CGPA of 2.75 or above are eligible for BIOT 498 (internship) or BIOT 499 (research), on the recommendation of the Departmental Committee.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "known": [
+        "The department section asks for at least 54 credits, but the degree completion rules on page 31 ask for at least 64 credits of Biotechnology and Biology courses, including the core."
+      ],
+      "minors": []
+    },
+    "2023-24": {
+      "degree": "BS Biotechnology",
+      "page": 197,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 45, "major": 54 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 313", "BIOL 315", "BIOT 201", "BIOT 202/MBIO 212",
+        "BIOT 301/MBIO 301", "BIOT 302", "BIOT 313", "BIOT 314", "BIOT 408/MBIO 408", "BIOT 411", "BIOT 412/MBIO 412"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biotechnology electives, 200 level or above",
+          "slot": "Biotechnology elective",
+          "credits": 9,
+          "depts": ["BIOT", "BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Its degree completion rules count Biotechnology and Biology courses, so BIOT and BIOL are used here.",
+        "Students who did not study Biology at higher secondary school, A Level or equivalent have to take BIOL 100. Those who did should not take it, and should opt for BIOL 102, BIOL 105 or both.",
+        "Students who did not study Chemistry at that level must take CHEM 100, and those who did not study Physics must take PHYS 100.",
+        "Only students with a CGPA of 2.75 or above are eligible for BIOT 498 (internship) or BIOT 499 (research), on the recommendation of the Departmental Committee.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "known": [
+        "The department section asks for at least 54 credits, but the degree completion rules on page 19 ask for at least 64 credits of Biotechnology and Biology courses, including the core."
+      ],
+      "minors": []
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "id": "stat",
+  "program": "Statistics",
+  "short": "Statistics",
+  "depts": ["STAT"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Statistics",
+      "page": 387,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 33, "elective": 21, "major": 54 },
+      "core": [
+        "STAT 101/MATH 107/DATA 101", "STAT 102/MATH 105/DATA 102", "STAT 201/DATA 201", "STAT 301", "STAT 302",
+        "STAT 303/DATA 303", "STAT 304/MATH 314", "STAT 305", "STAT 403", "STAT 498", "STAT 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Statistics electives",
+          "slot": "Statistics elective",
+          "need": 7,
+          "each": 3,
+          "courses": [
+            "STAT 103", "STAT 205", "STAT 206/DATA 206", "STAT 207/DATA 207", "STAT 208/DATA 208",
+            "STAT 212/ENVR 212/BIOL 212/MBIO 212", "STAT 310/DATA 310", "STAT 311/MATH 315", "STAT 313/MATH 304",
+            "STAT 314", "STAT 315/DATA 315", "STAT 317/DATA 317", "STAT 400", "STAT 405/DATA 405", "STAT 406/DATA 406",
+            "STAT 407", "STAT 408", "STAT 414/DATA 414"
+          ]
+        }
+      ],
+      "notes": [
+        "A student can take both the minor in Data Analytics and the minor in Statistics.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "stat-minor",
+          "label": "Statistics",
+          "page": 388,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": [],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 6 statistics courses from the list",
+              "slot": "Statistics course",
+              "need": 6,
+              "each": 3,
+              "courses": [
+                "STAT 101/MATH 107/DATA 101", "STAT 102/MATH 105/DATA 102", "STAT 103", "STAT 201/DATA 201", "STAT 205",
+                "STAT 208/DATA 208", "STAT 301", "STAT 302", "STAT 303/DATA 303", "STAT 304/MATH 314", "STAT 305",
+                "STAT 310/DATA 310", "STAT 311/MATH 315", "STAT 314", "STAT 315/DATA 315", "STAT 400", "STAT 403",
+                "STAT 405/DATA 405", "STAT 406/DATA 406", "STAT 407"
+              ]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "BS Statistics",
+      "page": 324,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 21, "major": 48 },
+      "core": [
+        "STAT 101/MATH 107", "STAT 102/MATH 105", "STAT 201", "STAT 202", "STAT 301", "STAT 302", "STAT 304/MATH 314",
+        "STAT 305", "STAT 403"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Statistics electives",
+          "slot": "Statistics elective",
+          "credits": 21,
+          "courses": [
+            "STAT 103", "STAT 206", "STAT 207", "STAT 208", "STAT 212", "STAT 303", "STAT 307", "STAT 308", "STAT 309",
+            "STAT 310", "STAT 311/MATH 315", "STAT 313/MATH 304", "STAT 314", "STAT 315", "STAT 317", "STAT 400",
+            "STAT 405", "STAT 406", "STAT 407", "STAT 408", "STAT 414", "STAT 498", "STAT 499"
+          ]
+        }
+      ],
+      "notes": [
+        "A student cannot take both the minor in Data Analytics and the minor in Statistics.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "stat-minor",
+          "label": "Statistics",
+          "page": 324,
+          "minGpa": 2,
+          "core": [],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 6 statistics courses from the list",
+              "slot": "Statistics course",
+              "need": 6,
+              "each": 3,
+              "courses": [
+                "STAT 101/MATH 107", "STAT 102/MATH 105", "STAT 103", "STAT 201", "STAT 202", "STAT 208", "STAT 301",
+                "STAT 302", "STAT 303", "STAT 304/MATH 314", "STAT 305", "STAT 307", "STAT 308", "STAT 309", "STAT 310",
+                "STAT 311/MATH 315", "STAT 315", "STAT 400", "STAT 403", "STAT 407", "STAT 408"
+              ]
+            }
+          ],
+          "notes": [
+            "Open to students of all disciplines with a CGPA of at least 2.0.",
+            "A student cannot take both the minor in Data Analytics and the minor in Statistics."
+          ]
+        },
+        {
+          "id": "data-minor",
+          "label": "Data Analytics",
+          "page": 324,
+          "minGpa": 2,
+          "core": ["STAT 206", "STAT 207", "STAT 317", "STAT 414"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 2 data analytics electives from the list",
+              "slot": "Data analytics elective",
+              "need": 2,
+              "each": 3,
+              "courses": [
+                "STAT 102/MATH 105", "STAT 201", "STAT 202", "STAT 303", "STAT 309", "STAT 310", "STAT 315", "STAT 405",
+                "STAT 406", "MATH 102", "COMP 102"
+              ]
+            }
+          ],
+          "notes": [
+            "Open to students of all disciplines.",
+            "A student cannot take both the minor in Data Analytics and the minor in Statistics."
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "BS Statistics",
+      "page": 268,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 21, "major": 48 },
+      "core": [
+        "STAT 101/MATH 107", "STAT 102/MATH 105", "STAT 201", "STAT 202", "STAT 301", "STAT 302", "STAT 304/MATH 314",
+        "STAT 305", "STAT 403", "STAT 498"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Statistics electives",
+          "slot": "Statistics elective",
+          "credits": 21,
+          "courses": [
+            "STAT 103", "STAT 206", "STAT 207", "STAT 208", "STAT 212", "STAT 303", "STAT 307", "STAT 308", "STAT 309",
+            "STAT 310", "STAT 311/MATH 315", "STAT 313/MATH 304", "STAT 314", "STAT 315", "STAT 317", "STAT 400",
+            "STAT 405", "STAT 406", "STAT 407", "STAT 408", "STAT 414", "STAT 499"
+          ]
+        }
+      ],
+      "notes": [
+        "A student cannot take both the minor in Data Analytics and the minor in Statistics.",
+        "STAT 498 is required, but it is only open to juniors and seniors with a CGPA of 2.50 or above. Below that, ask the advisor.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "known": [
+        "The section asks for 48 credits, but its core list has STAT 498, which is 6 credits in this catalog, so the core (33) and the 21 elective credits add up to 54."
+      ],
+      "minors": [
+        {
+          "id": "stat-minor",
+          "label": "Statistics",
+          "page": 268,
+          "core": [],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 6 statistics courses from the list",
+              "slot": "Statistics course",
+              "need": 6,
+              "each": 3,
+              "courses": [
+                "STAT 101/MATH 107", "STAT 102/MATH 105", "STAT 103", "STAT 201", "STAT 202", "STAT 208", "STAT 301",
+                "STAT 302", "STAT 303", "STAT 304/MATH 314", "STAT 305", "STAT 307", "STAT 308", "STAT 309", "STAT 310",
+                "STAT 311/MATH 315", "STAT 315", "STAT 400", "STAT 403", "STAT 407", "STAT 408"
+              ]
+            }
+          ],
+          "notes": [
+            "Open to students of all disciplines with a CGPA of at least 2.0.",
+            "A student cannot take both the minor in Data Analytics and the minor in Statistics."
+          ]
+        },
+        {
+          "id": "data-minor",
+          "label": "Data Analytics",
+          "page": 268,
+          "core": ["STAT 206", "STAT 207", "STAT 317", "STAT 414"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 2 data analytics electives from the list",
+              "slot": "Data analytics elective",
+              "need": 2,
+              "each": 3,
+              "courses": [
+                "STAT 102/MATH 105", "STAT 201", "STAT 202", "STAT 303", "STAT 309", "STAT 310", "STAT 315", "STAT 405",
+                "STAT 406", "MATH 102", "COMP 102"
+              ]
+            }
+          ],
+          "notes": [
+            "Open to students of all disciplines.",
+            "A student cannot take both the minor in Data Analytics and the minor in Statistics."
+          ]
+        }
+      ]
+    },
+    "2023-24": {
+      "degree": "BS (Hons) Statistics",
+      "page": 208,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 21, "major": 48 },
+      "core": [
+        "STAT 101/MATH 107", "STAT 102/MATH 105", "STAT 201", "STAT 202", "STAT 301", "STAT 302", "STAT 304/MATH 314",
+        "STAT 305", "STAT 403", "STAT 498"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Statistics electives",
+          "slot": "Statistics elective",
+          "credits": 21,
+          "courses": [
+            "STAT 103", "STAT 206", "STAT 207", "STAT 208", "STAT 303", "STAT 307", "STAT 308", "STAT 309", "STAT 310",
+            "STAT 311/MATH 315", "STAT 313/MATH 304", "STAT 314", "STAT 315", "STAT 317", "STAT 400", "STAT 406",
+            "STAT 407", "STAT 408", "STAT 410", "STAT 414", "STAT 499"
+          ]
+        }
+      ],
+      "notes": [
+        "A student cannot take both the minor in Data Analytics and the minor in Statistics.",
+        "STAT 498 is required, but it is only open to juniors and seniors with a CGPA of 2.50 or above. Below that, ask the advisor.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "known": [
+        "The section asks for 48 credits, but its core list has STAT 498, which is 6 credits in this catalog, so the core (33) and the 21 elective credits add up to 54."
+      ],
+      "minors": [
+        {
+          "id": "stat-minor",
+          "label": "Statistics",
+          "page": 208,
+          "core": [],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 6 statistics courses from the list",
+              "slot": "Statistics course",
+              "need": 6,
+              "each": 3,
+              "courses": [
+                "STAT 101/MATH 107", "STAT 102/MATH 105", "STAT 103", "STAT 201", "STAT 202", "STAT 208", "STAT 301",
+                "STAT 302", "STAT 303", "STAT 304/MATH 314", "STAT 305", "STAT 307", "STAT 308", "STAT 309", "STAT 310",
+                "STAT 311/MATH 315", "STAT 315", "STAT 400", "STAT 403", "STAT 407", "STAT 408"
+              ]
+            }
+          ],
+          "notes": [
+            "Open to students of all disciplines with a CGPA of at least 2.0.",
+            "A student cannot take both the minor in Data Analytics and the minor in Statistics."
+          ]
+        },
+        {
+          "id": "data-minor",
+          "label": "Data Analytics",
+          "page": 208,
+          "core": ["STAT 206", "STAT 207", "STAT 317", "STAT 414"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 2 data analytics electives from the list",
+              "slot": "Data analytics elective",
+              "need": 2,
+              "each": 3,
+              "courses": [
+                "STAT 102/MATH 105", "STAT 201", "STAT 202", "STAT 303", "STAT 309", "STAT 310", "STAT 315", "STAT 406",
+                "MATH 102", "COMP 102"
+              ]
+            }
+          ],
+          "notes": [
+            "Open to students of all disciplines.",
+            "A student cannot take both the minor in Data Analytics and the minor in Statistics."
+          ]
+        }
+      ]
+    }
+  }
+}

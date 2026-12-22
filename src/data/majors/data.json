@@ -1,0 +1,65 @@
+{
+  "id": "data",
+  "program": "Data Analytics",
+  "short": "Data Analytics",
+  "depts": ["DATA"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Data Analytics",
+      "page": 389,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 39, "elective": 15, "major": 54 },
+      "core": [
+        "DATA 101/STAT 101/MATH 107", "DATA 102/STAT 102/MATH 105", "DATA 104/MATH 102", "DATA 201/STAT 201",
+        "DATA 202", "DATA 206/STAT 206", "DATA 207/STAT 207", "DATA 300", "DATA 301", "DATA 317/STAT 317",
+        "DATA 414/STAT 414", "DATA 498", "DATA 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Data analytics electives",
+          "slot": "Data analytics elective",
+          "need": 5,
+          "each": 3,
+          "courses": [
+            "DATA 103/COMP 102", "DATA 203/MATH 103", "DATA 204/MATH 201", "DATA 205", "DATA 208/STAT 208", "DATA 209",
+            "DATA 302", "DATA 303/STAT 303", "DATA 304", "DATA 305", "DATA 310/STAT 310", "DATA 315/STAT 315",
+            "DATA 401", "DATA 402", "DATA 403", "DATA 404", "DATA 405/STAT 405", "DATA 406/STAT 406", "DATA 407"
+          ]
+        }
+      ],
+      "notes": [
+        "DATA 103/COMP 102 is the only elective printed with 4 credits. The others have 3.",
+        "A student can take both the minor in Data Analytics and the minor in Statistics.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "data-minor",
+          "label": "Data Analytics",
+          "page": 390,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": ["DATA 206/STAT 206", "DATA 207/STAT 207", "DATA 317/STAT 317", "DATA 414/STAT 414"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Any 2 data analytics electives from the list",
+              "slot": "Data analytics elective",
+              "need": 2,
+              "each": 3,
+              "courses": [
+                "DATA 101/STAT 101/MATH 107", "DATA 102/STAT 102/MATH 105", "DATA 103/COMP 102", "DATA 201/STAT 201",
+                "DATA 202", "DATA 205", "DATA 208/STAT 208", "DATA 209", "DATA 300", "DATA 301", "DATA 302",
+                "DATA 303/STAT 303", "DATA 304", "DATA 305", "DATA 310/STAT 310", "DATA 315/STAT 315", "DATA 401",
+                "DATA 402", "DATA 403", "DATA 404", "DATA 405/STAT 405", "DATA 406/STAT 406", "DATA 407"
+              ]
+            }
+          ],
+          "notes": ["Open to students of all disciplines."]
+        }
+      ]
+    }
+  }
+}

@@ -6,6 +6,7 @@ import type { Catalog, Row } from './types';
 /** Something the audit can't settle on its own, worth a line above the results. The UI words it. */
 export type Notice =
   | { kind: 'scope'; major: number; total: number }
+  | { kind: 'major' }
   | { kind: 'entry'; year: number }
   | { kind: 'grade'; rows: { code: string; grade: string }[] }
   | { kind: 'unread'; codes: string[] }
@@ -13,7 +14,7 @@ export type Notice =
 
 /** Departments in FCCU's Bachelor's catalogs, so a course code is told apart from other capitals and digits. */
 const FCCU_DEPTS = [
-  'ARTS', 'BIOL', 'BIOT', 'BUSN', 'CHEM', 'CHIN', 'COMP', 'CPPG', 'CRIM', 'CRST', 'CSCS', 'DATA', 'ECON', 'EDUC', 'ENGL',
+  'ARTS', 'BIOL', 'BIOT', 'BUSN', 'CHEM', 'CHIN', 'COMP', 'CPPG', 'CRIM', 'CRST', 'CSCS', 'CSSE', 'DATA', 'ECON', 'EDUC', 'ENGL', 'FSQM',
   'ENVR', 'FREN', 'GEOG', 'GEOL', 'GRMN', 'HIST', 'HPED', 'ISLM', 'KORN', 'LING', 'MATH', 'MBIO', 'MCOM', 'MICR', 'MUSC',
   'PHIL', 'PHRM', 'PHYS', 'PKST', 'PLSC', 'PSYC', 'SOCL', 'SPAN', 'STAT', 'UNIV', 'URDU', 'WRCM',
 ];
@@ -29,15 +30,16 @@ function knownDepts(rows: Row[], cat: Catalog): Set<string> {
 }
 
 /**
- * Cases where the numbers could be quietly wrong: a transcript from another program, an entry year with no
+ * Cases where the numbers could be quietly wrong: a major the transcript doesn't settle or that doesn't match it, an entry year with no
  * checklist (the closest one is used), grades the reader doesn't know, courses in the text that never became rows,
  * and totals that don't add up. `detected` is false when the student picked the checklist themselves.
  */
-export function notices(rows: Row[], cat: Catalog, o: { raw: string; detected: boolean; problems: string[] }): Notice[] {
+export function notices(rows: Row[], cat: Catalog, o: { raw: string; detected: boolean; sure?: boolean; problems: string[] }): Notice[] {
   const out: Notice[] = [];
   const codes = [...new Set(rows.filter((r) => !r.rep && r.code).map((r) => r.code))];
   const major = codes.filter((c) => cat.majorDepts.includes(dept(c))).length;
-  if (codes.length >= 6 && major * 6 < codes.length) out.push({ kind: 'scope', major, total: codes.length });
+  if (o.detected && o.sure === false) out.push({ kind: 'major' });
+  else if (o.detected && codes.length >= 6 && major * 6 < codes.length) out.push({ kind: 'scope', major, total: codes.length });
 
   const first = sortTerms([...new Set(rows.map((r) => r.term).filter(Boolean))])[0];
   if (o.detected && first && !cat.admits.includes(termYear(first))) out.push({ kind: 'entry', year: termYear(first) });

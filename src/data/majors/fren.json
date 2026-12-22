@@ -1,0 +1,40 @@
+{
+  "id": "fren",
+  "program": "French",
+  "short": "French",
+  "depts": ["FREN"],
+  "years": {
+    "2026-27": {
+      "degree": "French Minor",
+      "page": 191,
+      "total": 124,
+      "minMajor": 2,
+      "stated": {},
+      "core": [],
+      "electives": [],
+      "notes": ["Minor only."],
+      "minors": [
+        {
+          "id": "fren-minor",
+          "label": "French",
+          "page": 191,
+          "stated": { "core": 18, "elective": 6, "major": 24 },
+          "minGpa": 2,
+          "core": ["FREN 101", "FREN 102", "FREN 201", "FREN 202", "FREN 301", "FREN 302"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "French electives",
+              "slot": "French elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["FREN"],
+              "courses": ["FREN 210", "FREN 310"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}
