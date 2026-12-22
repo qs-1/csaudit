@@ -20,6 +20,8 @@ interface SheetProps {
   className?: string;
   /** Phones: focus the first field on open, which brings up the keyboard. */
   autoFocus?: boolean;
+  /** Opens over any other sheet, whichever was built first. */
+  above?: boolean;
   /** Desktop dialog: 600px instead of 520px. */
   wide?: boolean;
 }
@@ -85,7 +87,7 @@ function useKeyboardInset(active: boolean) {
 }
 
 /** A bottom drawer on phones and a panel or dialog on larger screens. */
-export function Sheet({ open, onOpenChange, title, hideTitle, children, footer, side = 'right', tall, className, autoFocus, wide }: SheetProps) {
+export function Sheet({ open, onOpenChange, title, hideTitle, children, footer, side = 'right', tall, className, autoFocus, wide, above }: SheetProps) {
   const mobile = useIsMobile();
   const shown = useLatched(open, { title, children, footer });
   const kb = useKeyboardInset(mobile && open);
@@ -106,7 +108,7 @@ export function Sheet({ open, onOpenChange, title, hideTitle, children, footer, 
             <div aria-hidden className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-fg-3/30" />
             <Drawer.Title className={cn('px-5 pb-2 pt-2 text-lg font-medium', hideTitle && 'sr-only')}>{title}</Drawer.Title>
             <Drawer.Description className="sr-only">{typeof title === 'string' ? title : 'Details'}</Drawer.Description>
-            <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4', className)}>{children}</div>
+            <div tabIndex={-1} className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4 outline-none', className)}>{children}</div>
             {footer ? <div className="shrink-0 border-t px-5 pt-3" style={{ paddingBottom: kb.inset ? 12 : 'calc(12px + var(--safe-b))' }}>{footer}</div> : <div className="pb-safe" />}
           </Drawer.Content>
         </Drawer.Portal>
@@ -114,8 +116,11 @@ export function Sheet({ open, onOpenChange, title, hideTitle, children, footer, 
     );
   }
 
-  return <Panel {...{ open, onOpenChange, title, hideTitle, children, footer, side, className, wide }} />;
+  return <Panel {...{ open, onOpenChange, title, hideTitle, children, footer, side, className, wide, above }} />;
 }
+
+/** Open panels, the top one last. Only that one answers the keyboard. */
+const stack: object[] = [];
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
@@ -137,7 +142,7 @@ function useIdle(fn: () => void) {
  * planner. This one is built once while the page is idle, stays mounted, and opening it only flips an attribute that
  * a CSS transition picks up. Closed, it is `inert` and invisible, so it can't take focus or clicks.
  */
-function Panel({ open, onOpenChange, title, hideTitle, children, footer, side = 'right', className, wide }: Omit<SheetProps, 'tall' | 'autoFocus'>) {
+function Panel({ open, onOpenChange, title, hideTitle, children, footer, side = 'right', className, wide, above }: Omit<SheetProps, 'tall' | 'autoFocus'>) {
   const [built, setBuilt] = useState(open);
   useIdle(() => setBuilt(true));
   if (open && !built) setBuilt(true);
@@ -157,7 +162,10 @@ function Panel({ open, onOpenChange, title, hideTitle, children, footer, side = 
     if (!open) return;
     const back = document.activeElement as HTMLElement | null;
     body.current?.focus({ preventScroll: true });
+    const me = {};
+    stack.push(me);
     const onKey = (e: KeyboardEvent) => {
+      if (stack[stack.length - 1] !== me) return;
       // Menus and popovers inside the panel close themselves first and mark the key as handled.
       if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); change.current(false); return; }
       if (e.key !== 'Tab' || !panel.current?.contains(document.activeElement)) return;
@@ -170,7 +178,9 @@ function Panel({ open, onOpenChange, title, hideTitle, children, footer, side = 
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
-      if (back?.isConnected && !panel.current?.contains(back)) back.focus({ preventScroll: true });
+      const top = stack[stack.length - 1] === me;
+      stack.splice(stack.indexOf(me), 1);
+      if (top && back?.isConnected && !panel.current?.contains(back)) back.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -192,7 +202,7 @@ function Panel({ open, onOpenChange, title, hideTitle, children, footer, side = 
         aria-hidden
         data-open={open ? '' : undefined}
         onPointerDown={() => change.current(false)}
-        className={cn('sheet-fade fixed inset-0 z-50', side === 'left' ? 'bg-black/10' : 'bg-black/40')}
+        className={cn('sheet-fade fixed inset-0', above ? 'z-[60]' : 'z-50', side === 'left' ? 'bg-black/10' : 'bg-black/40')}
       />
       <div
         ref={panel}
@@ -203,7 +213,7 @@ function Panel({ open, onOpenChange, title, hideTitle, children, footer, side = 
         data-open={open ? '' : undefined}
         data-side={side}
         className={cn(
-          'sheet-panel fixed z-50 flex flex-col bg-surface shadow-pop outline-none',
+          'sheet-panel fixed flex flex-col bg-surface shadow-pop outline-none', above ? 'z-[60]' : 'z-50',
           side === 'left' && 'inset-y-3 left-3 w-[420px] max-w-[calc(100vw-24px)] rounded-card',
           side === 'right' && 'inset-y-3 right-3 w-[440px] max-w-[calc(100vw-24px)] rounded-card',
           side === 'center' && cn('inset-0 m-auto h-fit max-h-[86vh] max-w-[calc(100vw-32px)] rounded-card', wide ? 'w-[600px]' : 'w-[520px]'),

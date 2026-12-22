@@ -1,0 +1,188 @@
+{
+  "id": "islm",
+  "program": "Islamic Studies",
+  "short": "Islamic Studies",
+  "depts": ["ISLM"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies in Islamic Studies",
+      "page": 172,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 18, "major": 39 },
+      "core": ["ISLM 104", "ISLM 201", "ISLM 202", "ISLM 301", "ISLM 302", "ISLM 401/CRST 453", "ISLM 499/CRST 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Islamic Studies electives",
+          "slot": "Islamic Studies elective",
+          "credits": 18,
+          "depts": ["ISLM"],
+          "courses": [
+            "ISLM 101", "ISLM 103", "ISLM 303", "ISLM 304", "ISLM 305/CRST 354/SOCL 305", "ISLM 306/CRST 355",
+            "ISLM 402", "ISLM 403", "ISLM 406", "ISLM 407/CRST 454"
+          ]
+        }
+      ],
+      "notes": [],
+      "minors": [
+        {
+          "id": "islm-minor",
+          "label": "Islamic Studies",
+          "page": 173,
+          "stated": { "elective": 9 },
+          "core": ["ISLM 104", "ISLM 202", "ISLM 401/CRST 453"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Islamic Studies electives",
+              "slot": "Islamic Studies elective",
+              "credits": 9,
+              "depts": ["ISLM"],
+              "courses": [
+                "ISLM 101", "ISLM 103", "ISLM 201", "ISLM 301", "ISLM 302", "ISLM 303", "ISLM 304",
+                "ISLM 305/CRST 354/SOCL 305", "ISLM 306/CRST 355", "ISLM 402", "ISLM 403", "ISLM 407/CRST 454"
+              ]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in Islamic Studies",
+      "page": 234,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 18, "major": 39 },
+      "core": ["ISLM 104", "ISLM 201", "ISLM 202", "ISLM 301", "ISLM 302", "ISLM 401/CRST 453", "ISLM 499/CRST 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Islamic Studies electives",
+          "slot": "Islamic Studies elective",
+          "credits": 18,
+          "depts": ["ISLM"],
+          "courses": [
+            "ISLM 101", "ISLM 103", "ISLM 303", "ISLM 304", "ISLM 305/CRST 354/SOCL 305", "ISLM 306/CRST 355",
+            "ISLM 402", "ISLM 403", "ISLM 406/CRST 455", "ISLM 407/CRST 454"
+          ]
+        }
+      ],
+      "notes": [],
+      "minors": [
+        {
+          "id": "islm-minor",
+          "label": "Islamic Studies",
+          "page": 234,
+          "stated": { "elective": 9 },
+          "core": ["ISLM 104", "ISLM 202", "ISLM 401/CRST 453"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Islamic Studies electives",
+              "slot": "Islamic Studies elective",
+              "credits": 9,
+              "depts": ["ISLM"],
+              "courses": [
+                "ISLM 101", "ISLM 103", "ISLM 201", "ISLM 301", "ISLM 302", "ISLM 303", "ISLM 304",
+                "ISLM 305/CRST 354/SOCL 305", "ISLM 306/CRST 355", "ISLM 402", "ISLM 403", "ISLM 407/CRST 454"
+              ]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in Islamic Studies",
+      "page": 283,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "elective": 18, "major": 39 },
+      "core": ["ISLM 104", "ISLM 201", "ISLM 202", "ISLM 301", "ISLM 302", "ISLM 401/CRST 453", "ISLM 499/CRST 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Islamic Studies electives",
+          "slot": "Islamic Studies elective",
+          "credits": 18,
+          "depts": ["ISLM"],
+          "courses": [
+            "ISLM 101", "ISLM 103", "ISLM 303", "ISLM 304", "ISLM 305/CRST 354/SOCL 305", "ISLM 306/CRST 355",
+            "ISLM 402", "ISLM 403", "ISLM 406/CRST 455", "ISLM 407/CRST 454"
+          ]
+        }
+      ],
+      "notes": [
+        "The requirements leave out ISLM 498 (internship), but its description says it is needed to graduate. Ask the department."
+      ],
+      "minors": [
+        {
+          "id": "islm-minor",
+          "label": "Islamic Studies",
+          "page": 283,
+          "stated": { "elective": 9 },
+          "minGpa": 2,
+          "core": ["ISLM 104", "ISLM 202", "ISLM 401/CRST 453"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Islamic Studies electives",
+              "slot": "Islamic Studies elective",
+              "credits": 9,
+              "depts": ["ISLM"],
+              "courses": [
+                "ISLM 101", "ISLM 103", "ISLM 201", "ISLM 301", "ISLM 302", "ISLM 303", "ISLM 304",
+                "ISLM 305/CRST 354/SOCL 305", "ISLM 306/CRST 355", "ISLM 402", "ISLM 403", "ISLM 407/CRST 454"
+              ]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Studies in Islamic Studies",
+      "page": 336,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 30, "elective": 24, "major": 54 },
+      "core": [
+        "ISLM 104", "ISLM 201", "ISLM 202", "ISLM 301", "ISLM 302", "ISLM 304", "ISLM 305/CRST 354/SOCL 305",
+        "ISLM 401/CRST 453", "ISLM 498", "ISLM 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Islamic Studies electives",
+          "slot": "Islamic Studies elective",
+          "credits": 24,
+          "depts": ["ISLM"]
+        }
+      ],
+      "notes": [],
+      "minors": [
+        {
+          "id": "islm-minor",
+          "label": "Islamic Studies",
+          "page": 336,
+          "stated": { "core": 9, "elective": 9, "major": 18 },
+          "minGpa": 2,
+          "core": ["ISLM 104", "ISLM 202", "ISLM 401/CRST 453"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Islamic Studies electives",
+              "slot": "Islamic Studies elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["ISLM"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}

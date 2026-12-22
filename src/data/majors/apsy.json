@@ -1,0 +1,247 @@
+{
+  "id": "apsy",
+  "program": "Applied Psychology",
+  "short": "Applied Psych",
+  "depts": ["PSYC"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies in Applied Psychology",
+      "page": 166,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 54 },
+      "core": [
+        "PSYC 100", "PSYC 150", "PSYC 220", "PSYC 290", "PSYC 301", "PSYC 305", "PSYC 310", "PSYC 315", "PSYC 340",
+        "PSYC 350", "PSYC 360", "PSYC 385", "PSYC 415", "PSYC 430", "PSYC 440", "PSYC 450", "PSYC 465"
+      ],
+      "electives": [
+        {
+          "id": "thesis",
+          "label": "PSYC 499 or two upper-level courses",
+          "slot": "PSYC 499 or a 300/400-level course",
+          "credits": 6,
+          "depts": ["PSYC"],
+          "minLevel": 300
+        }
+      ],
+      "notes": [
+        "The two upper-level electives are what the catalog asks of students who do not take PSYC 499 (6 credits); PSYC 499 fills them instead."
+      ],
+      "known": [
+        "The catalog gives a minimum of 54 credits, but its core list alone adds up to 55, before PSYC 499 or the two courses that replace it."
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in Applied Psychology",
+      "page": 225,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 54 },
+      "core": [
+        "PSYC 100", "PSYC 150", "PSYC 220",
+        { "code": "PSYC 298/PSYC 450", "credits": 3, "title": "History and Systems of Psychology" }, "PSYC 301",
+        "PSYC 305", "PSYC 310", "PSYC 315", "PSYC 340", "PSYC 350", "PSYC 360", "PSYC 385", "PSYC 415", "PSYC 430",
+        "PSYC 440/PSYC 465"
+      ],
+      "electives": [
+        {
+          "id": "thesis",
+          "label": "PSYC 499 or two upper-level courses",
+          "slot": "PSYC 499 or a 300/400-level course",
+          "credits": 6,
+          "depts": ["PSYC"],
+          "minLevel": 300
+        }
+      ],
+      "notes": [
+        "The two upper-level electives are what the catalog asks of students who do not take PSYC 499 (6 credits); PSYC 499 fills them instead.",
+        "PSYC 440 is 3 credits and PSYC 465 is 4; either one counts."
+      ],
+      "known": [
+        "The requirements list PSYC 298, which this catalog never describes. It describes PSYC 450 as History and Systems of Psychology, the title PSYC 298 has in the 2025-26 catalog."
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in Applied Psychology",
+      "page": 269,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 54 },
+      "core": ["PSYC 100", "PSYC 220", "PSYC 305", "PSYC 350", "PSYC 360", "PSYC 415"],
+      "electives": [],
+      "variants": [
+        {
+          "id": "mental-health",
+          "label": "Mental Health",
+          "stated": { "major": 54 },
+          "core": ["PSYC 150", "PSYC 340", "PSYC 430", "PSYC 440", "PSYC 465", "PSYC 467"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 15,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "organizational",
+          "label": "Industrial and Organizational",
+          "stated": { "major": 54 },
+          "core": ["PSYC 105", "PSYC 280", "PSYC 290", "PSYC 301", "PSYC 302", "PSYC 475"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 16,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "leadership",
+          "label": "Leadership and Management",
+          "stated": { "major": 54 },
+          "core": ["PSYC 140", "PSYC 160", "PSYC 230", "PSYC 245", "PSYC 275", "PSYC 280"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 16,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "ai",
+          "label": "Artificial Intelligence",
+          "stated": { "major": 54 },
+          "core": [
+            "PSYC 150", "PSYC 165", "PSYC 225",
+            { "code": "PSYC 354/PSYC 315", "credits": 4, "title": "Cognitive Psychology including Lab" }, "PSYC 335",
+            "PSYC 355"
+          ],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 14,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "forensic",
+          "label": "Forensic Psychology",
+          "stated": { "major": 54 },
+          "core": ["PSYC 340", "PSYC 385", "PSYC 390", "PSYC 395", "PSYC 435", "PSYC 465"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 15,
+              "depts": ["PSYC"]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The catalog names the core courses of each specialization and a minimum of 54 credits; the electives here are the rest of those 54."
+      ],
+      "known": [
+        "The Artificial Intelligence list includes PSYC 315, which this catalog never describes. It describes PSYC 354 as Cognitive Psychology including Lab (4 credits), the title and credits PSYC 315 had in the 2024-25 catalog."
+      ]
+    },
+    "2026-27": {
+      "degree": "BS Applied Psychology",
+      "page": 321,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 60 },
+      "core": ["PSYC 100", "PSYC 220", "PSYC 305", "PSYC 350", "PSYC 360", "PSYC 415", "PSYC 490", "PSYC 498"],
+      "electives": [],
+      "variants": [
+        {
+          "id": "mental-health",
+          "label": "Mental Health",
+          "stated": { "core": 45, "major": 60 },
+          "core": ["PSYC 150", "PSYC 340", "PSYC 430", "PSYC 440", "PSYC 465", "PSYC 467"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 15,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "leadership",
+          "label": "Leadership and Management",
+          "stated": { "core": 44, "major": 60 },
+          "core": ["PSYC 140", "PSYC 160", "PSYC 230", "PSYC 245", "PSYC 275", "PSYC 280"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 16,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "organizational",
+          "label": "Industrial and Organizational",
+          "stated": { "core": 44, "major": 60 },
+          "core": ["PSYC 105", "PSYC 280", "PSYC 290", "PSYC 301", "PSYC 302", "PSYC 475"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 16,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "ai",
+          "label": "Artificial Intelligence",
+          "stated": { "core": 46, "major": 60 },
+          "core": ["PSYC 150", "PSYC 165", "PSYC 225", "PSYC 335", "PSYC 354", "PSYC 355"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 14,
+              "depts": ["PSYC"]
+            }
+          ]
+        },
+        {
+          "id": "forensic",
+          "label": "Forensic Psychology",
+          "stated": { "core": 45, "major": 60 },
+          "core": ["PSYC 340", "PSYC 385", "PSYC 390", "PSYC 395", "PSYC 435", "PSYC 465"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 15,
+              "depts": ["PSYC"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -104,10 +104,9 @@ export const CourseSearch = forwardRef<HTMLInputElement, { m: Model; p: PlanStat
   }, [courses]);
 
   const slotGroups = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const c of courses) if (c.role.kind === 'slot' && !seen.has(c.role.group.id)) seen.set(c.role.group.id, c.role.group.label);
-    return [...seen];
-  }, [courses]);
+    const open = [...new Map(m.result.missing.flatMap((l) => (l.slot && l.pool ? [[l.pool.id, l.pool] as const] : []))).values()];
+    return open.filter((g) => courses.some((c) => c.role.kind === 'slot' && m.roles.fills(c.code, g)));
+  }, [courses, m.result, m.roles]);
 
   const counts = useMemo(() => ({
     needed: courses.filter((c) => c.role.kind === 'required' || c.role.kind === 'slot').length,
@@ -120,13 +119,17 @@ export const CourseSearch = forwardRef<HTMLInputElement, { m: Model; p: PlanStat
     let pool = courses;
     if (filter === 'needed') pool = pool.filter((c) => c.role.kind === 'required' || c.role.kind === 'slot');
     else if (filter === 'retake') pool = pool.filter((c) => c.role.kind === 'retake');
-    else if (filter.startsWith('g:')) pool = pool.filter((c) => c.role.kind === 'slot' && c.role.group.id === filter.slice(2));
+    else if (filter.startsWith('g:')) {
+      // Every course that would do, also those that suit another open group as well.
+      const g = slotGroups.find((x) => x.id === filter.slice(2));
+      pool = g ? pool.filter((c) => c.role.kind === 'slot' && m.roles.fills(c.code, g)) : [];
+    }
     if (dept) pool = pool.filter((c) => c.code.startsWith(`${dept} `));
     if (fits) pool = pool.filter((c) => p.inPlan(c.code) || fitsPlan(c));
     const nq = normalise(q);
     if (!nq) return pool;
     return fuzzysort.go(nq, pool, { keys: ['key', 'instructors'], threshold: 0.3, limit: 200 }).map((r) => r.obj);
-  }, [courses, filter, fits, q, p, dept]);
+  }, [courses, filter, fits, q, p, dept, slotGroups, m.roles]);
 
   const shown = results.slice(0, limit);
   const showSeats = hasSeatCounts(m.term?.sections ?? []);
@@ -178,7 +181,7 @@ export const CourseSearch = forwardRef<HTMLInputElement, { m: Model; p: PlanStat
 
       {m.bare ? null : <div className="no-scrollbar -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 md:-mx-5 md:px-5">
         <Chip on={filter === 'needed'} onClick={() => setFilter('needed')} count={counts.needed}>Needed</Chip>
-        {slotGroups.map(([id, label]) => (
+        {slotGroups.map(({ id, label }) => (
           <Chip key={id} on={filter === `g:${id}`} onClick={() => setFilter(filter === `g:${id}` ? 'needed' : `g:${id}`)}>{label}</Chip>
         ))}
         {counts.retake ? <Chip on={filter === 'retake'} onClick={() => setFilter(filter === 'retake' ? 'needed' : 'retake')} count={counts.retake}>Retakes</Chip> : null}

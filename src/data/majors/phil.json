@@ -1,0 +1,166 @@
+{
+  "id": "phil",
+  "program": "Philosophy",
+  "short": "Philosophy",
+  "depts": ["PHIL"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies (Hons) Philosophy",
+      "page": 149,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221", "PHIL 331", { "code": "PHIL 499", "credits": 3 }],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Philosophy electives",
+          "slot": "Philosophy elective",
+          "need": 7,
+          "each": 3,
+          "depts": ["PHIL"]
+        }
+      ],
+      "notes": ["PHIL 499 is the senior capstone, which has an internship as a prerequisite."],
+      "minors": [
+        {
+          "id": "phil-minor",
+          "label": "Philosophy",
+          "page": 149,
+          "stated": { "major": 18 },
+          "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Philosophy electives",
+              "slot": "Philosophy elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["PHIL"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies (Hons) Philosophy",
+      "page": 203,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221", "PHIL 331", "PHIL 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Philosophy electives",
+          "slot": "Philosophy elective",
+          "need": 7,
+          "each": 3,
+          "depts": ["PHIL"]
+        }
+      ],
+      "notes": ["PHIL 499 is the senior capstone, which has an internship as a prerequisite."],
+      "minors": [
+        {
+          "id": "phil-minor",
+          "label": "Philosophy",
+          "page": 203,
+          "stated": { "major": 18 },
+          "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Philosophy electives",
+              "slot": "Philosophy elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["PHIL"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies Philosophy",
+      "page": 242,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221", "PHIL 331", "PHIL 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Philosophy electives",
+          "slot": "Philosophy elective",
+          "need": 7,
+          "each": 3,
+          "depts": ["PHIL"]
+        }
+      ],
+      "notes": ["PHIL 499 is the senior capstone, which has an internship as a prerequisite."],
+      "minors": [
+        {
+          "id": "phil-minor",
+          "label": "Philosophy",
+          "page": 243,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Philosophy electives",
+              "slot": "Philosophy elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["PHIL"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Studies in Philosophy",
+      "page": 291,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 21, "elective": 33, "major": 54 },
+      "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221", "PHIL 331", "PHIL 498", "PHIL 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Philosophy electives",
+          "slot": "Philosophy elective",
+          "need": 11,
+          "each": 3,
+          "depts": ["PHIL"]
+        }
+      ],
+      "notes": [],
+      "minors": [
+        {
+          "id": "phil-minor",
+          "label": "Philosophy",
+          "page": 292,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": ["PHIL 101", "PHIL 201", "PHIL 202", "PHIL 221"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Philosophy electives",
+              "slot": "Philosophy elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["PHIL"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}

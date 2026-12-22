@@ -58,8 +58,8 @@ export async function downloadTranscriptPdf(m: Model, who: (r: Row) => string | 
 
   doc.setTitle('Transcript');
   doc.setSubject(`${m.catalog.label} · CGPA ${m.result.stats.att ? num(m.result.stats.cgpa) : '–'}`);
-  doc.setCreator('FCCU CS Audit');
-  doc.setProducer('FCCU CS Audit');
+  doc.setCreator('FCCU Audit');
+  doc.setProducer('FCCU Audit');
   doc.setCreationDate(made);
   // The rows, for the import screen to read back. setTitle above has made the info dictionary.
   (doc.context.lookup(doc.context.trailerInfo.Info) as PDFDict).set(PDFName.of(TABLE_KEY), PDFHexString.fromText(tableText(rows)));
@@ -193,7 +193,7 @@ export async function downloadTranscriptPdf(m: Model, who: (r: Row) => string | 
 
   pages.forEach((p, i) => {
     page = p;
-    text('Made with FCCU CS Audit · not an official transcript', M, H - 24, 7.5, sans, { color: c.fg3 });
+    text('Made with FCCU Audit · not an official transcript', M, H - 24, 7.5, sans, { color: c.fg3 });
     text(`${i + 1} / ${pages.length}`, M + CW, H - 24, 7.5, sans, { color: c.fg3 }, 'right');
   });
 

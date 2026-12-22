@@ -6,3 +6,4 @@ export * from './gpa';
 export * from './plan';
 export * from './notices';
 export * from './share';
+export * from './path';

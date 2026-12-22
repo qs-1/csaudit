@@ -3,7 +3,9 @@ import { motion } from 'motion/react';
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { Mark } from '@/app/Mark';
 import { SAMPLE_TRANSCRIPT } from '@/data/sample';
-import { CURRENT, TERMS } from '@/data/registry';
+import { CURRENT, loadBundle, MAJORS, TERMS, YEARS, yearFor } from '@/data/registry';
+import { programId, splitId } from '@/data/compose';
+import { toast } from 'sonner';
 import { isScheduleTranscript, type CreditLookup } from '@/engine';
 import { REPO } from '@/lib/links';
 import { openFeedback } from '@/features/feedback/Feedback';
@@ -12,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { actions, useStore } from '@/state/store';
 import { Button } from '@/ui/button';
 import { Card } from '@/ui/card';
+import { Select } from '@/ui/controls';
 import { HowTo, markHowTo, seenHowTo } from './HowTo';
 
 const NOT_FOUND = 'No courses found in that text. Open the unofficial transcript in Empower, select everything (Ctrl A), copy, and paste it here.';
@@ -23,6 +26,7 @@ export function Import() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
+  const [major, setMajor] = useState(() => splitId(useStore.getState().programId ?? '')?.major ?? ''); // empty: worked out from the courses
   const fileRef = useRef<HTMLInputElement>(null);
   // First visit: how to copy the transcript, once the screen has settled. After that it's one click away.
   const [howTo, setHowTo] = useState(false);
@@ -39,7 +43,26 @@ export function Import() {
     if (isScheduleTranscript(raw)) {
       try { credits = await (await import('@/data/history')).historicCredits(); } catch { credits = (code) => CURRENT.credits[code]; }
     }
-    if (actions.load(raw, credits)) { go('overview'); return true; }
+    if (actions.load(raw, credits)) {
+      let year = yearFor(useStore.getState().transcript!.rows);
+      const entry = raw === SAMPLE_TRANSCRIPT ? undefined : MAJORS.find((x) => x.id === major);
+      if (entry) {
+        // A major newer than the student's catalog (Data Analytics): the closest catalog that has it.
+        if (!entry.years[year]) {
+          const has = YEARS.filter((y) => entry.years[y]);
+          const near = has.find((y) => y > year) ?? has[has.length - 1]!;
+          toast(`${entry.program} isn't in the ${year.replace('-', '/')} catalog`, { description: `Using ${near.replace('-', '/')}, the closest one that has it.` });
+          year = near;
+        }
+        actions.setProgram(programId(entry.id, year));
+      }
+      // That year's majors first, so the overview arrives whole. Offline, the shell says so and offers to try again.
+      setBusy(true);
+      try { await loadBundle(year); } catch { /* handled by the model */ }
+      setBusy(false);
+      go('overview');
+      return true;
+    }
     setError(fail);
     return false;
   };
@@ -92,15 +115,21 @@ export function Import() {
       >
         <div className="flex items-center gap-2.5 pt-6 md:pt-0">
           <Mark className="size-7" />
-          <span className="text-base font-medium">FCCU CS Audit</span>
+          <span className="text-base font-medium">FCCU Audit</span>
         </div>
 
         <h1 className="display mt-10 text-[34px] leading-[1.05] md:mt-12 md:text-[40px]">Import your<br className="md:hidden" /> transcript</h1>
         <p className="mt-3 text-md text-fg-2">Paste your unofficial transcript from Empower, or use the PDF.</p>
-        <p className="mt-1 text-sm text-fg-3">For BS Computer Science only. Other majors' requirements aren't included yet.</p>
+        <Select
+          label="Major"
+          className="mt-6"
+          value={major}
+          onChange={setMajor}
+          options={[{ value: '', label: 'Work out my major', detail: 'From the courses on it' }, ...MAJORS.map((m) => ({ value: m.id, label: m.program }))]}
+        />
 
         <Card
-          className={cn('relative mt-8 flex flex-col overflow-hidden transition-shadow', drag && 'ring-1 ring-fg-3')}
+          className={cn('relative mt-3 flex flex-col overflow-hidden transition-shadow', drag && 'ring-1 ring-fg-3')}
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
           onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDrag(false); }}
           onDrop={onDrop}
@@ -164,7 +193,7 @@ export function Import() {
 
         {/* The planner works without a transcript, just without degree requirements. */}
         <div className="mt-auto pt-10 md:mt-12 md:pt-0" style={{ paddingBottom: 'max(24px, var(--safe-b))' }}>
-          <div className="grid grid-cols-2 gap-3 max-[359px]:grid-cols-1 md:gap-4">
+          <div className="grid grid-cols-2 gap-3 max-[359px]:grid-cols-1 md:grid-cols-3 md:gap-4">
             <Entry
               title="Make a schedule"
               sub={`${TERMS[TERMS.length - 1]?.label ?? 'Next term'} sections, clashes and seats`}
@@ -178,6 +207,14 @@ export function Import() {
               onClick={() => { actions.planOnly(); go('seats'); }}
             >
               <AlertPreview />
+            </Entry>
+            <Entry
+              title="Browse degrees"
+              sub={`${MAJORS.length} majors, semester by semester`}
+              onClick={() => { actions.planOnly(); go('degrees'); }}
+              className="max-md:col-span-2 max-[359px]:col-span-1"
+            >
+              <DegreePreview />
             </Entry>
           </div>
           <p className="mt-5 text-center text-xs text-fg-3">
@@ -194,9 +231,9 @@ export function Import() {
 
 /* ---------- Ways in without a transcript ---------- */
 
-function Entry({ title, sub, onClick, children }: { title: string; sub: string; onClick: () => void; children: ReactNode }) {
+function Entry({ title, sub, onClick, className, children }: { title: string; sub: string; onClick: () => void; className?: string; children: ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="press group flex flex-col rounded-card bg-surface p-4 text-left shadow-soft transition-shadow hover:shadow-card md:p-5">
+    <button type="button" onClick={onClick} className={cn('press group flex flex-col rounded-card bg-surface p-4 text-left shadow-soft transition-shadow hover:shadow-card md:p-5', className)}>
       <div className="h-[76px] w-full" aria-hidden>{children}</div>
       <span className="mt-4 flex items-center gap-1 text-base font-medium">
         {title}
@@ -242,6 +279,20 @@ function AlertPreview() {
     <div className="flex h-full flex-col justify-center gap-1.5">
       {note('MATH 107 C', '1 of 35 open · now', true)}
       {note('COMP 421 F', 'New section', false)}
+    </div>
+  );
+}
+
+/** Eight semesters filling up, like the path. */
+function DegreePreview() {
+  const terms = [[0, 1, 2], [0, 1, 2, 4], [0, 0, 1], [0, 1, 4, 2], [0, 0, 2, 1], [0, 0, 4], [0, 4, 0, 1], [0, 0]];
+  return (
+    <div className="flex h-full items-end gap-1">
+      {terms.map((t, i) => (
+        <div key={i} className="flex flex-1 flex-col-reverse gap-[3px]">
+          {t.map((c, k) => <span key={k} className="h-4 rounded-[4px]" style={{ background: `rgb(var(--c${c}))` }} />)}
+        </div>
+      ))}
     </div>
   );
 }

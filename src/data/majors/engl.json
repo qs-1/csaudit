@@ -1,0 +1,197 @@
+{
+  "id": "engl",
+  "program": "English",
+  "short": "English",
+  "depts": ["ENGL", "LING"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies English",
+      "page": 82,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "ENGL 201", "LING 217", "ENGL 301", "ENGL 307", "ENGL 315", "ENGL 403",
+        { "code": "ENGL 498", "credits": 0, "title": "Internship Program" }, "ENGL 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "English and Linguistics electives",
+          "slot": "English or Linguistics elective",
+          "credits": 27,
+          "depts": ["ENGL", "LING"]
+        }
+      ],
+      "notes": [
+        "ENGL 498 (internship) carries no credits in this catalog.",
+        "The catalog leaves the remaining courses to your interests and career goals, and says linguistics courses can also be taken.",
+        "The department holds an entry test each semester for the English major. A student who fails can take it again or do the minor.",
+        "ENGL 498 (internship) needs a CGPA of 2.75 or above."
+      ],
+      "minors": [
+        {
+          "id": "engl-minor",
+          "label": "English Literature",
+          "page": 83,
+          "stated": { "major": 24 },
+          "core": ["ENGL 201", "ENGL 301", "ENGL 307", "ENGL 315"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "English Literature electives",
+              "slot": "English elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["ENGL"]
+            }
+          ],
+          "notes": ["Open to students from all disciplines with a CGPA of at least 2.50."]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in English Literature",
+      "page": 112,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": ["ENGL 201", "LING 217", "ENGL 301", "ENGL 307", "ENGL 315", "ENGL 403", "ENGL 498", "ENGL 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "English and Linguistics electives",
+          "slot": "English or Linguistics elective",
+          "credits": 24,
+          "depts": ["ENGL", "LING"]
+        }
+      ],
+      "notes": [
+        "The catalog leaves the remaining courses to your interests and career goals, and says linguistics courses can also be taken.",
+        "The department holds an entry test each semester for the English major. A student who fails can take it again or do the minor.",
+        "ENGL 498 (internship) needs a CGPA of 2.75 or above."
+      ],
+      "minors": [
+        {
+          "id": "engl-minor",
+          "label": "English Literature",
+          "page": 112,
+          "stated": { "major": 18 },
+          "core": ["ENGL 201", "ENGL 301", "ENGL 307", "ENGL 315"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "English electives, 300 level or above",
+              "slot": "English elective (300 or above)",
+              "need": 2,
+              "each": 3,
+              "depts": ["ENGL"],
+              "minLevel": 300
+            }
+          ],
+          "notes": ["Open to students from all disciplines with a CGPA of at least 2.50."],
+          "known": [
+            "The catalog speaks of \"the remaining four\" courses and then of \"the two elective courses\". Two are counted here, which is what 18 credits leave room for."
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in English Literature",
+      "page": 137,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": ["ENGL 201", "LING 217", "ENGL 301", "ENGL 307", "ENGL 315", "ENGL 403", "ENGL 498", "ENGL 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "English and Linguistics electives",
+          "slot": "English or Linguistics elective",
+          "credits": 24,
+          "depts": ["ENGL", "LING"]
+        }
+      ],
+      "notes": [
+        "The catalog leaves the remaining courses to your interests and career goals, and says linguistics courses can also be taken.",
+        "The department holds an entry test each semester for the English major. A student who fails can take it again or do the minor.",
+        "ENGL 498 (internship) needs a CGPA of 2.75 or above."
+      ],
+      "minors": [
+        {
+          "id": "engl-minor",
+          "label": "English Literature",
+          "page": 137,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["ENGL 201", "ENGL 301", "ENGL 307", "ENGL 315"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "English electives, 300 level or above",
+              "slot": "English elective (300 or above)",
+              "need": 2,
+              "each": 3,
+              "depts": ["ENGL"],
+              "minLevel": 300
+            }
+          ],
+          "notes": ["Open to students from all disciplines with a CGPA of at least 2.50."],
+          "known": [
+            "The catalog speaks of \"the remaining four\" courses and then of \"the two elective courses\". Two are counted here, which is what 18 credits leave room for.",
+            "The catalog's general rules say no minimum CGPA is needed to declare a minor, but this minor's own section asks for 2.50."
+          ]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Studies in English",
+      "page": 158,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 27, "elective": 27, "major": 54 },
+      "core": [
+        "ENGL 201", "LING 217", "ENGL 301", "ENGL 307", "ENGL 315", "ENGL 331", "ENGL 403", "ENGL 498", "ENGL 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "English and Linguistics electives",
+          "slot": "English or Linguistics elective",
+          "credits": 27,
+          "depts": ["ENGL", "LING"]
+        }
+      ],
+      "notes": [
+        "The catalog leaves the remaining courses to your interests and career goals, and says linguistics courses can also be taken.",
+        "The department holds an entry test each semester for the English major. A student who fails can take it again or do the minor.",
+        "ENGL 498 (internship) needs a CGPA of 2.75 or above."
+      ],
+      "minors": [
+        {
+          "id": "engl-minor",
+          "label": "English",
+          "page": 159,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": ["ENGL 201", "ENGL 301", "ENGL 307", "ENGL 315"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "English electives, 300 level or above",
+              "slot": "English elective (300 or above)",
+              "need": 2,
+              "each": 3,
+              "depts": ["ENGL"],
+              "minLevel": 300
+            }
+          ],
+          "notes": ["Open to students from all disciplines with a CGPA of at least 2.50."],
+          "known": [
+            "The catalog's general rules say no minimum CGPA is needed to declare a minor, but this minor's own section asks for 2.50."
+          ]
+        }
+      ]
+    }
+  }
+}

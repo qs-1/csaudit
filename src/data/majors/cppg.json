@@ -1,0 +1,60 @@
+{
+  "id": "cppg",
+  "program": "Public Policy and Administration",
+  "short": "Public Policy",
+  "depts": ["CPPG"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Public Policy and Administration",
+      "page": 78,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 33, "elective": 21, "major": 54 },
+      "core": [
+        "CPPG 101", "CPPG 111", "CPPG 121", "CPPG 201", "CPPG 211", "CPPG 221", "CPPG 301", "CPPG 311", "CPPG 321",
+        "CPPG 498", "CPPG 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Public Policy electives",
+          "slot": "Public Policy elective",
+          "need": 7,
+          "each": 3,
+          "depts": ["CPPG"],
+          "courses": [
+            "CPPG 302", "CPPG 303", "CPPG 312", "CPPG 313", "CPPG 322", "CPPG 323", "CPPG 401", "CPPG 402",
+            "CPPG 403", "CPPG 404", "CPPG 411", "CPPG 412", "CPPG 413", "CPPG 414", "CPPG 421", "CPPG 422"
+          ]
+        }
+      ],
+      "minors": [
+        {
+          "id": "cppg-minor",
+          "label": "Public Policy and Administration",
+          "page": 79,
+          "stated": { "core": 12, "elective": 6 },
+          "minGpa": 2,
+          "core": ["CPPG 101", "CPPG 111", "CPPG 201", "CPPG 211"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Public Policy electives",
+              "slot": "300 or 400-level elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["CPPG"],
+              "courses": [
+                "CPPG 302", "CPPG 303", "CPPG 311", "CPPG 312", "CPPG 313", "CPPG 321", "CPPG 322", "CPPG 323",
+                "CPPG 401", "CPPG 402", "CPPG 403", "CPPG 411", "CPPG 412", "CPPG 413", "CPPG 414", "CPPG 421",
+                "CPPG 422"
+              ],
+              "minLevel": 300
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}

@@ -3,14 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Degree audit and semester planner for FCCU. Runs in the browser.",
+  "description": "Degree audit and semester planner for every FCCU major. Runs in the browser.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "data:convert": "node scripts/convert-sections.mjs"
+    "data:convert": "node scripts/convert-sections.mjs",
+    "data:majors": "node scripts/check-majors.mjs && node scripts/build-majors.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.1.0",

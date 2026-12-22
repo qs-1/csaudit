@@ -1,0 +1,296 @@
+{
+  "id": "mcom",
+  "program": "Mass Communication",
+  "short": "Mass Comm",
+  "depts": ["MCOM"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies in Mass Communication",
+      "page": 126,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 18, "elective": 30, "major": 48 },
+      "core": ["MCOM 201", "MCOM 301", "MCOM 310", "MCOM 409", "MCOM 498", "MCOM 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Mass Communication electives",
+          "slot": "Mass Communication elective",
+          "credits": 30,
+          "depts": ["MCOM"]
+        }
+      ],
+      "plain": true,
+      "variants": [
+        {
+          "id": "print",
+          "label": "Print and Electronic Media",
+          "stated": { "elective": 15, "major": 48 },
+          "core": ["MCOM 202", "MCOM 302", "MCOM 401", "MCOM 402", "MCOM 410"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 15,
+              "depts": ["MCOM"]
+            }
+          ]
+        },
+        {
+          "id": "ads",
+          "label": "Advertising and Public Relations",
+          "stated": { "elective": 15, "major": 48 },
+          "core": ["MCOM 200", "MCOM 303", "MCOM 304", "MCOM 400", "MCOM 415"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 15,
+              "depts": ["MCOM"]
+            }
+          ]
+        }
+      ],
+      "notes": ["MCOM 498 is a mandatory internship."],
+      "minors": [
+        {
+          "id": "mcom-minor",
+          "label": "Mass Communication",
+          "page": 127,
+          "stated": { "major": 18 },
+          "core": ["MCOM 101", "MCOM 201", "MCOM 301", "MCOM 310"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 6,
+              "depts": ["MCOM"]
+            }
+          ],
+          "notes": [
+            "The catalog names only the four core courses; the other 6 credits are counted from MCOM courses."
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in Mass Communication",
+      "page": 177,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 18, "elective": 30, "major": 48 },
+      "core": ["MCOM 201", "MCOM 301", "MCOM 310", "MCOM 409", "MCOM 498", "MCOM 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Mass Communication electives",
+          "slot": "Mass Communication elective",
+          "credits": 30,
+          "depts": ["MCOM"]
+        }
+      ],
+      "plain": true,
+      "variants": [
+        {
+          "id": "print",
+          "label": "Print and Electronic Media",
+          "stated": { "elective": 15, "major": 48 },
+          "core": ["MCOM 202", "MCOM 302", "MCOM 401", "MCOM 402", "MCOM 410"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 15,
+              "depts": ["MCOM"]
+            }
+          ]
+        },
+        {
+          "id": "ads",
+          "label": "Advertising and Public Relations",
+          "stated": { "elective": 15, "major": 48 },
+          "core": ["MCOM 200", "MCOM 303", "MCOM 304", "MCOM 400", "MCOM 415"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 15,
+              "depts": ["MCOM"]
+            }
+          ]
+        }
+      ],
+      "notes": ["MCOM 498 is a mandatory internship."],
+      "minors": [
+        {
+          "id": "mcom-minor",
+          "label": "Mass Communication",
+          "page": 177,
+          "stated": { "major": 18 },
+          "core": ["MCOM 101", "MCOM 201", "MCOM 301", "MCOM 310"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 6,
+              "depts": ["MCOM"]
+            }
+          ],
+          "notes": [
+            "The catalog names only the four core courses; the other 6 credits are counted from MCOM courses."
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in Mass Communication",
+      "page": 212,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 18, "elective": 30, "major": 48 },
+      "core": ["MCOM 201", "MCOM 301", "MCOM 409", { "code": "MCOM 414", "credits": 3 }, "MCOM 498", "MCOM 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Mass Communication electives",
+          "slot": "Mass Communication elective",
+          "credits": 30,
+          "depts": ["MCOM"]
+        }
+      ],
+      "plain": true,
+      "variants": [
+        {
+          "id": "print",
+          "label": "Print and Electronic Media",
+          "stated": { "elective": 15, "major": 48 },
+          "core": ["MCOM 202", "MCOM 302", "MCOM 401", "MCOM 402", "MCOM 410"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 15,
+              "depts": ["MCOM"]
+            }
+          ]
+        },
+        {
+          "id": "ads",
+          "label": "Advertising and Public Relations",
+          "stated": { "elective": 15, "major": 48 },
+          "core": ["MCOM 200", "MCOM 303", "MCOM 304", "MCOM 400", "MCOM 415"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 15,
+              "depts": ["MCOM"]
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "minors": [
+        {
+          "id": "mcom-minor",
+          "label": "Mass Communication",
+          "page": 212,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["MCOM 101", "MCOM 201", "MCOM 301", "MCOM 310"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 6,
+              "depts": ["MCOM"]
+            }
+          ],
+          "notes": [
+            "The catalog names only the four core courses; the other 6 credits are counted from MCOM courses."
+          ]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Science in Mass Communication",
+      "page": 241,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 18, "elective": 36, "major": 54 },
+      "core": ["MCOM 201", "MCOM 301", "MCOM 409", "MCOM 414", "MCOM 498", "MCOM 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Mass Communication electives",
+          "slot": "Mass Communication elective",
+          "credits": 36,
+          "depts": ["MCOM"]
+        }
+      ],
+      "plain": true,
+      "variants": [
+        {
+          "id": "print",
+          "label": "Print and Electronic Media",
+          "stated": { "elective": 21, "major": 54 },
+          "core": ["MCOM 202", "MCOM 302", "MCOM 401", "MCOM 402", "MCOM 410"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 21,
+              "depts": ["MCOM"]
+            }
+          ]
+        },
+        {
+          "id": "ads",
+          "label": "Advertising and Public Relations",
+          "stated": { "elective": 21, "major": 54 },
+          "core": ["MCOM 200", "MCOM 303", "MCOM 304", "MCOM 400", "MCOM 415"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 21,
+              "depts": ["MCOM"]
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "minors": [
+        {
+          "id": "mcom-minor",
+          "label": "Mass Communication",
+          "page": 243,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": ["MCOM 101", "MCOM 201", "MCOM 301", "MCOM 310"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Mass Communication electives",
+              "slot": "Mass Communication elective",
+              "credits": 6,
+              "depts": ["MCOM"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}

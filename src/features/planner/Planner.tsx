@@ -238,7 +238,6 @@ function DesktopPlanner({ m }: { m: Model }) {
   const { copy, clear } = usePlanActions(p);
   const download = () => downloadTimetable(m, p);
   useHotkey('/', useCallback((e: KeyboardEvent) => { e.preventDefault(); searchRef.current?.focus(); }, []));
-  useHotkey('mod+k', useCallback((e: KeyboardEvent) => { e.preventDefault(); searchRef.current?.focus(); }, []));
 
   return (
     <>

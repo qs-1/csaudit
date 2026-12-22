@@ -1,4 +1,4 @@
-import { PROGRAMS } from '@/data/registry';
+import { MajorPicker } from './MajorPicker';
 import type { Model } from '@/state/model';
 import { actions, useStore } from '@/state/store';
 import { ui, useUI } from '@/state/ui';
@@ -12,7 +12,6 @@ import { Sheet } from '@/ui/sheet';
  */
 export function DegreePanel({ m }: { m: Model }) {
   const open = useUI((s) => s.degree);
-  const programId = useStore((s) => s.programId);
   const as = useStore((s) => s.assumptions);
   const { catalog } = m;
   // Courses already passed can't be exempted, so they aren't offered.
@@ -23,20 +22,9 @@ export function DegreePanel({ m }: { m: Model }) {
   return (
     <Sheet open={open} onOpenChange={ui.degree} title="Your degree">
       <div className="divide-y divide-line/70">
-        {PROGRAMS.length > 1 ? (
-          <PanelSection title="Checklist">
-            <Select
-              label="Degree checklist"
-              className="w-full"
-              value={programId ?? ''}
-              onChange={(v) => actions.setProgram(v || null)}
-              options={[
-                { value: '', label: 'Detect from transcript', detail: catalog.label },
-                ...PROGRAMS.map((p) => ({ value: p.id, label: p.label, detail: `${p.catalogYear} checklist` })),
-              ]}
-            />
-          </PanelSection>
-        ) : null}
+        <PanelSection title="Major">
+          <MajorPicker catalog={catalog} />
+        </PanelSection>
 
         <PanelSection title="Requirements">
           <div className="flex min-h-12 items-center justify-between gap-4 py-2">

@@ -1,0 +1,476 @@
+{
+  "id": "socl",
+  "program": "Sociology",
+  "short": "Sociology",
+  "depts": ["SOCL"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies in Sociology",
+      "page": 184,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["SOCL 100", "SOCL 201/CRIM 201", "SOCL 301", "SOCL 350", "SOCL 494", "SOCL 498", "SOCL 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Sociology electives",
+          "slot": "Sociology elective",
+          "credits": 18,
+          "depts": ["SOCL"]
+        }
+      ],
+      "also": [
+        { "label": "Sociology courses at the 300 or 400 level", "need": 4, "depts": ["SOCL"], "minLevel": 300 }
+      ],
+      "plain": true,
+      "variants": [
+        {
+          "id": "cultural",
+          "label": "Sociology and Cultural Studies",
+          "stated": { "major": 48 },
+          "core": ["SOCL 223", "SOCL 325"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Sociology electives",
+              "slot": "Sociology elective",
+              "credits": 21,
+              "depts": ["SOCL"]
+            }
+          ],
+          "also": [
+            { "label": "Sociology courses at the 300 or 400 level", "need": 6, "depts": ["SOCL"], "minLevel": 300 }
+          ],
+          "notes": ["This is a separate degree, Bachelor of Studies in Sociology and Cultural Studies (page 184)."]
+        }
+      ],
+      "notes": [
+        "The catalog doesn't say which courses fill the remaining credits; SOCL courses are counted here.",
+        "SOCL 498 needs a CGPA of 2.75 or above, after SOCL 100, 201 and 301."
+      ],
+      "minors": [
+        {
+          "id": "socl-minor",
+          "label": "Sociology",
+          "page": 184,
+          "stated": { "major": 18 },
+          "core": ["SOCL 100", "SOCL 301"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Sociology electives",
+              "slot": "Sociology elective",
+              "credits": 12,
+              "depts": ["SOCL"]
+            }
+          ],
+          "notes": [
+            "The catalog doesn't say which courses fill the remaining credits; SOCL courses are counted here."
+          ],
+          "also": [
+            { "label": "Sociology courses at the 300 or 400 level", "need": 2, "depts": ["SOCL"], "minLevel": 300 }
+          ]
+        },
+        {
+          "id": "crim-minor",
+          "label": "Criminology",
+          "page": 184,
+          "stated": { "major": 18 },
+          "core": ["CRIM 110", "CRIM 220/SOCL 220"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Criminology electives",
+              "slot": "Criminology elective",
+              "credits": 12,
+              "depts": ["CRIM"]
+            }
+          ],
+          "notes": [
+            "The catalog doesn't say which courses fill the remaining credits; CRIM courses are counted here."
+          ],
+          "also": [
+            { "label": "Criminology courses at the 300 or 400 level", "need": 2, "depts": ["CRIM"], "minLevel": 300 }
+          ]
+        },
+        {
+          "id": "demo-minor",
+          "label": "Demography and Population Studies",
+          "page": 184,
+          "stated": { "major": 18 },
+          "core": ["SOCL 110", "STAT 103"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Demography electives",
+              "slot": "Demography elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["ECON", "GEOG", "SOCL"],
+              "courses": ["ECON 210", "GEOG 233", "GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"]
+            }
+          ],
+          "notes": [
+            "GEOG 424 (Population Migration and Implications) is on the elective list, but the catalog has no description of it."
+          ],
+          "also": [
+            {
+              "label": "Electives at the 300 or 400 level",
+              "need": 2,
+              "depts": ["GEOG", "SOCL"],
+              "courses": ["GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"],
+              "minLevel": 300
+            }
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in Sociology",
+      "page": 256,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["SOCL 100", "SOCL 201/CRIM 201", "SOCL 301", "SOCL 350", "SOCL 494", "SOCL 498", "SOCL 499"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Sociology electives",
+          "slot": "Sociology elective",
+          "credits": 18,
+          "depts": ["SOCL"]
+        }
+      ],
+      "also": [
+        { "label": "Sociology courses at the 300 or 400 level", "need": 4, "depts": ["SOCL"], "minLevel": 300 }
+      ],
+      "plain": true,
+      "variants": [
+        {
+          "id": "cultural",
+          "label": "Sociology and Cultural Studies",
+          "stated": { "major": 48 },
+          "core": ["SOCL 223", "SOCL 325"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Sociology electives",
+              "slot": "Sociology elective",
+              "credits": 21,
+              "depts": ["SOCL"]
+            }
+          ],
+          "also": [
+            { "label": "Sociology courses at the 300 or 400 level", "need": 6, "depts": ["SOCL"], "minLevel": 300 }
+          ],
+          "notes": ["This is a separate degree, Bachelor of Studies in Sociology and Cultural Studies (page 257)."]
+        }
+      ],
+      "notes": [
+        "The catalog doesn't say which courses fill the remaining credits; SOCL courses are counted here.",
+        "SOCL 498 needs a CGPA of 2.75 or above, after SOCL 100, 201 and 301."
+      ],
+      "minors": [
+        {
+          "id": "socl-minor",
+          "label": "Sociology",
+          "page": 257,
+          "stated": { "major": 18 },
+          "core": ["SOCL 100", "SOCL 301"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Sociology electives",
+              "slot": "Sociology elective",
+              "credits": 12,
+              "depts": ["SOCL"]
+            }
+          ],
+          "notes": [
+            "The catalog doesn't say which courses fill the remaining credits; SOCL courses are counted here."
+          ],
+          "also": [
+            { "label": "Sociology courses at the 300 or 400 level", "need": 2, "depts": ["SOCL"], "minLevel": 300 }
+          ]
+        },
+        {
+          "id": "crim-minor",
+          "label": "Criminology",
+          "page": 257,
+          "stated": { "major": 18 },
+          "core": ["CRIM 110", "CRIM 220/SOCL 220"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Criminology electives",
+              "slot": "Criminology elective",
+              "credits": 12,
+              "depts": ["CRIM"]
+            }
+          ],
+          "notes": [
+            "The catalog doesn't say which courses fill the remaining credits; CRIM courses are counted here."
+          ],
+          "also": [
+            { "label": "Criminology courses at the 300 or 400 level", "need": 2, "depts": ["CRIM"], "minLevel": 300 }
+          ]
+        },
+        {
+          "id": "demo-minor",
+          "label": "Demography and Population Studies",
+          "page": 257,
+          "stated": { "major": 18 },
+          "core": ["SOCL 110", "STAT 103"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Demography electives",
+              "slot": "Demography elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["ECON", "GEOG", "SOCL"],
+              "courses": ["ECON 210", "GEOG 233", "GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"]
+            }
+          ],
+          "notes": [
+            "GEOG 424 (Population Migration and Implications) is on the elective list, but the catalog has no description of it."
+          ],
+          "also": [
+            {
+              "label": "Electives at the 300 or 400 level",
+              "need": 2,
+              "depts": ["GEOG", "SOCL"],
+              "courses": ["GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"],
+              "minLevel": 300
+            }
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in Sociology",
+      "page": 310,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "SOCL 100", "SOCL 201/CRIM 201", "SOCL 223", "SOCL 301", "SOCL 325", "SOCL 350", "SOCL 494", "SOCL 498",
+        "SOCL 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Sociology electives",
+          "slot": "Sociology elective",
+          "credits": 21,
+          "depts": ["SOCL"]
+        }
+      ],
+      "also": [
+        { "label": "Sociology courses at the 300 or 400 level", "need": 4, "depts": ["SOCL"], "minLevel": 300 }
+      ],
+      "notes": [
+        "The catalog doesn't say which courses fill the remaining credits; SOCL courses are counted here.",
+        "SOCL 498 needs a CGPA of 2.75 or above, after SOCL 100, 201 and 301."
+      ],
+      "known": [
+        "The catalog asks for 48 credits in 14 courses, but 14 courses of 3 credits are only 42. The credits are what is counted here."
+      ],
+      "minors": [
+        {
+          "id": "socl-minor",
+          "label": "Sociology",
+          "page": 310,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["SOCL 100", "SOCL 301"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Sociology electives",
+              "slot": "Sociology elective",
+              "credits": 12,
+              "depts": ["SOCL"]
+            }
+          ],
+          "notes": [
+            "The catalog doesn't say which courses fill the remaining credits; SOCL courses are counted here."
+          ],
+          "also": [
+            { "label": "Sociology courses at the 300 or 400 level", "need": 2, "depts": ["SOCL"], "minLevel": 300 }
+          ]
+        },
+        {
+          "id": "crim-minor",
+          "label": "Criminology",
+          "page": 310,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["CRIM 110", "CRIM 220/SOCL 220"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Criminology electives",
+              "slot": "Criminology elective",
+              "credits": 12,
+              "depts": ["CRIM"]
+            }
+          ],
+          "notes": [
+            "The catalog doesn't say which courses fill the remaining credits; CRIM courses are counted here."
+          ],
+          "also": [
+            { "label": "Criminology courses at the 300 or 400 level", "need": 2, "depts": ["CRIM"], "minLevel": 300 }
+          ]
+        },
+        {
+          "id": "demo-minor",
+          "label": "Demography and Population Studies",
+          "page": 310,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["SOCL 110", "STAT 103"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Demography electives",
+              "slot": "Demography elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["ECON", "GEOG", "SOCL"],
+              "courses": ["ECON 210", "GEOG 233", "GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"]
+            }
+          ],
+          "notes": [
+            "GEOG 424 (Population Migration and Implications) is on the elective list, but the catalog has no description of it."
+          ],
+          "also": [
+            {
+              "label": "Electives at the 300 or 400 level",
+              "need": 2,
+              "depts": ["GEOG", "SOCL"],
+              "courses": ["GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"],
+              "minLevel": 300
+            }
+          ]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Science in Sociology",
+      "page": 372,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 27, "elective": 27, "major": 54 },
+      "core": [
+        "SOCL 100", "SOCL 201/CRIM 201", "SOCL 202", "SOCL 301", "SOCL 325", "SOCL 350", "SOCL 494", "SOCL 498",
+        "SOCL 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Sociology department electives",
+          "slot": "Sociology elective",
+          "credits": 27,
+          "depts": ["SOCL", "CRIM"]
+        }
+      ],
+      "also": [
+        { "label": "Sociology courses at the 300 or 400 level", "need": 8, "depts": ["SOCL"], "minLevel": 300 }
+      ],
+      "notes": [
+        "Electives are \"any course offered by the department\". Its section describes both SOCL and CRIM courses, so both are counted here."
+      ],
+      "minors": [
+        {
+          "id": "socl-minor",
+          "label": "Sociology",
+          "page": 373,
+          "stated": { "core": 6, "elective": 12, "major": 18 },
+          "minGpa": 2,
+          "core": ["SOCL 100", "SOCL 301"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Sociology department electives",
+              "slot": "Sociology elective",
+              "credits": 12,
+              "depts": ["SOCL", "CRIM"]
+            }
+          ],
+          "notes": [
+            "Electives are \"any course offered by the department\". Its section describes both SOCL and CRIM courses, so both are counted here."
+          ],
+          "also": [
+            {
+              "label": "Department courses at the 300 or 400 level",
+              "need": 2,
+              "depts": ["SOCL", "CRIM"],
+              "minLevel": 300
+            }
+          ]
+        },
+        {
+          "id": "crim-minor",
+          "label": "Criminology",
+          "page": 373,
+          "stated": { "core": 6, "elective": 12, "major": 18 },
+          "minGpa": 2,
+          "core": ["CRIM 110", "CRIM 220/SOCL 220"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Sociology department electives",
+              "slot": "Criminology or Sociology elective",
+              "credits": 12,
+              "depts": ["CRIM", "SOCL"]
+            }
+          ],
+          "notes": [
+            "Electives are \"any course offered by the department\". Its section describes both SOCL and CRIM courses, so both are counted here."
+          ],
+          "also": [
+            {
+              "label": "Department courses at the 300 or 400 level",
+              "need": 2,
+              "depts": ["CRIM", "SOCL"],
+              "minLevel": 300
+            }
+          ]
+        },
+        {
+          "id": "demo-minor",
+          "label": "Demography and Population Studies",
+          "page": 373,
+          "stated": { "core": 6, "elective": 12, "major": 18 },
+          "minGpa": 2,
+          "core": ["SOCL 110", "STAT 103"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Demography electives",
+              "slot": "Demography elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["ECON", "GEOG", "SOCL"],
+              "courses": ["ECON 210", "GEOG 233", "GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"]
+            }
+          ],
+          "notes": [
+            "GEOG 424 (Population Migration and Implications) is on the elective list, but the catalog has no description of it."
+          ],
+          "also": [
+            {
+              "label": "Electives at the 300 or 400 level",
+              "need": 2,
+              "depts": ["GEOG", "SOCL"],
+              "courses": ["GEOG 323", "SOCL 335", "GEOG 424", "SOCL 435"],
+              "minLevel": 300
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

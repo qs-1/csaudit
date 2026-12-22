@@ -1,0 +1,291 @@
+{
+  "id": "educ",
+  "program": "Education",
+  "short": "Education",
+  "depts": ["EDUC"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies (Hons) Education",
+      "page": 77,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "EDUC 110", "EDUC 120/PSYC 175", "EDUC 240", "EDUC 300", "EDUC 350", "EDUC 497", "EDUC 498", "EDUC 499",
+        "EDUC 310", "EDUC 320", "EDUC 330", "EDUC 345"
+      ],
+      "electives": [
+        {
+          "id": "pedagogy",
+          "label": "Pedagogy courses",
+          "slot": "Pedagogy course",
+          "need": 2,
+          "each": 3,
+          "depts": ["EDUC"],
+          "courses": ["EDUC 325", "EDUC 355", "EDUC 360", "EDUC 370", "EDUC 373", "EDUC 380", "EDUC 390"]
+        }
+      ],
+      "notes": [
+        "EDUC 310, 320, 330 and 345 come from the supporting courses list, but the catalog names them as courses that should be studied."
+      ],
+      "known": [
+        "The catalog asks for 48 credits (18 core, 23 electives and 6 student teaching, which add up to 47), but the courses it names add up to 45."
+      ],
+      "minors": [
+        {
+          "id": "educ-minor",
+          "label": "Education",
+          "page": 77,
+          "stated": { "major": 18 },
+          "core": ["EDUC 110", "EDUC 120/PSYC 175", "EDUC 300"],
+          "electives": [
+            {
+              "id": "choice",
+              "label": "EDUC 240, 350 or 497",
+              "slot": "EDUC 240, 350 or 497",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": ["EDUC 240", "EDUC 350", "EDUC 497"]
+            },
+            {
+              "id": "supporting",
+              "label": "Supporting course",
+              "slot": "Supporting course",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": [
+                "EDUC 210", "EDUC 260", "EDUC 310", "EDUC 315", "EDUC 320", "EDUC 330", "EDUC 335", "EDUC 340",
+                "EDUC 345", "EDUC 499"
+              ]
+            },
+            {
+              "id": "pedagogy",
+              "label": "Pedagogy course",
+              "slot": "Pedagogy course",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": ["EDUC 325", "EDUC 355", "EDUC 360", "EDUC 370", "EDUC 373", "EDUC 380", "EDUC 390"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies (Hons) Education",
+      "page": 105,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "EDUC 110", "EDUC 120/PSYC 175", "EDUC 240", "EDUC 300", "EDUC 350", "EDUC 497", "EDUC 498", "EDUC 499",
+        "EDUC 310", "EDUC 320", "EDUC 330", "EDUC 345"
+      ],
+      "electives": [
+        {
+          "id": "pedagogy",
+          "label": "Pedagogy courses",
+          "slot": "Pedagogy course",
+          "need": 2,
+          "each": 3,
+          "depts": ["EDUC"],
+          "courses": ["EDUC 325", "EDUC 355", "EDUC 360", "EDUC 370", "EDUC 373", "EDUC 380", "EDUC 390"]
+        }
+      ],
+      "notes": [
+        "EDUC 310, 320, 330 and 345 come from the supporting courses list, but the catalog names them as courses that should be studied."
+      ],
+      "known": [
+        "The catalog asks for 48 credits (18 core, 23 electives and 6 student teaching, which add up to 47), but the courses it names add up to 45."
+      ],
+      "minors": [
+        {
+          "id": "educ-minor",
+          "label": "Education",
+          "page": 105,
+          "stated": { "major": 18 },
+          "core": ["EDUC 110", "EDUC 120/PSYC 175", "EDUC 300"],
+          "electives": [
+            {
+              "id": "choice",
+              "label": "EDUC 240, 350 or 497",
+              "slot": "EDUC 240, 350 or 497",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": ["EDUC 240", "EDUC 350", "EDUC 497"]
+            },
+            {
+              "id": "supporting",
+              "label": "Supporting course",
+              "slot": "Supporting course",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": [
+                "EDUC 210", "EDUC 260", "EDUC 310", "EDUC 315", "EDUC 320", "EDUC 330", "EDUC 335", "EDUC 340",
+                "EDUC 345", "EDUC 499"
+              ]
+            },
+            {
+              "id": "pedagogy",
+              "label": "Pedagogy course",
+              "slot": "Pedagogy course",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": ["EDUC 325", "EDUC 355", "EDUC 360", "EDUC 370", "EDUC 373", "EDUC 380", "EDUC 390"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies Education",
+      "page": 129,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "EDUC 110", "EDUC 120/PSYC 175", "EDUC 240", "EDUC 300", "EDUC 350", "EDUC 497", "EDUC 498", "EDUC 499",
+        "EDUC 310", "EDUC 320", "EDUC 330", "EDUC 345"
+      ],
+      "electives": [
+        {
+          "id": "pedagogy",
+          "label": "Pedagogy courses",
+          "slot": "Pedagogy course",
+          "need": 2,
+          "each": 3,
+          "depts": ["EDUC"],
+          "courses": ["EDUC 325", "EDUC 355", "EDUC 360", "EDUC 370", "EDUC 373", "EDUC 380", "EDUC 390"]
+        }
+      ],
+      "notes": [
+        "EDUC 310, 320, 330 and 345 come from the supporting courses list, but the catalog names them as courses that should be studied."
+      ],
+      "known": [
+        "The catalog asks for 48 credits (18 core, 23 electives and 6 student teaching, which add up to 47), but the courses it names add up to 45."
+      ],
+      "minors": [
+        {
+          "id": "educ-minor",
+          "label": "Education",
+          "page": 129,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["EDUC 110", "EDUC 120/PSYC 175", "EDUC 300"],
+          "electives": [
+            {
+              "id": "choice",
+              "label": "EDUC 240, 350 or 497",
+              "slot": "EDUC 240, 350 or 497",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": ["EDUC 240", "EDUC 350", "EDUC 497"]
+            },
+            {
+              "id": "supporting",
+              "label": "Supporting course",
+              "slot": "Supporting course",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": [
+                "EDUC 210", "EDUC 260", "EDUC 310", "EDUC 315", "EDUC 320", "EDUC 330", "EDUC 335", "EDUC 340",
+                "EDUC 345", "EDUC 499"
+              ]
+            },
+            {
+              "id": "pedagogy",
+              "label": "Pedagogy course",
+              "slot": "Pedagogy course",
+              "need": 1,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": ["EDUC 325", "EDUC 355", "EDUC 360", "EDUC 370", "EDUC 373", "EDUC 380", "EDUC 390"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "BS Education",
+      "page": 146,
+      "total": 132,
+      "minMajor": 2,
+      "stated": { "core": 27, "major": 87 },
+      "core": [
+        "EDUC 110", "EDUC 120/PSYC 175", "EDUC 200", "EDUC 250", "EDUC 497A", "EDUC 497B", "EDUC 497C", "EDUC 498",
+        "EDUC 499"
+      ],
+      "electives": [
+        {
+          "id": "supporting",
+          "label": "Supporting courses",
+          "slot": "Supporting course",
+          "credits": 24,
+          "depts": ["EDUC"],
+          "courses": [
+            "EDUC 210", "EDUC 215", "EDUC 220", "EDUC 230", "EDUC 242", "EDUC 260", "EDUC 270", "EDUC 280", "EDUC 290",
+            "EDUC 316", "EDUC 340", "EDUC 366"
+          ]
+        },
+        {
+          "id": "specialization",
+          "label": "Specialization courses",
+          "slot": "Specialization course",
+          "credits": 18,
+          "depts": ["EDUC"],
+          "courses": ["EDUC 302", "EDUC 336", "EDUC 346", "EDUC 352", "EDUC 386", "EDUC 396"]
+        },
+        {
+          "id": "pedagogy",
+          "label": "Pedagogy courses",
+          "slot": "Pedagogy course",
+          "credits": 18,
+          "depts": ["EDUC"],
+          "courses": ["EDUC 322", "EDUC 325", "EDUC 356", "EDUC 360", "EDUC 376", "EDUC 380", "EDUC 390"]
+        }
+      ],
+      "ge": {
+        "drop": ["UNIV 200", "hum"],
+        "add": ["UNIV 201"],
+        "allow": { "soc": ["EDUC 130", "EDUC 140", "EDUC 160"] }
+      },
+      "notes": [
+        "Any other supporting, specialization or pedagogy course the department offers counts in its own list too.",
+        "General education for this major is 45 credits: UNIV 201 takes the place of UNIV 200, and URDU 101 is the only arts and humanities course.",
+        "The social science course can be EDUC 130, EDUC 140, EDUC 160, any Health and Physical Education course, or a social science outside the major."
+      ],
+      "minors": [
+        {
+          "id": "educ-minor",
+          "label": "Education (Curriculum Studies)",
+          "page": 148,
+          "stated": {},
+          "minGpa": 2,
+          "core": ["EDUC 120/PSYC 175", "EDUC 200", "EDUC 250"],
+          "electives": [
+            {
+              "id": "specialization",
+              "label": "Specialization courses",
+              "slot": "Specialization course",
+              "need": 3,
+              "each": 3,
+              "depts": ["EDUC"],
+              "courses": ["EDUC 302", "EDUC 336", "EDUC 346", "EDUC 352", "EDUC 386", "EDUC 396"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}

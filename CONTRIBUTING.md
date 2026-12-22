@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Anything that makes the app more correct for FCCU CS students is welcome.
+Thanks for helping. Anything that makes the app more correct for FCCU students is welcome.
 
 ## Quick start
 
@@ -12,9 +12,9 @@ npm test        # run before opening a pull request
 
 ## Good first contributions
 
-- **A wrong requirement or credit count.** Open an issue with your batch and what the official checklist says, or fix the batch's file in `src/data/programs/` yourself.
+- **A wrong requirement or credit count.** Open an issue with your major, batch and what the official checklist says, or fix it yourself: `src/data/majors/` (then `npm run data:majors`), or `src/data/programs/` for Computer Science.
 - **A transcript that doesn't read properly.** Open an issue describing what went wrong. Don't attach your real transcript; remove your name and ID first.
-- **A new batch's checklist.** Copy the nearest file in `src/data/programs/`, update it, and add it to `src/data/registry.ts`. The tests check it against the catalog.
+- **A new catalog year.** Add the year to each file in `src/data/majors/` and its general education to `src/data/ge.ts`. For Computer Science, copy the nearest file in `src/data/programs/`, update it, and add it to `src/data/registry.ts`. The tests check it against the catalog.
 
 ## Pull requests
 

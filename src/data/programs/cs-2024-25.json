@@ -82,8 +82,8 @@
       "kind": "all",
       "courses": [
         { "code": "UNIV 100", "title": "Foundation of University Education", "credits": 3 },
-        { "code": "WRCM 101", "title": "Writing and Communication I", "credits": 3 },
-        { "code": "WRCM 102", "title": "Writing and Communication II", "credits": 3, "prereq": ["WRCM 101"] },
+        { "code": "WRCM 101", "title": "Writing and Communication I", "credits": 3, "alt": "ENGL 106" },
+        { "code": "WRCM 102", "title": "Writing and Communication II", "credits": 3, "prereq": ["WRCM 101"], "alt": "ENGL 108" },
         { "code": "URDU 101", "title": "Communicative Urdu", "credits": 3 },
         { "code": "ISLM 101", "title": "Islamic Education", "credits": 3, "alt": "CRST 152" },
         { "code": "PKST 101", "title": "Pakistan Studies", "credits": 3 }
