@@ -1,0 +1,182 @@
+{
+  "id": "psyc",
+  "program": "Psychology",
+  "short": "Psychology",
+  "depts": ["PSYC"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies (Hons) Psychology",
+      "page": 166,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 45 },
+      "core": [
+        "PSYC 100", "PSYC 150", "PSYC 220", "PSYC 280", "PSYC 305", "PSYC 340", "PSYC 360", "PSYC 415", "PSYC 450"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Psychology electives",
+          "slot": "Psychology elective",
+          "credits": 16,
+          "depts": ["PSYC"]
+        }
+      ],
+      "notes": [
+        "The catalog names the core courses and a minimum of 45 credits; the electives here are the rest of those 45."
+      ],
+      "minors": [
+        {
+          "id": "psyc-minor",
+          "label": "Psychology",
+          "page": 167,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["PSYC 100", "PSYC 150"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 12,
+              "depts": ["PSYC"]
+            }
+          ],
+          "notes": ["Open to students with a CGPA of at least 2.00."]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies (Hons) Psychology",
+      "page": 225,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 45 },
+      "core": [
+        "PSYC 100", "PSYC 150", "PSYC 220", "PSYC 280",
+        { "code": "PSYC 298/PSYC 450", "credits": 3, "title": "History and Systems of Psychology" }, "PSYC 305",
+        "PSYC 340", "PSYC 360", "PSYC 415"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Psychology electives",
+          "slot": "Psychology elective",
+          "credits": 16,
+          "depts": ["PSYC"]
+        }
+      ],
+      "notes": [
+        "The catalog names the core courses and a minimum of 45 credits; the electives here are the rest of those 45."
+      ],
+      "known": [
+        "The requirements list PSYC 298, which this catalog never describes. It describes PSYC 450 as History and Systems of Psychology, the title PSYC 298 has in the 2025-26 catalog."
+      ],
+      "minors": [
+        {
+          "id": "psyc-minor",
+          "label": "Psychology",
+          "page": 225,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["PSYC 100", "PSYC 150"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 12,
+              "depts": ["PSYC"]
+            }
+          ],
+          "notes": ["Open to students with a CGPA of at least 2.00."]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies Psychology",
+      "page": 269,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 45 },
+      "core": [
+        "PSYC 100", "PSYC 150", "PSYC 220", "PSYC 280", "PSYC 298", "PSYC 305", "PSYC 340", "PSYC 360", "PSYC 415"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Psychology electives",
+          "slot": "Psychology elective",
+          "credits": 16,
+          "depts": ["PSYC"]
+        }
+      ],
+      "notes": [
+        "The catalog names the core courses and a minimum of 45 credits; the electives here are the rest of those 45."
+      ],
+      "minors": [
+        {
+          "id": "psyc-minor",
+          "label": "Psychology",
+          "page": 269,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["PSYC 100", "PSYC 150"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 12,
+              "depts": ["PSYC"]
+            }
+          ],
+          "notes": ["Open to students with a CGPA of at least 2.00."]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "BS Psychology",
+      "page": 319,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 38, "elective": 16, "major": 54 },
+      "core": [
+        "PSYC 100", "PSYC 150", "PSYC 220", "PSYC 280", "PSYC 298", "PSYC 305", "PSYC 340", "PSYC 350", "PSYC 360",
+        "PSYC 415", "PSYC 490", "PSYC 498"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Psychology electives",
+          "slot": "Psychology elective",
+          "credits": 16,
+          "depts": ["PSYC"]
+        }
+      ],
+      "minors": [
+        {
+          "id": "psyc-minor",
+          "label": "Psychology",
+          "page": 320,
+          "stated": { "core": 6, "elective": 12, "major": 18 },
+          "minGpa": 2,
+          "core": ["PSYC 100", "PSYC 150"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Psychology electives",
+              "slot": "Psychology elective",
+              "credits": 12,
+              "depts": ["PSYC"]
+            }
+          ],
+          "notes": ["Open to students with a CGPA of at least 2.00."],
+          "known": [
+            "The minor is 6 core and 12 elective credits, 18 in all, but its course table prints 18 for the electives alone."
+          ]
+        }
+      ]
+    }
+  }
+}

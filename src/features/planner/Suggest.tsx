@@ -38,7 +38,11 @@ export function Suggest({ m, p, open, onOpenChange }: { m: Model; p: PlanState; 
   const stale = () => { setOptions(null); setWhy([]); };
 
   const offered = (c: string) => (m.sections[c]?.length ?? 0) > 0;
-  const required = m.bare ? [] : m.result.missing.filter((l) => !l.slot && l.readiness !== 'blocked').map((l) => l.code);
+  const required = m.bare ? [] : m.result.missing.filter((l) => !l.slot && l.readiness !== 'blocked').map((l) => {
+    // Under whichever accepted code it runs: the one already planned, else the first offered.
+    const all = [l.code, ...(l.alts ?? [])];
+    return all.find((c) => p.inPlan(c)) ?? all.find(offered) ?? l.code;
+  });
   const missingFromTerm = required.filter((c) => !offered(c));
   // Planned courses first (the registration on the transcript included), then what's still required, then optional
   // courses added here.

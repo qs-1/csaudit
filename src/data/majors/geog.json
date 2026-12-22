@@ -1,0 +1,427 @@
+{
+  "id": "geog",
+  "program": "Geography",
+  "short": "Geography",
+  "depts": ["GEOG"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies (Hons) Geography",
+      "page": 110,
+      "total": 124,
+      "minMajor": 2,
+      "stated": {},
+      "core": [
+        "GEOG 101", { "code": "GEOG 201", "credits": 3 }, "GEOG 274", "GEOG 301", "GEOG 311", "GEOG 313", "GEOG 471",
+        { "code": "GEOG 499", "credits": 6 }
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "human",
+          "label": "Human Geography",
+          "stated": { "major": 39 },
+          "core": [],
+          "electives": [
+            {
+              "id": "gis",
+              "label": "GIS electives",
+              "slot": "GIS elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            },
+            {
+              "id": "human",
+              "label": "Human Geography electives",
+              "slot": "Human Geography or GIS elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": [
+                "GEOG 322", "GEOG 323", "GEOG 324", "GEOG 325", "GEOG 326", "GEOG 421", "GEOG 422", "GEOG 426",
+                "GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physical",
+          "label": "Physical Geography",
+          "stated": { "major": 48 },
+          "core": [],
+          "electives": [
+            {
+              "id": "gis",
+              "label": "GIS electives",
+              "slot": "GIS elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            },
+            {
+              "id": "physical",
+              "label": "Physical Geography electives",
+              "slot": "Physical Geography or GIS elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": [
+                "GEOG 312", "GEOG 314/ENVR 314", "GEOG 396", "GEOG 411", "GEOG 416/ENVR 417", "GEOG 371", "GEOG 372",
+                "GEOG 374", "GEOG 474/ENVR 474"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The catalog does not name the courses \"relating to GIS\"; the ones here are the 300 and 400-level electives it lists under Geographical Techniques and Methods.",
+        "GEOG 499 is a senior project in two parts (A and B) of 3 credits each."
+      ],
+      "minors": [
+        {
+          "id": "geog-minor",
+          "label": "Geography",
+          "page": 111,
+          "stated": { "major": 24 },
+          "core": ["GEOG 210/ENVR 210", "GEOG 220", "GEOG 270"],
+          "electives": [
+            {
+              "id": "upper",
+              "label": "Upper-level electives",
+              "slot": "300 or 400-level elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "minLevel": 300
+            },
+            {
+              "id": "elec",
+              "label": "Geography electives",
+              "slot": "Geography elective",
+              "credits": 9,
+              "depts": ["GEOG"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies (Hons) Geography",
+      "page": 142,
+      "total": 124,
+      "minMajor": 2,
+      "stated": {},
+      "core": [
+        "GEOG 101",
+        { "code": "GEOG 201", "credits": 3, "title": "Introduction to Geospatial Information Science and Technology" },
+        "GEOG 274", "GEOG 301", "GEOG 311", "GEOG 313", "GEOG 471", { "code": "GEOG 499", "credits": 6 }
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "human",
+          "label": "Human Geography",
+          "stated": { "major": 39 },
+          "core": [],
+          "electives": [
+            {
+              "id": "gis",
+              "label": "GIS electives",
+              "slot": "GIS elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            },
+            {
+              "id": "human",
+              "label": "Human Geography electives",
+              "slot": "Human Geography or GIS elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": [
+                "GEOG 322", "GEOG 323", "GEOG 324", "GEOG 325", "GEOG 326", "GEOG 421", "GEOG 422", "GEOG 426",
+                "GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physical",
+          "label": "Physical Geography",
+          "stated": { "major": 48 },
+          "core": [],
+          "electives": [
+            {
+              "id": "gis",
+              "label": "GIS electives",
+              "slot": "GIS elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            },
+            {
+              "id": "physical",
+              "label": "Physical Geography electives",
+              "slot": "Physical Geography or GIS elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": [
+                "GEOG 312", "GEOG 314/ENVR 314", "GEOG 396", "GEOG 411", "GEOG 416/ENVR 417", "GEOG 371", "GEOG 372",
+                "GEOG 374", "GEOG 474/ENVR 474"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The catalog does not name the courses \"relating to GIS\"; the ones here are the 300 and 400-level electives it lists under Geographical Techniques and Methods.",
+        "GEOG 499 is a senior project in two parts (A and B) of 3 credits each."
+      ],
+      "minors": [
+        {
+          "id": "geog-minor",
+          "label": "Geography",
+          "page": 144,
+          "stated": { "major": 18 },
+          "core": ["GEOG 210/ENVR 210", "GEOG 220", "GEOG 270"],
+          "electives": [
+            {
+              "id": "upper",
+              "label": "Upper-level electives",
+              "slot": "300 or 400-level elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "minLevel": 300
+            },
+            {
+              "id": "elec",
+              "label": "Geography electives",
+              "slot": "Geography elective",
+              "credits": 3,
+              "depts": ["GEOG"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies Geography",
+      "page": 173,
+      "total": 124,
+      "minMajor": 2,
+      "stated": {},
+      "core": [
+        "GEOG 101", "GEOG 201", "GEOG 274", "GEOG 301", "GEOG 311", "GEOG 313", "GEOG 471",
+        { "code": "GEOG 499", "credits": 6 }
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "human",
+          "label": "Human Geography",
+          "stated": { "major": 39 },
+          "core": [],
+          "electives": [
+            {
+              "id": "gis",
+              "label": "GIS electives",
+              "slot": "GIS elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            },
+            {
+              "id": "human",
+              "label": "Human Geography electives",
+              "slot": "Human Geography or GIS elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": [
+                "GEOG 322", "GEOG 323", "GEOG 324", "GEOG 325", "GEOG 326", "GEOG 421", "GEOG 422", "GEOG 426",
+                "GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physical",
+          "label": "Physical Geography",
+          "stated": { "major": 48 },
+          "core": [],
+          "electives": [
+            {
+              "id": "gis",
+              "label": "GIS electives",
+              "slot": "GIS elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            },
+            {
+              "id": "physical",
+              "label": "Physical Geography electives",
+              "slot": "Physical Geography or GIS elective",
+              "need": 4,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": [
+                "GEOG 312", "GEOG 314/ENVR 314", "GEOG 396", "GEOG 411", "GEOG 416/ENVR 417", "GEOG 371", "GEOG 372",
+                "GEOG 374", "GEOG 474/ENVR 474"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The catalog does not name the courses \"relating to GIS\"; the ones here are the 300 and 400-level electives it lists under Geographical Techniques and Methods.",
+        "GEOG 499 is a senior project in two parts (A and B) of 3 credits each."
+      ],
+      "minors": [
+        {
+          "id": "geog-minor",
+          "label": "Geography",
+          "page": 175,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["GEOG 210/ENVR 210", "GEOG 220", "GEOG 270"],
+          "electives": [
+            {
+              "id": "upper",
+              "label": "Upper-level electives",
+              "slot": "300 or 400-level elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "minLevel": 300
+            },
+            {
+              "id": "elec",
+              "label": "Geography electives",
+              "slot": "Geography elective",
+              "credits": 3,
+              "depts": ["GEOG"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "BS Geography",
+      "page": 198,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 28, "elective": 24 },
+      "core": [
+        "GEOG 101", "GEOG 201", "GEOG 274", "GEOG 301", "GEOG 311", "GEOG 313", "GEOG 471", "GEOG 498", "GEOG 499"
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "human",
+          "label": "Human Geography",
+          "stated": { "core": 28, "elective": 24, "major": 52 },
+          "core": [],
+          "electives": [
+            {
+              "id": "human",
+              "label": "Human Geography electives",
+              "slot": "Human Geography elective",
+              "need": 5,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": [
+                "GEOG 322", "GEOG 323", "GEOG 324", "GEOG 325", "GEOG 326", "GEOG 421", "GEOG 422", "GEOG 426"
+              ]
+            },
+            {
+              "id": "gis",
+              "label": "GIS or Geospatial Analysis electives",
+              "slot": "GIS elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            }
+          ]
+        },
+        {
+          "id": "physical",
+          "label": "Physical Geography",
+          "stated": { "core": 28, "elective": 24, "major": 53 },
+          "core": [],
+          "electives": [
+            {
+              "id": "physical",
+              "label": "Physical Geography electives",
+              "slot": "Physical Geography elective",
+              "credits": 16,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 312", "GEOG 314/ENVR 314", "GEOG 396", "GEOG 411", "GEOG 416/ENVR 417"]
+            },
+            {
+              "id": "gis",
+              "label": "GIS or Geospatial Analysis electives",
+              "slot": "GIS elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["GEOG"],
+              "courses": ["GEOG 371", "GEOG 372", "GEOG 374", "GEOG 474/ENVR 474"]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Physical Geography needs five Physical Geography electives and the catalog lists exactly five, so all of them are required."
+      ],
+      "known": [
+        "For Physical Geography the catalog gives 24 elective credits and 53 in all in one table and 52 in all in another; its elective lists add up to 25, which makes 53.",
+        "The elective tables print GEOG 372 and GEOG 474 as 3 credits, but their course descriptions say 4."
+      ],
+      "minors": [
+        {
+          "id": "geog-minor",
+          "label": "Geography",
+          "page": 202,
+          "stated": { "core": 9, "elective": 9, "major": 18 },
+          "minGpa": 2,
+          "core": ["GEOG 210/ENVR 210", "GEOG 220", "GEOG 270"],
+          "electives": [
+            {
+              "id": "upper",
+              "label": "Upper-level electives",
+              "slot": "300 or 400-level elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["GEOG"],
+              "minLevel": 300
+            },
+            {
+              "id": "elec",
+              "label": "Geography electives",
+              "slot": "Geography elective",
+              "credits": 3,
+              "depts": ["GEOG"]
+            }
+          ],
+          "notes": [],
+          "known": [
+            "The summary row for the minor prints \"4 (credits)\" core and \"28 (credits)\" elective; the course tables under it say 9 and 9, which is the 18 it asks for."
+          ]
+        }
+      ]
+    }
+  }
+}

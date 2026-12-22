@@ -18,11 +18,24 @@ export interface Row {
 export interface Totals { att: number; ern: number; pts: number }
 export interface Transcript { rows: Row[]; totals: Totals | null }
 
-export interface CatCourse { code: string; title: string; credits: number; prereq?: string[]; alt?: string }
+/** `prereq` entries must all be met; "CHEM 150/CHEM 160" is met by either. `alts` are cross-listed or accepted instead. */
+export interface CatCourse { code: string; title: string; credits: number; prereq?: string[]; alt?: string; alts?: string[] }
 export interface AllGroup { id: string; label: string; kind: 'all'; courses: CatCourse[] }
 export interface PoolGroup {
   id: string; label: string; kind: 'pool'; need: number; credits: number;
   slotLabel: string; depts: string[]; lab?: boolean;
+  /** Only these courses count (a printed list). Without it, any course from `depts`. */
+  courses?: string[];
+  /** Counts besides `depts`: a single course from another department. */
+  plus?: string[];
+  /** Lowest course number that counts: 200 means 200 and above. */
+  minLevel?: number;
+  /** A credit total to reach instead of `need` courses, for pools that mix 3 and 4 credit courses. */
+  creditsNeed?: number;
+  /** A course counted elsewhere in the degree fills this too (general education before the 2026/27 catalog). */
+  shared?: boolean;
+  /** Each course has to come from a different department. */
+  distinct?: boolean;
   /** Courses that met this slot's credits in the checklist's catalog year, with titles. Lets a later drop in credits be noticed. */
   eligible?: Record<string, string>;
 }
@@ -30,6 +43,9 @@ export type Group = AllGroup | PoolGroup;
 
 /** An optional specialization: at least `need` of a pool group's courses taken from `courses`. */
 export interface Track { id: string; label: string; group: string; need: number; courses: string[] }
+
+/** A condition that overlaps with the rest and adds no credits of its own: "8 credits of chemistry". */
+export interface Also { label: string; need?: number; credits?: number; depts?: string[]; courses?: string[]; minLevel?: number }
 
 /** Registration and graduation rules that differ between programs or catalog years. */
 export interface Policy {
@@ -60,6 +76,14 @@ export interface Catalog {
   majorDepts: string[]; majorInclude?: string[]; majorExclude: string[]; poolExclude: string[];
   labCodes: string[]; exemptible: string[];
   groups: Group[]; tracks?: Track[]; deficiency: CatCourse[];
+  /** "cs", "chem": the same major across years. Absent on the CS checklists, which predate the others. */
+  major?: string;
+  degree?: string; // "BS Chemistry"
+  variant?: { id: string; label: string };
+  page?: number; // printed page in the catalog where the requirements start
+  also?: Also[];
+  /** What the format can't check, in the catalog's words. */
+  remarks?: string[];
 }
 
 export interface Assumptions {
@@ -84,7 +108,8 @@ export interface Term {
   sections: Section[];
 }
 
-export type LineState = 'done' | 'ip' | 'missing' | 'exempt';
+/** `covered`: nothing extra to take, a course still to come elsewhere in the degree fills it. */
+export type LineState = 'done' | 'ip' | 'missing' | 'exempt' | 'covered';
 export type Readiness = 'ready' | 'wait' | 'blocked';
 export interface Line {
   key: string;
@@ -98,10 +123,15 @@ export interface Line {
   slot: boolean; // unfilled pool slot (no specific course yet)
   basis: Basis;
   evidence: string;
-  prereq: { code: string; state: 'done' | 'ip' | 'missing' }[];
+  /** `code` reads "CHEM 150 or CHEM 160" when either will do; `any` has the codes. */
+  prereq: { code: string; state: 'done' | 'ip' | 'missing'; any: string[] }[];
   readiness: Readiness;
   lab: boolean;
   depts?: string[];
+  /** Other codes accepted for a named course. */
+  alts?: string[];
+  /** The pool an elective line belongs to: says what can fill it. */
+  pool?: PoolGroup;
 }
 
 export interface Stats { att: number; qp: number; cgpa: number; matt: number; mqp: number; mgpa: number }
@@ -125,6 +155,7 @@ export interface Result {
   stats: Stats;
   upper: { done: number; withIp: number; min: number };
   track: { label: string; done: number; withIp: number; need: number } | null;
+  also: { label: string; done: number; withIp: number; need: number; unit: 'courses' | 'credits' }[];
   semesters: number; // regular semesters on the transcript, including the current one
   currentTerm: string;
   nextTerm: string;

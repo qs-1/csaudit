@@ -1,0 +1,129 @@
+{
+  "id": "micro",
+  "program": "Microbiology",
+  "short": "Microbiology",
+  "depts": ["MBIO"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Microbiology",
+      "page": 226,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 36, "elective": 18, "major": 54 },
+      "core": [
+        "MBIO 201/BIOL 201", "MBIO 202", "MBIO 203/BIOL 203", "MBIO 204", "MBIO 211/BIOT 211", "MBIO 313/BIOL 313",
+        "MBIO 315/BIOL 315/BIOT 315", "MBIO 316/BIOT 316", "MBIO 319/BIOL 319", "MBIO 498", "MBIO 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Microbiology electives, 200 level or above",
+          "slot": "Microbiology elective",
+          "credits": 18,
+          "depts": ["MBIO", "BIOL", "BIOT"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Ask the advisor before counting a course with another code.",
+        "Electives are courses offered by the department. It teaches microbiology, biology and biotechnology, so all three are counted. Ask it which ones it accepts.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": []
+    },
+    "2025-26": {
+      "degree": "BS Microbiology",
+      "page": 195,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 30, "elective": 18, "major": 48 },
+      "core": [
+        "MBIO 201/BIOL 201", "MBIO 202", "MBIO 203/BIOL 203", "MBIO 204", "MBIO 211/BIOT 211",
+        { "code": "MBIO 313", "credits": 4, "title": "Biochemistry or Molecular Biology" },
+        { "code": "MBIO 315", "credits": 4, "title": "Fundamentals of Microbiology or Genomics" }, "MBIO 316/BIOT 316",
+        "MBIO 319/BIOL 319"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Microbiology electives, 200 level or above",
+          "slot": "Microbiology elective",
+          "credits": 18,
+          "depts": ["MBIO", "BIOL", "BIOT"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "The core list prints only MBIO 313 and MBIO 315, but the course descriptions use each code for two courses. MBIO 313 is Biochemistry (BIOL 313) and Molecular Biology (BIOT 313). MBIO 315 is Fundamentals of Microbiology (BIOL 315) and Genomics and Tools of Bioinformatics (BIOT 315). Ask the advisor which is meant.",
+        "Only students with a CGPA of 2.75 or above are eligible for MBIO 498 (internship) or MBIO 499 (research), on the recommendation of the Departmental Committee.",
+        "Electives are courses offered by the department. It teaches microbiology, biology and biotechnology, so all three are counted. Ask it which ones it accepts.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": []
+    },
+    "2024-25": {
+      "degree": "BS Microbiology",
+      "page": 163,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 30, "elective": 18, "major": 48 },
+      "core": [
+        "MBIO 201/BIOL 201", "MBIO 202", "MBIO 203/BIOL 203", "MBIO 204",
+        { "code": "MBIO 313", "credits": 4, "title": "Biochemistry or Molecular Biology" },
+        { "code": "MBIO 315", "credits": 4, "title": "Fundamentals of Microbiology or Genomics" }, "MBIO 316/BIOT 316",
+        "MBIO 319/BIOL 319", { "code": "MBIO 333", "credits": 3, "title": "Microbiology core course" }
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Microbiology electives, 200 level or above",
+          "slot": "Microbiology elective",
+          "credits": 18,
+          "depts": ["MBIO", "BIOL", "BIOT"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "MBIO 333 is in the core list, but this catalog has no description of it. The 3 credits used here are what is left of the stated 30 core credits.",
+        "The core list prints only MBIO 313 and MBIO 315, but the course descriptions use each code for two courses. MBIO 313 is Biochemistry (BIOL 313) and Molecular Biology (BIOT 313). MBIO 315 is Fundamentals of Microbiology (BIOL 315) and Genomics and Tools of Bioinformatics (BIOT 315). Ask the advisor which is meant.",
+        "Only students with a CGPA of 2.75 or above are eligible for MBIO 498 (internship) or MBIO 499 (research), on the recommendation of the Departmental Committee.",
+        "Electives are courses offered by the department. It teaches microbiology, biology and biotechnology, so all three are counted. Ask it which ones it accepts.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": []
+    },
+    "2023-24": {
+      "degree": "BS Microbiology",
+      "page": 197,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 30, "elective": 18, "major": 48 },
+      "core": [
+        "MBIO 201/BIOL 201", { "code": "MBIO 202", "credits": 3, "title": "Microbial Taxonomy" }, "MBIO 203/BIOL 203",
+        { "code": "MBIO 204", "credits": 3, "title": "General Immunology" },
+        { "code": "MBIO 313", "credits": 4, "title": "Biochemistry or Molecular Biology" },
+        { "code": "MBIO 315", "credits": 4, "title": "Fundamentals of Microbiology or Genomics" }, "MBIO 316/BIOT 316",
+        "MBIO 319/BIOL 319", { "code": "MBIO 333", "credits": 3, "title": "Microbiology core course" }
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Microbiology electives, 200 level or above",
+          "slot": "Microbiology elective",
+          "credits": 18,
+          "depts": ["MBIO", "BIOL", "BIOT"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "MBIO 202 and MBIO 204 are in the core list, but this catalog has no descriptions under those codes. It prints Microbial Taxonomy as MICR 200 and General Immunology as MICR 203, 3 credits each.",
+        "MBIO 333 is in the core list, but this catalog has no description of it. The 3 credits used here are what is left of the stated 30 core credits.",
+        "The core list prints only MBIO 313 and MBIO 315, but the course descriptions use each code for two courses. MBIO 313 is Biochemistry (BIOL 313) and Molecular Biology (BIOT 313). MBIO 315 is Fundamentals of Microbiology (BIOL 315) and Genomics and Tools of Bioinformatics (BIOT 315). Ask the advisor which is meant.",
+        "Only students with a CGPA of 2.75 or above are eligible for MBIO 498 (internship) or MBIO 499 (research), on the recommendation of the Departmental Committee.",
+        "Electives are courses offered by the department. It teaches microbiology, biology and biotechnology, so all three are counted. Ask it which ones it accepts.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": []
+    }
+  }
+}

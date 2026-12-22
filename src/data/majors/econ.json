@@ -1,0 +1,165 @@
+{
+  "id": "econ",
+  "program": "Economics",
+  "short": "Economics",
+  "depts": ["ECON"],
+  "years": {
+    "2023-24": {
+      "degree": "BS (Hons) Economics",
+      "page": 67,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 24, "elective": 24 },
+      "core": ["ECON 101", "ECON 102", "ECON 103", "ECON 201", "ECON 202", "ECON 203", "ECON 300", "ECON 302"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Economics electives",
+          "slot": "Economics elective",
+          "credits": 24,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 206", "ECON 210", "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309",
+            "ECON 311", "ECON 313", "ECON 315", "ECON 320", "ECON 395", "ECON 400", "ECON 402", "ECON 403",
+            "ECON 404", "ECON 406", "ECON 411", "ECON 413", "ECON 417", "ECON 422", "ECON 498", "ECON 499"
+          ]
+        }
+      ],
+      "also": [
+        {
+          "label": "Economics electives at the 300 or 400 level",
+          "need": 6,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309", "ECON 311", "ECON 313",
+            "ECON 315", "ECON 320", "ECON 395", "ECON 400", "ECON 402", "ECON 403", "ECON 404", "ECON 406",
+            "ECON 411", "ECON 413", "ECON 417", "ECON 422", "ECON 498", "ECON 499"
+          ],
+          "minLevel": 300
+        }
+      ],
+      "notes": [
+        "A CGPA of at least 2.0 is needed to declare the major.",
+        "ECON 101, 102 and 103 each need a C- or better when you declare the major.",
+        "Until you have declared the major, ECON 300, ECON 302 and all 400-level ECON courses need the chairperson's or instructor's permission."
+      ]
+    },
+    "2024-25": {
+      "degree": "BS (Hons) Economics",
+      "page": 95,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 24, "elective": 24 },
+      "core": ["ECON 101", "ECON 102", "ECON 103", "ECON 201", "ECON 202", "ECON 203", "ECON 300", "ECON 302"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Economics electives",
+          "slot": "Economics elective",
+          "credits": 24,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 206", "ECON 210", "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309",
+            "ECON 311", "ECON 313", "ECON 315", "ECON 320", "ECON 322", "ECON 323", "ECON 325", "ECON 395",
+            "ECON 400", "ECON 402", "ECON 403", "ECON 404", "ECON 406", "ECON 411", "ECON 413", "ECON 417",
+            "ECON 422", "ECON 498", "ECON 499"
+          ]
+        }
+      ],
+      "also": [
+        {
+          "label": "Economics electives at the 300 or 400 level",
+          "need": 6,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309", "ECON 311", "ECON 313",
+            "ECON 315", "ECON 320", "ECON 322", "ECON 323", "ECON 325", "ECON 395", "ECON 400", "ECON 402",
+            "ECON 403", "ECON 404", "ECON 406", "ECON 411", "ECON 413", "ECON 417", "ECON 422", "ECON 498",
+            "ECON 499"
+          ],
+          "minLevel": 300
+        }
+      ],
+      "notes": ["A CGPA of at least 2.0 is needed to declare the major."]
+    },
+    "2025-26": {
+      "degree": "BS Economics",
+      "page": 117,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 24, "elective": 24 },
+      "core": ["ECON 101", "ECON 102", "ECON 103", "ECON 201", "ECON 202", "ECON 203", "ECON 300", "ECON 302"],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Economics electives",
+          "slot": "Economics elective",
+          "credits": 24,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 206", "ECON 210", "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309",
+            "ECON 311", "ECON 313", "ECON 315", "ECON 320", "ECON 322", "ECON 323", "ECON 325", "ECON 395",
+            "ECON 400", "ECON 402", "ECON 403", "ECON 404", "ECON 406", "ECON 411", "ECON 413", "ECON 417",
+            "ECON 422", "ECON 498", "ECON 499"
+          ]
+        }
+      ],
+      "also": [
+        {
+          "label": "Economics electives at the 300 or 400 level",
+          "need": 6,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309", "ECON 311", "ECON 313",
+            "ECON 315", "ECON 320", "ECON 322", "ECON 323", "ECON 325", "ECON 395", "ECON 400", "ECON 402",
+            "ECON 403", "ECON 404", "ECON 406", "ECON 411", "ECON 413", "ECON 417", "ECON 422", "ECON 498",
+            "ECON 499"
+          ],
+          "minLevel": 300
+        }
+      ],
+      "notes": ["A CGPA of at least 2.0 is needed to declare the major."]
+    },
+    "2026-27": {
+      "degree": "BS Economics",
+      "page": 132,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 30, "elective": 24, "major": 54 },
+      "core": [
+        "ECON 101", "ECON 102", "ECON 103", "ECON 201", "ECON 202", "ECON 203", "ECON 300", "ECON 302", "ECON 498",
+        "ECON 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Economics electives",
+          "slot": "Economics elective",
+          "credits": 24,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 206", "ECON 210", "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309",
+            "ECON 311", "ECON 312", "ECON 313", "ECON 315", "ECON 320", "ECON 322", "ECON 323", "ECON 325",
+            "ECON 326", "ECON 355", "ECON 395", "ECON 400", "ECON 402", "ECON 403", "ECON 404", "ECON 406",
+            "ECON 411", "ECON 413", "ECON 417", "ECON 418", "ECON 422", "ECON 490"
+          ]
+        }
+      ],
+      "also": [
+        {
+          "label": "Economics electives at the 300 or 400 level",
+          "need": 6,
+          "depts": ["ECON"],
+          "courses": [
+            "ECON 303/ENVR 306", "ECON 304", "ECON 305", "ECON 306", "ECON 307", "ECON 309", "ECON 311", "ECON 312",
+            "ECON 313", "ECON 315", "ECON 320", "ECON 322", "ECON 323", "ECON 325", "ECON 326", "ECON 355",
+            "ECON 395", "ECON 400", "ECON 402", "ECON 403", "ECON 404", "ECON 406", "ECON 411", "ECON 413",
+            "ECON 417", "ECON 418", "ECON 422", "ECON 490"
+          ],
+          "minLevel": 300
+        }
+      ],
+      "notes": ["A CGPA of at least 2.0 is needed to declare the major."]
+    }
+  }
+}

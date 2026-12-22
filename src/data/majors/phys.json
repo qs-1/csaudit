@@ -1,0 +1,208 @@
+{
+  "id": "phys",
+  "program": "Physics",
+  "short": "Physics",
+  "depts": ["PHYS"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Physics",
+      "page": 299,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 38, "elective": 16, "major": 54 },
+      "core": [
+        "PHYS 103", "PHYS 104", "PHYS 221", "PHYS 222", "PHYS 301", "PHYS 321",
+        { "code": "PHYS 334", "credits": 3, "title": "Statistical Physics" }, "PHYS 461/MATH 410", "PHYS 462/MATH 411",
+        "PHYS 498", "PHYS 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Physics electives, 200 level or above",
+          "slot": "Physics elective",
+          "credits": 16,
+          "depts": ["PHYS"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "Physics courses that appear in the Environmental Sciences section count towards the requirements of both programs."
+      ],
+      "minors": [
+        {
+          "id": "phys-minor",
+          "label": "Physics",
+          "page": 300,
+          "stated": { "core": 8, "elective": 10, "major": 18 },
+          "minGpa": 2,
+          "core": ["PHYS 103", "PHYS 221"],
+          "electives": [
+            {
+              "id": "intro",
+              "label": "PHYS 102 or PHYS 104",
+              "slot": "PHYS 102 or PHYS 104",
+              "need": 1,
+              "each": 4,
+              "courses": ["PHYS 102", "PHYS 104"]
+            },
+            {
+              "id": "elec",
+              "label": "Physics courses, 200 level or above",
+              "slot": "Physics elective",
+              "need": 2,
+              "each": 3,
+              "depts": ["PHYS"],
+              "minLevel": 200
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.50."]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "BS Physics",
+      "page": 249,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "PHYS 103", "PHYS 104", "PHYS 221", "PHYS 222", "PHYS 301", "PHYS 321",
+        { "code": "PHYS 334", "credits": 3, "title": "Statistical Physics" }, "PHYS 461/MATH 410", "PHYS 462/MATH 411"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Physics electives, 200 level or above",
+          "slot": "Physics elective",
+          "credits": 16,
+          "depts": ["PHYS"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "Students who do not take PHYS 498 or PHYS 499 must take additional physics courses to complete the required credits.",
+        "Physics courses that appear in the Environmental Sciences section count towards the requirements of both programs."
+      ],
+      "minors": [
+        {
+          "id": "phys-minor",
+          "label": "Physics",
+          "page": 249,
+          "stated": { "major": 24 },
+          "minGpa": 2,
+          "core": ["PHYS 103", "PHYS 104", "PHYS 221", "PHYS 222"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Physics electives, 200 level or above",
+              "slot": "Physics elective",
+              "credits": 9,
+              "depts": ["PHYS"],
+              "minLevel": 200
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.50."],
+          "known": [
+            "The catalog asks for a minimum of 24 credits, but the four core courses (16) and the minimum of 9 elective credits add up to 25."
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "BS Physics",
+      "page": 209,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "PHYS 103", "PHYS 104", "PHYS 221", "PHYS 222", "PHYS 301", "PHYS 321",
+        { "code": "PHYS 334", "credits": 3, "title": "Statistical Physics" }, "PHYS 461/MATH 410", "PHYS 462/MATH 411"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Physics electives, 200 level or above",
+          "slot": "Physics elective",
+          "credits": 16,
+          "depts": ["PHYS"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "Students who do not take PHYS 498 or PHYS 499 must take additional physics courses to complete the required credits.",
+        "Physics courses that appear in the Environmental Sciences section count towards the requirements of both programs."
+      ],
+      "minors": [
+        {
+          "id": "phys-minor",
+          "label": "Physics",
+          "page": 209,
+          "stated": { "major": 24 },
+          "core": ["PHYS 103", "PHYS 104", "PHYS 221", "PHYS 222"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Physics electives, 200 level or above",
+              "slot": "Physics elective",
+              "credits": 9,
+              "depts": ["PHYS"],
+              "minLevel": 200
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.50."],
+          "known": [
+            "The catalog asks for a minimum of 24 credits, but the four core courses (16) and the minimum of 9 elective credits add up to 25."
+          ]
+        }
+      ]
+    },
+    "2023-24": {
+      "degree": "BS Physics",
+      "page": 153,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "PHYS 103", "PHYS 104", "PHYS 221", "PHYS 222", "PHYS 301", "PHYS 321",
+        { "code": "PHYS 334", "credits": 3, "title": "Statistical Physics" }, "PHYS 461/MATH 410", "PHYS 462/MATH 411"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Physics electives, 200 level or above",
+          "slot": "Physics elective",
+          "credits": 16,
+          "depts": ["PHYS"],
+          "minLevel": 200
+        }
+      ],
+      "notes": [
+        "Students who do not take PHYS 498 or PHYS 499 must take additional physics courses to complete the required credits.",
+        "Physics courses that appear in the Environmental Sciences section count towards the requirements of both programs."
+      ],
+      "minors": [
+        {
+          "id": "phys-minor",
+          "label": "Physics",
+          "page": 153,
+          "stated": { "major": 24 },
+          "core": ["PHYS 103", "PHYS 104", "PHYS 221", "PHYS 222"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Physics electives, 200 level or above",
+              "slot": "Physics elective",
+              "credits": 9,
+              "depts": ["PHYS"],
+              "minLevel": 200
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.50."],
+          "known": [
+            "The catalog asks for a minimum of 24 credits, but the four core courses (16) and the minimum of 9 elective credits add up to 25."
+          ]
+        }
+      ]
+    }
+  }
+}

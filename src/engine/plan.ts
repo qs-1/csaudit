@@ -1,4 +1,4 @@
-import { dept, fixedCodes, matchSlots } from './audit';
+import { dept, fitsOpen, fixedCodes, matchSlots } from './audit';
 import { canRetake } from './gpa';
 import type { Catalog, Line, PoolGroup, Result, Row, Section } from './types';
 
@@ -88,10 +88,16 @@ export type Role =
 
 export interface RoleContext {
   roleOf: (code: string) => Role;
+  /** Whether a course would fill an open slot of this pool. One course may suit several. */
+  fills: (code: string, g: PoolGroup) => boolean;
   passed: Set<string>;
 }
 
-export function roleContext(rows: Row[], res: Result, cat: Catalog, premed: boolean): RoleContext {
+/** Departments a "two different departments" pool already has a course from. */
+const usedDepts = (res: Result, g: PoolGroup) => new Set(res.lines.filter((l) => l.group === g.id && !l.slot).map((l) => dept(l.code)));
+
+/** `by` holds the planning term's sections, for telling lab courses apart. */
+export function roleContext(rows: Row[], res: Result, cat: Catalog, premed: boolean, by: Record<string, Section[]> = {}): RoleContext {
   const passed = new Map<string, string>();
   const ip = new Set<string>();
   for (const r of rows) {
@@ -99,15 +105,17 @@ export function roleContext(rows: Row[], res: Result, cat: Catalog, premed: bool
     if (r.ip) ip.add(r.code);
     else if (r.ern > 0) passed.set(r.code, r.grade);
   }
-  const named = new Map(res.missing.filter((l) => !l.slot).map((l) => [l.code, l]));
+  const named = new Map(res.missing.filter((l) => !l.slot).flatMap((l) => [l.code, ...(l.alts ?? [])].map((c) => [c, l] as const)));
   const exempt = new Set(res.lines.filter((l) => l.state === 'exempt').map((l) => l.code));
-  const openSlots = new Map<string, PoolGroup>();
-  for (const l of res.missing) {
-    if (!l.slot) continue;
-    const g = cat.groups.find((x): x is PoolGroup => x.id === l.group && x.kind === 'pool');
-    if (g) for (const d of g.depts) if (!openSlots.has(d)) openSlots.set(d, g);
-  }
+  const openSlots: PoolGroup[] = [];
+  for (const l of res.missing) if (l.slot && l.pool && !openSlots.includes(l.pool)) openSlots.push(l.pool);
   const fixed = fixedCodes(cat, premed);
+  const used = new Map(openSlots.map((g) => [g.id, usedDepts(res, g)]));
+  const fills = (code: string, g: PoolGroup) => {
+    if (fixed.has(code) || !used.has(g.id)) return false;
+    const s = by[code];
+    return fitsOpen(g, { code, credits: s?.[0]?.credits, lab: s?.some((x) => isLabSection(x, cat)) }, used.get(g.id));
+  };
   const roleOf = (code: string): Role => {
     const line = named.get(code);
     if (line) return { kind: 'required', line };
@@ -117,13 +125,11 @@ export function roleContext(rows: Row[], res: Result, cat: Catalog, premed: bool
     }
     if (ip.has(code)) return { kind: 'ip' };
     if (exempt.has(code)) return { kind: 'exempt' };
-    if (!fixed.has(code)) {
-      const g = openSlots.get(dept(code));
-      if (g) return { kind: 'slot', group: g };
-    }
+    const g = openSlots.find((x) => fills(code, x));
+    if (g) return { kind: 'slot', group: g };
     return res.free > 0 ? { kind: 'free' } : { kind: 'extra' };
   };
-  return { roleOf, passed: new Set(passed.keys()) };
+  return { roleOf, fills, passed: new Set(passed.keys()) };
 }
 
 /* ---------- How far a set of sections goes towards what is left ---------- */
@@ -139,14 +145,22 @@ export interface Coverage {
 export function coverage(res: Result, chosen: Section[], passed: Set<string>): Coverage {
   const byCourse = new Map(chosen.map((s) => [s.course, s]));
   const namedLines = res.missing.filter((l) => !l.slot);
-  const namedCodes = new Set(namedLines.map((l) => l.code));
+  const sectionFor = (l: Line) => [l.code, ...(l.alts ?? [])].map((c) => byCourse.get(c)).find(Boolean);
+  const namedCodes = new Set(namedLines.flatMap((l) => sectionFor(l)?.course ?? []));
   const slotLines = res.missing.filter((l) => l.slot);
   const cands = chosen.filter((s) => !namedCodes.has(s.course) && !passed.has(s.course));
-  const m = matchSlots(slotLines.map((l) => l.depts ?? []), cands.map((s) => s.course));
+  const used = new Map(slotLines.flatMap((l) => (l.pool ? [[l.pool.id, usedDepts(res, l.pool)] as const] : [])));
+  const fits = (g: PoolGroup, i: number): boolean => {
+    const s = cands[i]!;
+    if (!fitsOpen(g, { code: s.course, credits: s.credits, lab: hasLabMeeting(s) }, used.get(g.id))) return false;
+    // Two open slots for two departments: a second course of the first one's department doesn't fill the other.
+    return !g.shared || !g.distinct || !cands.slice(0, i).some((x, j) => dept(x.course) === dept(s.course) && fits(g, j));
+  };
+  const m = matchSlots(slotLines.map((l) => (l.pool ? (i: string) => fits(l.pool!, +i) : (i: string) => (l.depts ?? []).includes(dept(cands[+i]!.course)))), cands.map((_, i) => String(i)));
   const slots = slotLines.map((line, i) => ({ line, section: m[i]! >= 0 ? cands[m[i]!] : undefined }));
   const usedBySlots = new Set(slots.flatMap((s) => (s.section ? [s.section.course] : [])));
   const freeSections = cands.filter((s) => !usedBySlots.has(s.course));
-  const named = namedLines.map((line) => ({ line, section: byCourse.get(line.code) }));
+  const named = namedLines.map((line) => ({ line, section: sectionFor(line) }));
   // A section worth fewer credits than its requirement assumed (a 3-credit course in the 4-credit lab slot) still fills
   // it, but the total degree credits don't change, so the difference moves to free electives, as the audit does.
   const short = [...named, ...slots].reduce((a, x) => a + (x.section ? x.line.credits - x.section.credits : 0), 0);

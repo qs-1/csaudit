@@ -1,0 +1,366 @@
+{
+  "id": "hist",
+  "program": "History",
+  "short": "History",
+  "depts": ["HIST"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies (Hons) History",
+      "page": 121,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["HIST 101", "HIST 102", "HIST 201", "HIST 301/PHIL 304", "HIST 400", "HIST 496", "HIST 499"],
+      "electives": [
+        {
+          "id": "mughal",
+          "label": "Mughal or pre-Mughal South Asia",
+          "slot": "Mughal or pre-Mughal course",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 250", "HIST 255", "HIST 302", "HIST 305", "HIST 308"]
+        },
+        {
+          "id": "post",
+          "label": "Post-Mughal South Asia",
+          "slot": "Post-Mughal course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+        },
+        {
+          "id": "west",
+          "label": "US, British or European history",
+          "slot": "US, British or European course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 320"]
+        },
+        {
+          "id": "elec",
+          "label": "History electives",
+          "slot": "History elective",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"]
+        }
+      ],
+      "notes": ["HIST 308 is listed under both Mughal and post-Mughal South Asia."],
+      "minors": [
+        {
+          "id": "hist-minor",
+          "label": "History",
+          "page": 121,
+          "stated": { "major": 18 },
+          "core": ["HIST 101", "HIST 102", "HIST 201"],
+          "electives": [
+            {
+              "id": "post",
+              "label": "Post-Mughal South Asia",
+              "slot": "Post-Mughal course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+            },
+            {
+              "id": "world",
+              "label": "Non-South Asia",
+              "slot": "Non-South Asia course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 306", "HIST 312/PLSC 310", "HIST 320"]
+            },
+            {
+              "id": "elec",
+              "label": "History electives",
+              "slot": "History elective",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies (Hons) History",
+      "page": 156,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["HIST 101", "HIST 102", "HIST 201", "HIST 301/PHIL 304", "HIST 400", "HIST 496", "HIST 499"],
+      "electives": [
+        {
+          "id": "mughal",
+          "label": "Mughal or pre-Mughal South Asia",
+          "slot": "Mughal or pre-Mughal course",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 250", "HIST 255", "HIST 302", "HIST 305", "HIST 308"]
+        },
+        {
+          "id": "post",
+          "label": "Post-Mughal South Asia",
+          "slot": "Post-Mughal course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+        },
+        {
+          "id": "west",
+          "label": "US, British or European history",
+          "slot": "US, British or European course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 320"]
+        },
+        {
+          "id": "elec",
+          "label": "History electives",
+          "slot": "History elective",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"]
+        }
+      ],
+      "notes": ["HIST 308 is listed under both Mughal and post-Mughal South Asia."],
+      "known": [
+        "The catalog asks for at least 39 credits, but the listed courses add up to 42 because it gives HIST 499 6 credits."
+      ],
+      "minors": [
+        {
+          "id": "hist-minor",
+          "label": "History",
+          "page": 156,
+          "stated": { "major": 18 },
+          "core": ["HIST 101", "HIST 102", "HIST 201"],
+          "electives": [
+            {
+              "id": "post",
+              "label": "Post-Mughal South Asia",
+              "slot": "Post-Mughal course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+            },
+            {
+              "id": "world",
+              "label": "Non-South Asia",
+              "slot": "Non-South Asia course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 306", "HIST 312/PLSC 310", "HIST 320"]
+            },
+            {
+              "id": "elec",
+              "label": "History electives",
+              "slot": "History elective",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies History",
+      "page": 187,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": ["HIST 101", "HIST 102", "HIST 201", "HIST 301/PHIL 304", "HIST 400", "HIST 496", "HIST 499"],
+      "electives": [
+        {
+          "id": "mughal",
+          "label": "Mughal or pre-Mughal South Asia",
+          "slot": "Mughal or pre-Mughal course",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 250", "HIST 255", "HIST 302", "HIST 305", "HIST 308"]
+        },
+        {
+          "id": "post",
+          "label": "Post-Mughal South Asia",
+          "slot": "Post-Mughal course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+        },
+        {
+          "id": "west",
+          "label": "US, British or European history",
+          "slot": "US, British or European course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 320"]
+        },
+        {
+          "id": "elec",
+          "label": "History electives",
+          "slot": "History elective",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"]
+        }
+      ],
+      "notes": ["HIST 308 is listed under both Mughal and post-Mughal South Asia."],
+      "known": [
+        "The catalog asks for at least 39 credits, but the listed courses add up to 42 because it gives HIST 499 6 credits."
+      ],
+      "minors": [
+        {
+          "id": "hist-minor",
+          "label": "History",
+          "page": 188,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["HIST 101", "HIST 102", "HIST 201"],
+          "electives": [
+            {
+              "id": "post",
+              "label": "Post-Mughal South Asia",
+              "slot": "Post-Mughal course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+            },
+            {
+              "id": "world",
+              "label": "Non-South Asia",
+              "slot": "Non-South Asia course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 306", "HIST 312/PLSC 310", "HIST 320"]
+            },
+            {
+              "id": "elec",
+              "label": "History electives",
+              "slot": "History elective",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Science in History",
+      "page": 214,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 24, "elective": 30, "major": 54 },
+      "core": [
+        "HIST 101", "HIST 102", "HIST 201", "HIST 301/PHIL 304", "HIST 400", "HIST 496", "HIST 498", "HIST 499"
+      ],
+      "electives": [
+        {
+          "id": "survey",
+          "label": "Survey introduction",
+          "slot": "Survey course",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 103", "HIST 104", "HIST 105", "HIST 202"]
+        },
+        {
+          "id": "mughal",
+          "label": "Mughal or pre-Mughal South Asia",
+          "slot": "Mughal or pre-Mughal course",
+          "need": 2,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 250", "HIST 255", "HIST 302", "HIST 305", "HIST 308"]
+        },
+        {
+          "id": "post",
+          "label": "Post-Mughal South Asia",
+          "slot": "Post-Mughal course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+        },
+        {
+          "id": "west",
+          "label": "US, British or European history",
+          "slot": "US, British or European course",
+          "need": 1,
+          "each": 3,
+          "depts": ["HIST"],
+          "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 320"]
+        },
+        {
+          "id": "elec",
+          "label": "History electives",
+          "slot": "History elective",
+          "need": 4,
+          "each": 3,
+          "depts": ["HIST"]
+        }
+      ],
+      "notes": [
+        "The survey group lists HIST 103, 104 and 105 \"or any other Survey course offered by the department\"; HIST 202 (Survey of Modern Europe) is counted here for that reason.",
+        "HIST 308 is listed under both Mughal and post-Mughal South Asia."
+      ],
+      "minors": [
+        {
+          "id": "hist-minor",
+          "label": "History",
+          "page": 216,
+          "stated": { "core": 9, "elective": 9, "major": 18 },
+          "minGpa": 2,
+          "core": ["HIST 101", "HIST 102", "HIST 201"],
+          "electives": [
+            {
+              "id": "post",
+              "label": "Post-Mughal South Asia",
+              "slot": "Post-Mughal course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 308", "HIST 310", "HIST 311", "HIST 313", "HIST 315", "HIST 410"]
+            },
+            {
+              "id": "world",
+              "label": "Non-South Asia",
+              "slot": "Non-South Asia course",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"],
+              "courses": ["HIST 202", "HIST 204", "HIST 207", "HIST 306", "HIST 312/PLSC 310", "HIST 320"]
+            },
+            {
+              "id": "elec",
+              "label": "History electives",
+              "slot": "History elective",
+              "need": 1,
+              "each": 3,
+              "depts": ["HIST"]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  }
+}

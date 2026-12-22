@@ -1,0 +1,71 @@
+{
+  "id": "arts",
+  "program": "Visual Arts and Art History",
+  "short": "Arts",
+  "depts": ["ARTS"],
+  "years": {
+    "2026-27": {
+      "degree": "Minor in Visual Arts or Art History",
+      "page": 88,
+      "total": 124,
+      "minMajor": 2,
+      "stated": {},
+      "core": [],
+      "electives": [],
+      "notes": ["Minor only."],
+      "minors": [
+        {
+          "id": "visual-arts-minor",
+          "label": "Visual Arts",
+          "page": 88,
+          "stated": { "core": 9, "elective": 9, "major": 18 },
+          "minGpa": 2,
+          "core": ["ARTS 101", "ARTS 111", "ARTS 102"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Arts electives",
+              "slot": "Arts elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["ARTS", "MUSC"],
+              "courses": [
+                "ARTS 103", "ARTS 104", "ARTS 105", "ARTS 106", "ARTS 121", "ARTS 200", "ARTS 203", "ARTS 204",
+                "ARTS 210", "ARTS 213", "ARTS 300", "ARTS 301", "ARTS 303", "MUSC 101", "MUSC 250", "ARTS 201"
+              ]
+            }
+          ],
+          "notes": [
+            "The core of one arts minor counts as an elective for the other. Courses offered or cross-listed by other departments can count in consultation with the department's advisor and chair."
+          ]
+        },
+        {
+          "id": "art-history-minor",
+          "label": "Art History",
+          "page": 88,
+          "stated": { "core": 9, "elective": 9, "major": 18 },
+          "minGpa": 2,
+          "core": ["ARTS 101", "ARTS 200", "ARTS 201"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Arts electives",
+              "slot": "Arts elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["ARTS", "MUSC"],
+              "courses": [
+                "ARTS 103", "ARTS 104", "ARTS 105", "ARTS 106", "ARTS 121", "ARTS 200", "ARTS 203", "ARTS 204",
+                "ARTS 210", "ARTS 213", "ARTS 300", "ARTS 301", "ARTS 303", "MUSC 101", "MUSC 250", "ARTS 102",
+                "ARTS 111"
+              ]
+            }
+          ],
+          "notes": [
+            "The core of one arts minor counts as an elective for the other. Courses offered or cross-listed by other departments can count in consultation with the department's advisor and chair."
+          ]
+        }
+      ]
+    }
+  }
+}

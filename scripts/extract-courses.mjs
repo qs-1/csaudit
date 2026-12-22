@@ -61,6 +61,15 @@ function parsePre(text, self) {
   return out;
 }
 
+// Misprinted headings: "Physics 334: Statistical Physics", "PSC 202: ...", "(3 credtis)".
+for (let i = 0; i < lines.length; i++) lines[i] = lines[i].replace(/^Physics (\d{3}):/, 'PHYS $1:').replace(/^PSC (\d{3}):/, 'PLSC $1:').replace(/\bcredtis\b/, 'credits');
+// A long title pushes the credits onto the next line: "HIST 315: Freedom and the ... (1857-1947) (3" / "credits)".
+for (let i = 0; i + 1 < lines.length; i++) {
+  if (!/^[A-Z]{4} ?\d{3}[A-Z]?(?: ?\/ ?[A-Z]{4} ?\d{3}[A-Z]?)* ?\*?:/.test(lines[i]) || HEAD.test(lines[i])) continue;
+  const joined = `${lines[i]} ${lines[i + 1]}`;
+  if ((/\(\d*(?: ?credits?\b[^)]*)?\s*$/i.test(lines[i]) || /^\(\d+ ?credit/i.test(lines[i + 1])) && HEAD.test(joined)) { lines[i] = joined; lines[i + 1] = ''; }
+}
+
 const courses = {};
 const bare = [];
 let found = 0;

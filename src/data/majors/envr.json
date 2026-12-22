@@ -1,0 +1,260 @@
+{
+  "id": "envr",
+  "program": "Environmental Sciences",
+  "short": "Environmental",
+  "depts": ["ENVR"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Environmental Sciences",
+      "page": 178,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 36, "elective": 18, "major": 54 },
+      "core": [
+        "ENVR 101", "ENVR 151/PHYS 151", "ENVR 210/GEOG 210", "ENVR 212/STAT 212/BIOL 212/MBIO 212", "ENVR 250",
+        "ENVR 323/BIOL 323", "ENVR 340/CHEM 340", "ENVR 345", "ENVR 411/BIOL 411", "ENVR 413", "ENVR 498", "ENVR 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Environmental Sciences electives",
+          "slot": "Environmental Sciences elective",
+          "credits": 18,
+          "courses": [
+            "ENVR 160/CHEM 160", "ENVR 240/GEOG 240", "ENVR 252", "ENVR 253", "ENVR 255/PHYS 255", "ENVR 250",
+            "ENVR 260", "ENVR 262", "ENVR 270", "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309",
+            "ENVR 311/CHEM 311", "ENVR 314/GEOG 314", "ENVR 402", "ENVR 403", "ENVR 404", "ENVR 405/BIOL 404",
+            "ENVR 406", { "code": "ENVR 410", "credits": 3 }, "ENVR 414", "ENVR 415",
+            { "code": "ENVR 416", "credits": 3 }, "ENVR 417/GEOG 416", "ENVR 418", "ENVR 419", "ENVR 442/CHEM 442",
+            "ENVR 474/GEOG 474"
+          ]
+        }
+      ],
+      "notes": [
+        "The requirement table prints ENVR 416 as 3 credits, but its course description says 4.",
+        "Environmental Sciences courses cross-listed with lab courses in BIOL, CHEM and PHYS count towards the general education requirements.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program.",
+        "From this catalog on, a course counts for general education or for the major, not both."
+      ],
+      "known": ["The catalog prints ENVR 250 in both the core list and the elective list."],
+      "minors": [
+        {
+          "id": "envr-minor",
+          "label": "Environmental Sciences",
+          "page": 180,
+          "stated": { "core": 9, "elective": 9, "major": 18 },
+          "minGpa": 2,
+          "core": ["ENVR 101", "ENVR 323/BIOL 323", "ENVR 340/CHEM 340"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Environmental Sciences electives, 300 or 400 level",
+              "slot": "Environmental Sciences elective",
+              "credits": 9,
+              "courses": [
+                "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309", "ENVR 311/CHEM 311", "ENVR 314/GEOG 314",
+                "ENVR 351/PHYS 351", "ENVR 402", "ENVR 403", "ENVR 404", "ENVR 405/BIOL 404", "ENVR 406",
+                "ENVR 411/BIOL 411", "ENVR 414", "ENVR 415", { "code": "ENVR 416", "credits": 3 }, "ENVR 417/GEOG 416",
+                "ENVR 418", "ENVR 419", "ENVR 442/CHEM 442", "ENVR 474/GEOG 474", "ENVR 498", "ENVR 499"
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "climate-minor",
+          "label": "Climate Change",
+          "page": 181,
+          "stated": { "core": 9, "elective": 9, "major": 18 },
+          "minGpa": 2,
+          "core": ["ENVR 101", "ENVR 250", "ENVR 406"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Climate change electives",
+              "slot": "Climate change elective",
+              "credits": 9,
+              "courses": [
+                "ENVR 252", "ENVR 253", "ENVR 260", "ENVR 309", "ENVR 414", "ENVR 419", "STAT 206", "BIOT 411",
+                "ENVR 306/ECON 303", "ECON 402", "GEOG 201", "GEOG 202", "ENVR 240/GEOG 240", "GEOG 326", "SOCL 170",
+                "SOCL 390", "PSYC 330"
+              ]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "BS Environmental Sciences",
+      "page": 159,
+      "total": 124,
+      "minMajor": 2,
+      "core": [
+        "ENVR 151/PHYS 151", "ENVR 201", "ENVR 210/GEOG 210", "ENVR 212/STAT 212/BIOL 212", "ENVR 311/CHEM 311",
+        "ENVR 323/BIOL 323", "ENVR 345/GEOG 345", "ENVR 411/BIOL 411", "ENVR 413", "ENVR 340/CHEM 340"
+      ],
+      "electives": [
+        {
+          "id": "capstone",
+          "label": "ENVR 498 or ENVR 499, or two more 300 or 400-level electives",
+          "slot": "ENVR 498, ENVR 499 or an upper-level elective",
+          "credits": 6,
+          "courses": [
+            "ENVR 304", "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309", "ENVR 314/GEOG 314",
+            "ENVR 320/CHEM 320", "ENVR 330/CHEM 330", "ENVR 351/PHYS 351", "ENVR 402", "ENVR 403", "ENVR 404",
+            "ENVR 405/BIOL 404", "ENVR 406", "ENVR 414", "ENVR 415", "ENVR 416", "ENVR 417/GEOG 416",
+            "ENVR 442/CHEM 442", "ENVR 451/PHYS 451", "ENVR 452/PHYS 452", "ENVR 474/GEOG 474", "ENVR 498", "ENVR 499"
+          ]
+        }
+      ],
+      "notes": [
+        "Students with a CGPA of 2.75 or more take ENVR 498 or ENVR 499. Students below 2.75 take two more 300 or 400-level electives instead.",
+        "The catalog states no credit total for this major. Beyond the courses here it asks for a \"sufficient number of courses from the Elective Courses\" to meet the university's degree requirements. That list also has ENVR 160/CHEM 160, ENVR 221/PHYS 221, ENVR 240/GEOG 240, ENVR 252 and ENVR 255/PHYS 255.",
+        "The elective list prints ENVR 211/PHYS 221, but the course is described as ENVR 221/PHYS 221.",
+        "Environmental Sciences courses cross-listed with lab courses in BIOL, CHEM and PHYS count towards the general education requirements.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "envr-minor",
+          "label": "Environmental Sciences",
+          "page": 159,
+          "minGpa": 2,
+          "core": ["ENVR 201", "ENVR 311/CHEM 311", "ENVR 323/BIOL 323", "ENVR 411/BIOL 411", "ENVR 340/CHEM 340"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Environmental Sciences electives, 300 or 400 level",
+              "slot": "Environmental Sciences elective",
+              "need": 3,
+              "each": 3,
+              "courses": [
+                "ENVR 304", "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309", "ENVR 311/CHEM 311",
+                "ENVR 314/GEOG 314", "ENVR 320/CHEM 320", "ENVR 330/CHEM 330", "ENVR 351/PHYS 351", "ENVR 402",
+                "ENVR 403", "ENVR 404", "ENVR 405/BIOL 404", "ENVR 406", "ENVR 414", "ENVR 415", "ENVR 416",
+                "ENVR 417/GEOG 416", "ENVR 442/CHEM 442", "ENVR 451/PHYS 451", "ENVR 452/PHYS 452", "ENVR 474/GEOG 474",
+                "ENVR 498", "ENVR 499"
+              ]
+            }
+          ],
+          "notes": [],
+          "known": ["The catalog prints ENVR 311/CHEM 311 in both the core list and the elective list of this minor."]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "BS (Hons) Environmental Sciences",
+      "page": 130,
+      "total": 124,
+      "minMajor": 2,
+      "core": [
+        "ENVR 151/PHYS 151", "ENVR 201", "ENVR 210/GEOG 210", "ENVR 212/STAT 212/BIOL 212", "ENVR 311/CHEM 311",
+        "ENVR 323/BIOL 323", "ENVR 345/GEOG 345", "ENVR 411/BIOL 411", "ENVR 413", "ENVR 340/CHEM 340"
+      ],
+      "electives": [
+        {
+          "id": "capstone",
+          "label": "ENVR 498 or ENVR 499, or two more 300 or 400-level electives",
+          "slot": "ENVR 498, ENVR 499 or an upper-level elective",
+          "credits": 6,
+          "courses": [
+            "ENVR 304", "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309", "ENVR 314/GEOG 314",
+            "ENVR 320/CHEM 320", "ENVR 330/CHEM 330", "ENVR 351/PHYS 351", "ENVR 402", "ENVR 403", "ENVR 404",
+            "ENVR 405/BIOL 404", "ENVR 406", "ENVR 414", "ENVR 415", "ENVR 416", "ENVR 417/GEOG 416",
+            "ENVR 442/CHEM 442", "ENVR 451/PHYS 451", "ENVR 452/PHYS 452", "ENVR 474/GEOG 474", "ENVR 498", "ENVR 499"
+          ]
+        }
+      ],
+      "notes": [
+        "Students with a CGPA of 2.75 or more take ENVR 498 or ENVR 499. Students below 2.75 take two more 300 or 400-level electives instead.",
+        "The catalog states no credit total for this major. Beyond the courses here it asks for a \"sufficient number of courses from the Elective Courses\" to meet the university's degree requirements. That list also has ENVR 160/CHEM 160, ENVR 221/PHYS 221, ENVR 240/GEOG 240, ENVR 252 and ENVR 255/PHYS 255.",
+        "The elective list prints ENVR 211/PHYS 221, but the course is described as ENVR 221/PHYS 221.",
+        "Environmental Sciences courses cross-listed with lab courses in BIOL, CHEM and PHYS count towards the general education requirements.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "envr-minor",
+          "label": "Environmental Sciences",
+          "page": 131,
+          "core": ["ENVR 201", "ENVR 311/CHEM 311", "ENVR 323/BIOL 323", "ENVR 411/BIOL 411", "ENVR 340/CHEM 340"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Environmental Sciences electives, 300 or 400 level",
+              "slot": "Environmental Sciences elective",
+              "need": 3,
+              "each": 3,
+              "courses": [
+                "ENVR 304", "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309", "ENVR 311/CHEM 311",
+                "ENVR 314/GEOG 314", "ENVR 320/CHEM 320", "ENVR 330/CHEM 330", "ENVR 351/PHYS 351", "ENVR 402",
+                "ENVR 403", "ENVR 404", "ENVR 405/BIOL 404", "ENVR 406", "ENVR 414", "ENVR 415", "ENVR 416",
+                "ENVR 417/GEOG 416", "ENVR 442/CHEM 442", "ENVR 451/PHYS 451", "ENVR 452/PHYS 452", "ENVR 474/GEOG 474",
+                "ENVR 498", "ENVR 499"
+              ]
+            }
+          ],
+          "notes": [],
+          "known": ["The catalog prints ENVR 311/CHEM 311 in both the core list and the elective list of this minor."]
+        }
+      ]
+    },
+    "2023-24": {
+      "degree": "BS (Hons) Environmental Sciences",
+      "page": 99,
+      "total": 124,
+      "minMajor": 2,
+      "core": [
+        "ENVR 151/PHYS 151", "ENVR 201", "ENVR 210/GEOG 210", "ENVR 212/STAT 212/BIOL 212", "ENVR 311/CHEM 311",
+        "ENVR 323/BIOL 323", "ENVR 345/GEOG 345", "ENVR 411/BIOL 411", "ENVR 413", "ENVR 340/CHEM 340"
+      ],
+      "electives": [
+        {
+          "id": "capstone",
+          "label": "ENVR 498 or ENVR 499, or two more 300 or 400-level electives",
+          "slot": "ENVR 498, ENVR 499 or an upper-level elective",
+          "credits": 6,
+          "courses": [
+            "ENVR 304", "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309", "ENVR 314/GEOG 314",
+            "ENVR 320/CHEM 320", "ENVR 330/CHEM 330", "ENVR 351/PHYS 351", "ENVR 402", "ENVR 403", "ENVR 404",
+            "ENVR 405/BIOL 404", "ENVR 406", "ENVR 414", "ENVR 415", "ENVR 416", "ENVR 417/GEOG 416",
+            "ENVR 442/CHEM 442", "ENVR 451/PHYS 451", "ENVR 452/PHYS 452", "ENVR 474/GEOG 474", "ENVR 498", "ENVR 499"
+          ]
+        }
+      ],
+      "notes": [
+        "Students with a CGPA of 2.75 or more take ENVR 498 or ENVR 499. Students below 2.75 take two more 300 or 400-level electives instead.",
+        "The catalog states no credit total for this major. Beyond the courses here it asks for a \"sufficient number of courses from the Elective Courses\" to meet the university's degree requirements. That list also has ENVR 160/CHEM 160, ENVR 221/PHYS 221, ENVR 240/GEOG 240, ENVR 252 and ENVR 255/PHYS 255.",
+        "Environmental Sciences courses cross-listed with lab courses in BIOL, CHEM and PHYS count towards the general education requirements.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "envr-minor",
+          "label": "Environmental Sciences",
+          "page": 100,
+          "core": ["ENVR 201", "ENVR 311/CHEM 311", "ENVR 323/BIOL 323", "ENVR 411/BIOL 411", "ENVR 340/CHEM 340"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Environmental Sciences electives, 300 or 400 level",
+              "slot": "Environmental Sciences elective",
+              "need": 3,
+              "each": 3,
+              "courses": [
+                "ENVR 304", "ENVR 305", "ENVR 306/ECON 303", "ENVR 308", "ENVR 309", "ENVR 311/CHEM 311",
+                "ENVR 314/GEOG 314", "ENVR 320/CHEM 320", "ENVR 330/CHEM 330", "ENVR 351/PHYS 351", "ENVR 402",
+                "ENVR 403", "ENVR 404", "ENVR 405/BIOL 404", "ENVR 406", "ENVR 414", "ENVR 415", "ENVR 416",
+                "ENVR 417/GEOG 416", "ENVR 442/CHEM 442", "ENVR 451/PHYS 451", "ENVR 452/PHYS 452", "ENVR 474/GEOG 474",
+                "ENVR 498", "ENVR 499"
+              ]
+            }
+          ],
+          "notes": [],
+          "known": ["The catalog prints ENVR 311/CHEM 311 in both the core list and the elective list of this minor."]
+        }
+      ]
+    }
+  }
+}

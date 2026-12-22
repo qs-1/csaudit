@@ -1,0 +1,549 @@
+{
+  "id": "crst",
+  "program": "Christian Studies",
+  "short": "Christian Studies",
+  "depts": ["CRST"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies in Christian Studies",
+      "page": 173,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": [
+        "CRST 151", "CRST 155", "CRST 281", "CRST 291", "CRST 381", "CRST 391", "CRST 453/ISLM 401", "CRST 498"
+      ],
+      "electives": [
+        {
+          "id": "applied",
+          "label": "Applied Theology",
+          "slot": "Applied Theology course",
+          "need": 3,
+          "each": 1,
+          "depts": ["CRST"],
+          "courses": ["CRST 211", "CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"]
+        },
+        {
+          "id": "elec",
+          "label": "Christian or Islamic Studies electives",
+          "slot": "CRST or ISLM elective",
+          "credits": 12,
+          "depts": ["CRST", "ISLM"],
+          "courses": [
+            "CRST 211", "CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412", "CRST 231", "CRST 232", "CRST 252",
+            "CRST 271", "CRST 272", "CRST 331", "CRST 332", "CRST 352", "CRST 353", "CRST 354/ISLM 305/SOCL 305",
+            "CRST 355/ISLM 306", "CRST 371", "CRST 372", "CRST 421", "CRST 422", "CRST 425", "CRST 431", "CRST 435",
+            "CRST 439", "CRST 441", "CRST 442", "CRST 445", "CRST 451", "CRST 452/PHIL 411", "CRST 454/ISLM 407",
+            "CRST 471", "CRST 475", "CRST 476", "CRST 478", "CRST 485", "CRST 499/ISLM 499", "ISLM 101", "ISLM 103",
+            "ISLM 104", "ISLM 201", "ISLM 202", "ISLM 301", "ISLM 302", "ISLM 303", "ISLM 304", "ISLM 402", "ISLM 403"
+          ]
+        }
+      ],
+      "notes": [
+        "CRST 498 needs a CGPA of at least 2.75.",
+        "CRST 152 (Christian Ethics) does not count towards the major.",
+        "CRST and ISLM themes courses (X95) also count, but they have no fixed codes to list here."
+      ],
+      "minors": [
+        {
+          "id": "crst-minor",
+          "label": "Christian Studies",
+          "page": 173,
+          "stated": { "core": 10, "major": 18 },
+          "core": ["CRST 151", "CRST 155", "CRST 211", "CRST 291"],
+          "electives": [
+            {
+              "id": "bible",
+              "label": "Bible courses",
+              "slot": "Bible course",
+              "credits": 6,
+              "depts": ["CRST"],
+              "courses": ["CRST 281", "CRST 381", "CRST 391", "CRST 451"]
+            },
+            {
+              "id": "applied",
+              "label": "Applied Theology",
+              "slot": "Applied Theology course",
+              "need": 2,
+              "each": 1,
+              "depts": ["CRST"],
+              "courses": ["CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."]
+        },
+        {
+          "id": "greek-minor",
+          "label": "Biblical Language (New Testament Greek)",
+          "page": 174,
+          "stated": { "major": 18 },
+          "core": ["CRST 271", "CRST 272", "CRST 371", "CRST 372"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Greek reading course",
+              "slot": "Greek reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 441", "CRST 442", "CRST 445"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Greek exegesis course",
+              "slot": "Greek exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 475", "CRST 476", "CRST 478"]
+            }
+          ],
+          "notes": [
+            "Any Greek course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ],
+          "known": [
+            "Just above this minor the catalog has a second list that names fewer reading and exegesis courses than the \"any course with the word in its title\" rule used here."
+          ]
+        },
+        {
+          "id": "hebrew-minor",
+          "label": "Biblical Language (Biblical Hebrew)",
+          "page": 174,
+          "stated": { "major": 18 },
+          "core": ["CRST 231", "CRST 232", "CRST 331", "CRST 332"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Hebrew reading course",
+              "slot": "Hebrew reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 421", "CRST 422", "CRST 425"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Hebrew exegesis course",
+              "slot": "Hebrew exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 431", "CRST 435"]
+            }
+          ],
+          "notes": [
+            "Any Hebrew course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ],
+          "known": [
+            "Just above this minor the catalog has a second list that names fewer reading and exegesis courses than the \"any course with the word in its title\" rule used here."
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in Christian Studies",
+      "page": 235,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": [
+        "CRST 151", "CRST 155", "CRST 281", "CRST 291", "CRST 381", "CRST 391", "CRST 453/ISLM 401", "CRST 498"
+      ],
+      "electives": [
+        {
+          "id": "applied",
+          "label": "Applied Theology",
+          "slot": "Applied Theology course",
+          "need": 3,
+          "each": 1,
+          "depts": ["CRST"],
+          "courses": ["CRST 211", "CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"]
+        },
+        {
+          "id": "elec",
+          "label": "Christian or Islamic Studies electives",
+          "slot": "CRST or ISLM elective",
+          "credits": 12,
+          "depts": ["CRST", "ISLM"],
+          "courses": [
+            "CRST 211", "CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412", "CRST 231", "CRST 232", "CRST 252",
+            "CRST 271", "CRST 272", "CRST 331", "CRST 332", "CRST 352", "CRST 353", "CRST 354/ISLM 305/SOCL 305",
+            "CRST 355/ISLM 306", "CRST 371", "CRST 372", "CRST 421", "CRST 422", "CRST 425", "CRST 431", "CRST 435",
+            "CRST 439", "CRST 441", "CRST 442", "CRST 445", "CRST 451", "CRST 452/PHIL 411", "CRST 454/ISLM 407",
+            "CRST 455/ISLM 406", "CRST 471", "CRST 475", "CRST 476", "CRST 478", "CRST 485", "CRST 499/ISLM 499",
+            "ISLM 101", "ISLM 103", "ISLM 104", "ISLM 201", "ISLM 202", "ISLM 301", "ISLM 302", "ISLM 303", "ISLM 304",
+            "ISLM 402", "ISLM 403"
+          ]
+        }
+      ],
+      "notes": [
+        "CRST 498 needs a CGPA of at least 2.75.",
+        "CRST 152 (Christian Ethics) does not count towards the major.",
+        "CRST and ISLM themes courses (X95) also count, but they have no fixed codes to list here."
+      ],
+      "minors": [
+        {
+          "id": "crst-minor",
+          "label": "Christian Studies",
+          "page": 235,
+          "stated": { "core": 10, "major": 18 },
+          "core": ["CRST 151", "CRST 155", "CRST 211", "CRST 291"],
+          "electives": [
+            {
+              "id": "bible",
+              "label": "Bible courses",
+              "slot": "Bible course",
+              "credits": 6,
+              "depts": ["CRST"],
+              "courses": ["CRST 281", "CRST 381", "CRST 391", "CRST 451"]
+            },
+            {
+              "id": "applied",
+              "label": "Applied Theology",
+              "slot": "Applied Theology course",
+              "need": 2,
+              "each": 1,
+              "depts": ["CRST"],
+              "courses": ["CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."]
+        },
+        {
+          "id": "greek-minor",
+          "label": "Biblical Language (New Testament Greek)",
+          "page": 236,
+          "stated": { "major": 18 },
+          "core": ["CRST 271", "CRST 272", "CRST 371", "CRST 372"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Greek reading course",
+              "slot": "Greek reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 441", "CRST 442", "CRST 445"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Greek exegesis course",
+              "slot": "Greek exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 475", "CRST 476", "CRST 478"]
+            }
+          ],
+          "notes": [
+            "Any Greek course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ],
+          "known": [
+            "Just above this minor the catalog has a second list that names fewer reading and exegesis courses than the \"any course with the word in its title\" rule used here."
+          ]
+        },
+        {
+          "id": "hebrew-minor",
+          "label": "Biblical Language (Biblical Hebrew)",
+          "page": 236,
+          "stated": { "major": 18 },
+          "core": ["CRST 231", "CRST 232", "CRST 331", "CRST 332"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Hebrew reading course",
+              "slot": "Hebrew reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 421", "CRST 422", "CRST 425"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Hebrew exegesis course",
+              "slot": "Hebrew exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 431", "CRST 435"]
+            }
+          ],
+          "notes": [
+            "Any Hebrew course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ],
+          "known": [
+            "Just above this minor the catalog has a second list that names fewer reading and exegesis courses than the \"any course with the word in its title\" rule used here."
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in Christian Studies",
+      "page": 284,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 39 },
+      "core": [
+        "CRST 151", "CRST 155", "CRST 281", "CRST 291", "CRST 381", "CRST 391", "CRST 453/ISLM 401", "CRST 498"
+      ],
+      "electives": [
+        {
+          "id": "applied",
+          "label": "Applied Theology",
+          "slot": "Applied Theology course",
+          "need": 6,
+          "each": 1,
+          "depts": ["CRST"],
+          "courses": ["CRST 211", "CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"]
+        },
+        {
+          "id": "elec",
+          "label": "Christian or Islamic Studies electives",
+          "slot": "CRST or ISLM elective",
+          "credits": 9,
+          "depts": ["CRST", "ISLM"],
+          "courses": [
+            "CRST 211", "CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412", "CRST 231", "CRST 232", "CRST 252",
+            "CRST 271", "CRST 272", "CRST 331", "CRST 332", "CRST 352", "CRST 353", "CRST 354/ISLM 305/SOCL 305",
+            "CRST 355/ISLM 306", "CRST 371", "CRST 372", "CRST 421", "CRST 422", "CRST 425", "CRST 431", "CRST 435",
+            "CRST 439", "CRST 441", "CRST 442", "CRST 445", "CRST 451", "CRST 452/PHIL 411", "CRST 454/ISLM 407",
+            "CRST 455/ISLM 406", "CRST 471", "CRST 475", "CRST 476", "CRST 478", "CRST 485", "CRST 499/ISLM 499",
+            "ISLM 101", "ISLM 103", "ISLM 104", "ISLM 201", "ISLM 202", "ISLM 301", "ISLM 302", "ISLM 303", "ISLM 304",
+            "ISLM 402", "ISLM 403", "ISLM 498"
+          ]
+        }
+      ],
+      "notes": [
+        "CRST 498 needs a CGPA of at least 2.75.",
+        "CRST 152 (Christian Ethics) does not count towards the major.",
+        "CRST and ISLM themes courses (X95) also count, but they have no fixed codes to list here."
+      ],
+      "minors": [
+        {
+          "id": "crst-minor",
+          "label": "Christian Studies",
+          "page": 284,
+          "stated": { "core": 10, "major": 18 },
+          "minGpa": 2,
+          "core": ["CRST 151", "CRST 155", "CRST 211", "CRST 291"],
+          "electives": [
+            {
+              "id": "bible",
+              "label": "Bible courses",
+              "slot": "Bible course",
+              "credits": 6,
+              "depts": ["CRST"],
+              "courses": ["CRST 281", "CRST 381", "CRST 391", "CRST 451"]
+            },
+            {
+              "id": "applied",
+              "label": "Applied Theology",
+              "slot": "Applied Theology course",
+              "need": 2,
+              "each": 1,
+              "depts": ["CRST"],
+              "courses": ["CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."]
+        },
+        {
+          "id": "greek-minor",
+          "label": "Biblical Language (New Testament Greek)",
+          "page": 285,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["CRST 271", "CRST 272", "CRST 371", "CRST 372"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Greek reading course",
+              "slot": "Greek reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 441", "CRST 442", "CRST 445"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Greek exegesis course",
+              "slot": "Greek exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 475", "CRST 476", "CRST 478"]
+            }
+          ],
+          "notes": [
+            "Any Greek course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ],
+          "known": [
+            "Just above this minor the catalog has a second list that names fewer reading and exegesis courses than the \"any course with the word in its title\" rule used here."
+          ]
+        },
+        {
+          "id": "hebrew-minor",
+          "label": "Biblical Language (Biblical Hebrew)",
+          "page": 286,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["CRST 231", "CRST 232", "CRST 331", "CRST 332"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Hebrew reading course",
+              "slot": "Hebrew reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 421", "CRST 422", "CRST 425"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Hebrew exegesis course",
+              "slot": "Hebrew exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 431", "CRST 435"]
+            }
+          ],
+          "notes": [
+            "Any Hebrew course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ],
+          "known": [
+            "Just above this minor the catalog has a second list that names fewer reading and exegesis courses than the \"any course with the word in its title\" rule used here."
+          ]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Studies in Christian Studies",
+      "page": 338,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 33, "elective": 19, "major": 52 },
+      "core": [
+        "CRST 151", "CRST 155", "CRST 281", "CRST 291", "CRST 381", "CRST 391", "CRST 453/ISLM 401", "CRST 498",
+        "CRST 499", "CRST 211", "CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Christian or Islamic Studies electives",
+          "slot": "CRST or ISLM elective",
+          "credits": 19,
+          "depts": ["CRST", "ISLM"],
+          "courses": [
+            "CRST 213", "CRST 313", "CRST 413", "CRST 231", "CRST 232", "CRST 252", "CRST 271", "CRST 272", "CRST 331",
+            "CRST 332", "CRST 352", "CRST 353", "CRST 354/ISLM 305/SOCL 305", "CRST 355/ISLM 306", "CRST 371",
+            "CRST 372", "CRST 421", "CRST 422", "CRST 425", "CRST 431", "CRST 435", "CRST 439", "CRST 441", "CRST 442",
+            "CRST 445", "CRST 451", "CRST 452/PHIL 411", "CRST 454/ISLM 407", "CRST 455/ISLM 406", "CRST 471",
+            "CRST 475", "CRST 476", "CRST 478", "CRST 485", "ISLM 100A", "ISLM 100B", "ISLM 101", "ISLM 103",
+            "ISLM 104", "ISLM 201", "ISLM 202", "ISLM 204", "ISLM 205", "ISLM 301", "ISLM 302", "ISLM 303", "ISLM 304",
+            "ISLM 307", "ISLM 308", "ISLM 310", "ISLM 311", "ISLM 402", "ISLM 403", "ISLM 498", "ISLM 499"
+          ]
+        }
+      ],
+      "notes": [
+        "CRST 152 (Christian Ethics) does not count towards the major.",
+        "CRST and ISLM themes courses (X95) also count, but they have no fixed codes to list here."
+      ],
+      "minors": [
+        {
+          "id": "crst-minor",
+          "label": "Christian Studies",
+          "page": 338,
+          "stated": { "core": 10, "elective": 8, "major": 18 },
+          "minGpa": 2,
+          "core": ["CRST 151", "CRST 155", "CRST 211", "CRST 291"],
+          "electives": [
+            {
+              "id": "bible",
+              "label": "Bible courses",
+              "slot": "Bible course",
+              "credits": 6,
+              "depts": ["CRST"],
+              "courses": ["CRST 281", "CRST 381", "CRST 391", "CRST 451"]
+            },
+            {
+              "id": "applied",
+              "label": "Applied Theology",
+              "slot": "Applied Theology course",
+              "need": 2,
+              "each": 1,
+              "depts": ["CRST"],
+              "courses": ["CRST 212", "CRST 311", "CRST 312", "CRST 411", "CRST 412"]
+            }
+          ],
+          "notes": ["Open to students of all disciplines with a CGPA of at least 2.00."],
+          "known": [
+            "The catalog's summary gives 12 core and 6 elective credits, but its course tables add up to 10 core and 8 elective."
+          ]
+        },
+        {
+          "id": "greek-minor",
+          "label": "Biblical Language (New Testament Greek)",
+          "page": 339,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": ["CRST 271", "CRST 272", "CRST 371", "CRST 372"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Greek reading course",
+              "slot": "Greek reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 441", "CRST 442", "CRST 445"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Greek exegesis course",
+              "slot": "Greek exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 475", "CRST 476", "CRST 478"]
+            }
+          ],
+          "notes": [
+            "Any Greek course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ]
+        },
+        {
+          "id": "hebrew-minor",
+          "label": "Biblical Language (Biblical Hebrew)",
+          "page": 340,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": ["CRST 231", "CRST 232", "CRST 331", "CRST 332"],
+          "electives": [
+            {
+              "id": "reading",
+              "label": "Hebrew reading course",
+              "slot": "Hebrew reading course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 421", "CRST 422", "CRST 425"]
+            },
+            {
+              "id": "exegesis",
+              "label": "Hebrew exegesis course",
+              "slot": "Hebrew exegesis course",
+              "need": 1,
+              "each": 3,
+              "depts": ["CRST"],
+              "courses": ["CRST 431", "CRST 435"]
+            }
+          ],
+          "notes": [
+            "Any Hebrew course with \"Reading\" in its title, and any with \"Exegesis\" in its title, counts."
+          ]
+        }
+      ]
+    }
+  }
+}

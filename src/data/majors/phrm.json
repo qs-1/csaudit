@@ -1,0 +1,145 @@
+{
+  "id": "phrm",
+  "program": "Doctor of Pharmacy",
+  "short": "PharmD",
+  "depts": ["PHRM"],
+  "years": {
+    "2023-24": {
+      "degree": "Doctor of Pharmacy (PharmD)",
+      "page": 141,
+      "total": 204,
+      "minMajor": 2,
+      "stated": {},
+      "ownGe": true,
+      "policy": { "minRegularSemesters": 10, "regularLoad": 20, "maxLoad": 25 },
+      "core": [
+        "PHRM 101", "PHRM 110", "PHRM 111", "PHRM 112", "PHRM 113", "PHRM 114", "PHRM 103/URDU 101", "PHRM 102",
+        "PHRM 115", "PHRM 116", "PHRM 117", "PHRM 118", "PHRM 104/PHRM 105/CRST 152/ISLM 101", "PHRM 210",
+        { "code": "PHRM 211", "credits": 4, "title": "Pharmaceutics IIIA (Pharmaceutical Microbiology & Immunology)" },
+        "PHRM 212", "PHRM 213", "PHRM 214", "PHRM 107", "PHRM 106/PKST 101", "PHRM 215",
+        { "code": "PHRM 216", "credits": 4, "title": "Pharmaceutics IIIB (Pharmaceutical Microbiology & Immunology)" },
+        "PHRM 217", "PHRM 218", "PHRM 219", "PHRM 108", "PHRM 310", "PHRM 311", "PHRM 312", "PHRM 313", "PHRM 314",
+        { "code": "PHRM 315", "credits": 3, "title": "Pharmacy Practice IIB (Community, Social & Administrative Pharmacy)" },
+        "PHRM 316", "PHRM 317", "PHRM 318",
+        { "code": "PHRM 319", "credits": 4, "title": "Pharmacy Practice III (Computer and its Applications in Pharmacy)" },
+        "PHRM 350", "PHRM 351", "PHRM 352", "PHRM 353", "PHRM 354", "PHRM 355", "PHRM 356", "PHRM 357", "PHRM 358",
+        "PHRM 359", "PHRM 410", "PHRM 411", "PHRM 412",
+        { "code": "PHRM 453", "credits": 3, "title": "Pharmacy Practice VIIIA (Pharmaceutical Management & Marketing)" },
+        "PHRM 454", { "code": "PHRM 455", "credits": 4 }, "PHRM 456", "PHRM 457",
+        { "code": "PHRM 458", "credits": 3, "title": "Pharmacy Practice VIIIB (Pharmaceutical Management & Marketing)" },
+        "PHRM 459"
+      ],
+      "electives": [],
+      "notes": [
+        "PHRM 104 (Islamic Studies) and PHRM 105 (Christian Ethics) are alternatives: they stand for ISLM 101 and CRST 152.",
+        "PharmD students have to enroll in courses under their PHRM codes, also where a course is shared with another department.",
+        "Every course needs a D or better.",
+        "General education is covered by PHRM 101 to 108, 111, 211, 214, 219, 315, 319 and 453."
+      ],
+      "known": ["The catalog asks for 204 credits, but the courses it lists over the ten semesters add up to 208."]
+    },
+    "2024-25": {
+      "degree": "Doctor of Pharmacy (PharmD)",
+      "page": 193,
+      "total": 205,
+      "minMajor": 2,
+      "stated": {},
+      "ownGe": true,
+      "policy": { "minRegularSemesters": 10, "regularLoad": 20, "maxLoad": 25 },
+      "core": [
+        "PHRM 101", "PHRM 110", "PHRM 111", "PHRM 112", "PHRM 113", "PHRM 114", "PHRM 103/URDU 101", "PHRM 102",
+        "PHRM 115", "PHRM 116", "PHRM 117", "PHRM 118", "PHRM 104/PHRM 105/CRST 152/ISLM 101", "PHRM 210",
+        { "code": "PHRM 211", "credits": 4, "title": "Pharmaceutics IIIA (Pharmaceutical Microbiology & Immunology)" },
+        "PHRM 212", "PHRM 213", "PHRM 214", "PHRM 107", "PHRM 106/PKST 101", "PHRM 215",
+        { "code": "PHRM 216", "credits": 4, "title": "Pharmaceutics IIIB (Pharmaceutical Microbiology & Immunology)" },
+        "PHRM 217", "PHRM 218", "PHRM 219", "PHRM 108", "PHRM 310", "PHRM 311", "PHRM 312", "PHRM 313", "PHRM 314",
+        { "code": "PHRM 315", "credits": 3, "title": "Pharmacy Practice IIB (Community, Social & Administrative Pharmacy)" },
+        "PHRM 316", "PHRM 317", "PHRM 318",
+        { "code": "PHRM 319", "credits": 4, "title": "Pharmacy Practice III (Computer and its Applications in Pharmacy)" },
+        "PHRM 350", "PHRM 351", "PHRM 352", "PHRM 353", "PHRM 354", "PHRM 355", "PHRM 356", "PHRM 357", "PHRM 358",
+        "PHRM 359", "PHRM 410", "PHRM 411", "PHRM 412",
+        { "code": "PHRM 453", "credits": 3, "title": "Pharmacy Practice VIIIA (Pharmaceutical Management & Marketing)" },
+        "PHRM 454", { "code": "PHRM 455", "credits": 4 }, "PHRM 456", "PHRM 457",
+        { "code": "PHRM 458", "credits": 3, "title": "Pharmacy Practice VIIIB (Pharmaceutical Management & Marketing)" },
+        "PHRM 459"
+      ],
+      "electives": [],
+      "notes": [
+        "PHRM 104 (Islamic Studies) and PHRM 105 (Christian Ethics) are alternatives: they stand for ISLM 101 and CRST 152.",
+        "PharmD students have to enroll in courses under their PHRM codes, also where a course is shared with another department.",
+        "Every course needs a D or better.",
+        "General education is covered by PHRM 101 to 108, 111, 211, 214, 219, 315, 319 and 453."
+      ],
+      "known": ["The catalog asks for 205 credits, but the courses it lists over the ten semesters add up to 208."]
+    },
+    "2025-26": {
+      "degree": "Doctor of Pharmacy (PharmD)",
+      "page": 231,
+      "total": 205,
+      "minMajor": 2,
+      "stated": {},
+      "ownGe": true,
+      "policy": { "minRegularSemesters": 10, "regularLoad": 20, "maxLoad": 25 },
+      "core": [
+        "PHRM 101", "PHRM 110", "PHRM 111", "PHRM 112", "PHRM 113", "PHRM 114", "PHRM 103/URDU 101", "PHRM 102",
+        "PHRM 115", "PHRM 116", "PHRM 117", "PHRM 118", "PHRM 104/PHRM 105/CRST 152/ISLM 101", "PHRM 210",
+        { "code": "PHRM 211", "credits": 4, "title": "Pharmaceutics IIIA (Pharmaceutical Microbiology & Immunology)" },
+        "PHRM 212", "PHRM 213", "PHRM 214", "PHRM 107", "PHRM 106/PKST 101", "PHRM 215",
+        { "code": "PHRM 216", "credits": 4, "title": "Pharmaceutics IIIB (Pharmaceutical Microbiology & Immunology)" },
+        "PHRM 217", "PHRM 218", "PHRM 219", "PHRM 108", "PHRM 310", "PHRM 311", "PHRM 312", "PHRM 313", "PHRM 314",
+        { "code": "PHRM 315", "credits": 3, "title": "Pharmacy Practice IIB (Community, Social & Administrative Pharmacy)" },
+        "PHRM 316", "PHRM 317", "PHRM 318",
+        { "code": "PHRM 319", "credits": 4, "title": "Pharmacy Practice III (Computer and its Applications in Pharmacy)" },
+        "PHRM 350", "PHRM 351", "PHRM 352", "PHRM 353", "PHRM 354", "PHRM 355", "PHRM 356", "PHRM 357", "PHRM 358",
+        "PHRM 359", "PHRM 410", "PHRM 411", "PHRM 412",
+        { "code": "PHRM 453", "credits": 3, "title": "Pharmacy Practice VIIIA (Pharmaceutical Management & Marketing)" },
+        "PHRM 454", { "code": "PHRM 455", "credits": 4 }, "PHRM 456", "PHRM 457",
+        { "code": "PHRM 458", "credits": 3, "title": "Pharmacy Practice VIIIB (Pharmaceutical Management & Marketing)" },
+        "PHRM 459"
+      ],
+      "electives": [],
+      "notes": [
+        "PHRM 104 (Islamic Studies) and PHRM 105 (Christian Ethics) are alternatives: they stand for ISLM 101 and CRST 152.",
+        "PharmD students have to enroll in courses under their PHRM codes, also where a course is shared with another department.",
+        "Every course needs a D or better.",
+        "General education is covered by PHRM 101 to 108, 111, 211, 214, 219, 315, 319 and 453."
+      ],
+      "known": ["The catalog asks for 205 credits, but the courses it lists over the ten semesters add up to 208."]
+    },
+    "2026-27": {
+      "degree": "Doctor of Pharmacy (PharmD)",
+      "page": 265,
+      "total": 208,
+      "minMajor": 2,
+      "stated": { "major": 208 },
+      "ownGe": true,
+      "policy": { "minRegularSemesters": 10, "tenureYears": 7, "regularLoad": 22, "maxLoad": 22 },
+      "core": [
+        "UNIV 100", "ENGL 106", "PHRM 120", "PHRM 121", "PHRM 122", "PHRM 123", "PHRM 124", "PHRM 125", "PHRM 126",
+        "PHRM 127", "PHRM 130", "PHRM 131", "PHRM 132", "PHRM 133", "PHRM 134", "PHRM 135", "PHRM 136", "PHRM 137",
+        "PHRM 138", "PHRM 139", "ISLM 101/CRST 152", "PHRM 220", "PHRM 221", "PHRM 222", "PHRM 223", "PHRM 224",
+        "PHRM 225", "PHRM 226", "PHRM 227", "PHRM 228", "PHRM 229", "PHRM 230", "PHRM 231", "PHRM 232", "PHRM 233",
+        { "code": "PHRM 234", "credits": 3 }, { "code": "PHRM 235", "credits": 1 }, "PHRM 236", "PHRM 237", "PKST 101",
+        "ISLM 100A", "URDU 101", "PHRM 320", "PHRM 321", "PHRM 322", "PHRM 323", "PHRM 324", "PHRM 325", "PHRM 326",
+        "PHRM 240", "PKST 103", "ISLM 100B", "PHRM 330", "PHRM 331", "PHRM 332", "PHRM 333", "PHRM 334", "PHRM 335",
+        "PHRM 336", "CSCS 100", "PHRM 245", "PHRM 420", "PHRM 421", "PHRM 422", "PHRM 423", "PHRM 424", "PHRM 425",
+        "PHRM 426", "ENGL 108", "BUSN 220", "PHRM 430", "PHRM 431", "PHRM 432", "PHRM 433", "PHRM 434", "PHRM 435",
+        "PHRM 436", "PHRM 437", "PHRM 438", "PHRM 439", "PHRM 498", "PHRM 441", "PHRM 442", "PHRM 443", "PHRM 444",
+        "PHRM 445", "PHRM 446", "PHRM 447", "PHRM 448", "PHRM 449", "UNIV 200", "PHRM 461", "PHRM 462", "PHRM 463",
+        "PHRM 464", "PHRM 465", "PHRM 466", "PHRM 467", "PHRM 468", "PHRM 499"
+      ],
+      "electives": [],
+      "notes": [
+        "Lab courses are co-requisites of their theory courses.",
+        "All courses up to the end of the third year have to be passed before any fourth or fifth-year course.",
+        "Every course needs a D or better.",
+        "Summer semesters are only for remedial, deficiency, failed or repeated courses. A course with an NS or W grade does not qualify.",
+        "The degree has to be finished within seven years, with one more year in exceptional cases.",
+        "Non-Muslim students take another 2 to 3 Religious Studies credits in place of ISLM 100A and ISLM 100B (Fehm-e-Qur'an)."
+      ],
+      "known": [
+        "The semester II table prints \"ISLM 101 or CRST 105\", but the course description in the same section and the general education rules say CRST 152 (Christian Ethics)."
+      ]
+    }
+  }
+}

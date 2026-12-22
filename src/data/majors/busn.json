@@ -1,0 +1,212 @@
+{
+  "id": "busn",
+  "program": "Business Administration",
+  "short": "Business",
+  "depts": ["BUSN"],
+  "years": {
+    "2023-24": {
+      "degree": "BS (Hons) Business",
+      "page": 52,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 72 },
+      "core": [
+        "BUSN 101", "BUSN 121", "BUSN 160", "BUSN 170", "BUSN 201", "BUSN 206", "BUSN 225", "BUSN 230", "BUSN 250",
+        "BUSN 280", "BUSN 321", "BUSN 360", "BUSN 370", "BUSN 398", "BUSN 460", "BUSN 490", "BUSN 498"
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "operations",
+          "label": "Operations Management",
+          "stated": { "major": 72 },
+          "core": ["BUSN 361", "BUSN 364", "BUSN 368", "BUSN 461", "BUSN 464", "BUSN 469"],
+          "notes": ["BUSN 364 must be taken at the same time as BUSN 360."]
+        },
+        {
+          "id": "marketing",
+          "label": "Marketing and Sales",
+          "stated": { "major": 72 },
+          "core": ["BUSN 382", "BUSN 383", "BUSN 385", "BUSN 480", "BUSN 484", "BUSN 485"]
+        },
+        {
+          "id": "finance",
+          "label": "Accounting & Finance",
+          "stated": { "major": 72 },
+          "core": ["BUSN 301", "BUSN 305", "BUSN 322", "BUSN 401", "BUSN 404", "BUSN 410"]
+        },
+        {
+          "id": "hr",
+          "label": "Human Resource Management",
+          "stated": { "major": 72 },
+          "core": [
+            { "code": "BUSN 350", "credits": 3 }, { "code": "BUSN 353", "credits": 3 },
+            { "code": "BUSN 354", "credits": 3 }, { "code": "BUSN 450", "credits": 3 },
+            { "code": "BUSN 451", "credits": 3 }, { "code": "BUSN 453", "credits": 3 }
+          ],
+          "notes": [
+            "The catalog prints no credits for the six Human Resource Management courses; 3 each follows from its 72-credit total for the major."
+          ]
+        }
+      ],
+      "notes": [
+        "Take BUSN courses that match your academic year: 100 level as a freshman, 200 as a sophomore, 300 as a junior, 400 as a senior.",
+        "BUSN 398 (Summer Internship) is taken in the summer after the junior year."
+      ]
+    },
+    "2024-25": {
+      "degree": "BS (Hons) Business",
+      "page": 246,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 72 },
+      "core": [
+        "BUSN 101", "BUSN 121", "BUSN 160", "BUSN 170", "BUSN 201", "BUSN 206", "BUSN 225", "BUSN 230", "BUSN 250",
+        "BUSN 280", "BUSN 321", "BUSN 360", "BUSN 370", "BUSN 398", "BUSN 460", "BUSN 490", "BUSN 498"
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "operations",
+          "label": "Operations Management",
+          "stated": { "major": 72 },
+          "core": ["BUSN 361", "BUSN 364", "BUSN 368", "BUSN 461", "BUSN 464", "BUSN 469"],
+          "notes": ["BUSN 364 must be taken at the same time as BUSN 360."]
+        },
+        {
+          "id": "marketing",
+          "label": "Marketing and Sales",
+          "stated": { "major": 72 },
+          "core": ["BUSN 382", "BUSN 383", "BUSN 385", "BUSN 480", "BUSN 484", "BUSN 485"]
+        },
+        {
+          "id": "finance",
+          "label": "Accounting & Finance",
+          "stated": { "major": 72 },
+          "core": ["BUSN 301", "BUSN 305", "BUSN 322", "BUSN 401", "BUSN 404", "BUSN 410"]
+        },
+        {
+          "id": "hr",
+          "label": "Human Resource Management",
+          "stated": { "major": 72 },
+          "core": [
+            { "code": "BUSN 350", "credits": 3 }, { "code": "BUSN 353", "credits": 3 },
+            { "code": "BUSN 354", "credits": 3 }, { "code": "BUSN 450", "credits": 3 },
+            { "code": "BUSN 451", "credits": 3 }, { "code": "BUSN 453", "credits": 3 }
+          ],
+          "notes": [
+            "The catalog prints no credits for the six Human Resource Management courses; 3 each follows from its 72-credit total for the major."
+          ]
+        }
+      ],
+      "notes": [
+        "Take BUSN courses that match your academic year: 100 level as a freshman, 200 as a sophomore, 300 as a junior, 400 as a senior.",
+        "BUSN 398 (Summer Internship) is taken in the summer after the junior year."
+      ]
+    },
+    "2025-26": {
+      "degree": "BS Business",
+      "page": 298,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 72 },
+      "core": [
+        "BUSN 101", "BUSN 121", "BUSN 160", "BUSN 170", "BUSN 201", "BUSN 206", "BUSN 225", "BUSN 230", "BUSN 250",
+        "BUSN 280", "BUSN 321", "BUSN 360", "BUSN 370", "BUSN 398", "BUSN 460", "BUSN 490", "BUSN 498"
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "operations",
+          "label": "Operations Management",
+          "stated": { "major": 72 },
+          "core": ["BUSN 361", "BUSN 364", "BUSN 368", "BUSN 461", "BUSN 464", "BUSN 469"],
+          "notes": ["BUSN 364 must be taken at the same time as BUSN 360."]
+        },
+        {
+          "id": "marketing",
+          "label": "Marketing and Sales",
+          "stated": { "major": 72 },
+          "core": ["BUSN 382", "BUSN 383", "BUSN 385", "BUSN 480", "BUSN 484", "BUSN 485"]
+        },
+        {
+          "id": "finance",
+          "label": "Accounting & Finance",
+          "stated": { "major": 72 },
+          "core": ["BUSN 301", "BUSN 305", "BUSN 322", "BUSN 402", "BUSN 405", "BUSN 410"]
+        },
+        {
+          "id": "hr",
+          "label": "Human Resource Management",
+          "stated": { "major": 72 },
+          "core": [
+            { "code": "BUSN 350", "credits": 3 }, { "code": "BUSN 353", "credits": 3 },
+            { "code": "BUSN 354", "credits": 3 }, { "code": "BUSN 450", "credits": 3 },
+            { "code": "BUSN 451", "credits": 3 }, { "code": "BUSN 453", "credits": 3 }
+          ],
+          "notes": [
+            "The catalog prints no credits for the six Human Resource Management courses; 3 each follows from its 72-credit total for the major."
+          ]
+        }
+      ],
+      "notes": [
+        "Take BUSN courses that match your academic year: 100 level as a freshman, 200 as a sophomore, 300 as a junior, 400 as a senior.",
+        "BUSN 398 (Summer Internship) is taken in the summer after the junior year."
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Business Administration",
+      "page": 355,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 57, "major": 75 },
+      "core": [
+        "BUSN 101", "BUSN 121", "BUSN 160", "BUSN 170", "BUSN 201", "BUSN 206", "BUSN 225", "BUSN 250", "BUSN 260",
+        "BUSN 280", "BUSN 321", "BUSN 330", "BUSN 370", "BUSN 371", "BUSN 460", "BUSN 491", "BUSN 497", "BUSN 498",
+        "BUSN 499"
+      ],
+      "electives": [],
+      "variants": [
+        {
+          "id": "hr",
+          "label": "Human Resource Management",
+          "stated": { "major": 75 },
+          "core": ["BUSN 350", "BUSN 353", "BUSN 354", "BUSN 450", "BUSN 451", "BUSN 453"]
+        },
+        {
+          "id": "analytics",
+          "label": "Business Analytics",
+          "stated": { "major": 75 },
+          "core": [
+            "BUSN 341", "BUSN 344", "BUSN 347", "BUSN 441", { "code": "BUSN 444", "credits": 3 },
+            { "code": "BUSN 447", "credits": 3, "title": "AI: Fundamentals and Business Applications" }
+          ]
+        },
+        {
+          "id": "finance",
+          "label": "Accounting & Finance",
+          "stated": { "major": 75 },
+          "core": ["BUSN 301", "BUSN 306", "BUSN 322", "BUSN 402", "BUSN 405", "BUSN 410"]
+        },
+        {
+          "id": "marketing",
+          "label": "Marketing and Sales",
+          "stated": { "major": 75 },
+          "core": ["BUSN 382", "BUSN 383", "BUSN 385", "BUSN 480", "BUSN 484", "BUSN 485"]
+        },
+        {
+          "id": "operations",
+          "label": "Operations Management",
+          "stated": { "major": 75 },
+          "core": ["BUSN 361", "BUSN 364", "BUSN 368", "BUSN 461", "BUSN 464", "BUSN 469"]
+        }
+      ],
+      "ge": { "drop": ["UNIV 200"], "add": [] },
+      "notes": [
+        "Take BUSN courses that match your academic year: 100 level as a freshman, 200 as a sophomore, 300 as a junior, 400 as a senior.",
+        "BUSN 371 takes the place of UNIV 200 for business students.",
+        "BUSN 498 (Internship) is taken in the summer after the junior year."
+      ]
+    }
+  }
+}

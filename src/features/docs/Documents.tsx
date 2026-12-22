@@ -21,7 +21,7 @@ export function Documents() {
 
   return (
     <>
-      <ScreenHeader eyebrow="BS Computer Science" title="Documents" />
+      <ScreenHeader eyebrow="Computer Science" title="Documents" />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
         {batches.map((p) => <Batch key={p.id} p={p} mine={p.id === mine} />)}
         {term?.links?.length ? (

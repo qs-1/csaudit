@@ -1,0 +1,202 @@
+{
+  "id": "chem",
+  "program": "Chemistry",
+  "short": "Chemistry",
+  "depts": ["CHEM"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Chemistry",
+      "page": 99,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 42, "elective": 12, "major": 54 },
+      "core": [
+        "CHEM 250", "CHEM 261", "CHEM 270", "CHEM 311/ENVR 311", "CHEM 320", "CHEM 330", "CHEM 350", "CHEM 361",
+        "CHEM 370", "CHEM 498", "CHEM 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Chemistry electives",
+          "slot": "Chemistry elective",
+          "credits": 12,
+          "depts": ["CHEM"]
+        }
+      ],
+      "also": [
+        {
+          "label": "400-level chemistry courses, counting CHEM 498 and CHEM 499",
+          "need": 5,
+          "depts": ["CHEM"],
+          "minLevel": 400
+        }
+      ],
+      "notes": [
+        "Three of the elective courses must be at the 400 level. CHEM 498 and CHEM 499 are core courses, so that makes five 400-level courses in all."
+      ],
+      "minors": [
+        {
+          "id": "chem-minor",
+          "label": "Chemistry",
+          "page": 101,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": ["CHEM 150", "CHEM 160/ENVR 160", "CHEM 170"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Other chemistry courses, 200 level or above",
+              "slot": "Chemistry elective",
+              "credits": 6,
+              "depts": ["CHEM"],
+              "minLevel": 200
+            }
+          ],
+          "notes": ["Open to students with a basic science background at Intermediate and A Level."]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "BS Chemistry",
+      "page": 88,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "CHEM 250", "CHEM 261", "CHEM 270", "CHEM 311/ENVR 311", "CHEM 320/ENVR 320", "CHEM 330/ENVR 330", "CHEM 350",
+        "CHEM 361", "CHEM 370"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Chemistry electives",
+          "slot": "Chemistry elective",
+          "credits": 12,
+          "depts": ["CHEM"]
+        }
+      ],
+      "also": [{ "label": "400-level chemistry courses", "need": 3, "depts": ["CHEM"], "minLevel": 400 }],
+      "notes": [
+        "The major needs at least 48 credits of chemistry, including the core courses and any three 400-level chemistry courses."
+      ],
+      "minors": [
+        {
+          "id": "chem-minor",
+          "label": "Chemistry",
+          "page": 89,
+          "stated": { "major": 24 },
+          "minGpa": 2,
+          "core": [],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Chemistry courses, 200 level or above",
+              "slot": "Chemistry course",
+              "credits": 24,
+              "depts": ["CHEM"],
+              "minLevel": 200
+            }
+          ],
+          "notes": [
+            "Take at least one course from each area of chemistry (organic, inorganic, physical, analytical, applied and bio).",
+            "Open to students with a basic science background at Intermediate and A Level."
+          ]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "BS Chemistry",
+      "page": 71,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "CHEM 250", "CHEM 261", "CHEM 270", "CHEM 311/ENVR 311", "CHEM 320/ENVR 320", "CHEM 330/ENVR 330", "CHEM 350",
+        "CHEM 361", "CHEM 370"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Chemistry electives",
+          "slot": "Chemistry elective",
+          "credits": 12,
+          "depts": ["CHEM"]
+        }
+      ],
+      "also": [{ "label": "400-level chemistry courses", "need": 3, "depts": ["CHEM"], "minLevel": 400 }],
+      "notes": [
+        "The major needs at least 48 credits of chemistry, including the core courses and any three 400-level chemistry courses."
+      ],
+      "minors": [
+        {
+          "id": "chem-minor",
+          "label": "Chemistry",
+          "page": 72,
+          "stated": { "major": 24 },
+          "core": [],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Chemistry courses, 200 level or above",
+              "slot": "Chemistry course",
+              "credits": 24,
+              "depts": ["CHEM"],
+              "minLevel": 200
+            }
+          ],
+          "notes": [
+            "Take at least one course from each area of chemistry (organic, inorganic and physical).",
+            "Open to students with a basic science background at Intermediate and A Level."
+          ]
+        }
+      ]
+    },
+    "2023-24": {
+      "degree": "BS Chemistry",
+      "page": 59,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "CHEM 250", "CHEM 261", "CHEM 270", "CHEM 311/ENVR 311", "CHEM 320/ENVR 320", "CHEM 330/ENVR 330", "CHEM 350",
+        "CHEM 361", "CHEM 370"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Chemistry electives",
+          "slot": "Chemistry elective",
+          "credits": 12,
+          "depts": ["CHEM"]
+        }
+      ],
+      "also": [{ "label": "400-level chemistry courses", "need": 3, "depts": ["CHEM"], "minLevel": 400 }],
+      "notes": [
+        "The major needs at least 48 credits of chemistry, including the core courses and any three 400-level chemistry courses."
+      ],
+      "minors": [
+        {
+          "id": "chem-minor",
+          "label": "Chemistry",
+          "page": 60,
+          "stated": { "major": 24 },
+          "core": [],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Chemistry courses, 200 level or above",
+              "slot": "Chemistry course",
+              "credits": 24,
+              "depts": ["CHEM"],
+              "minLevel": 200
+            }
+          ],
+          "notes": [
+            "Take at least one course from each area of chemistry (organic, inorganic and physical).",
+            "Open to students with a basic science background at Intermediate and A Level."
+          ]
+        }
+      ]
+    }
+  }
+}

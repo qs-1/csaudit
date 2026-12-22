@@ -1,9 +1,10 @@
-import { AlertTriangle, ArrowLeftRight, Check, ChevronDown, ChevronRight, Circle, Clock3, Ellipsis, Info, Minus } from 'lucide-react';
+import * as Menu from '@radix-ui/react-dropdown-menu';
+import { AlertTriangle, ArrowLeftRight, Check, ChevronDown, ChevronRight, Circle, Clock3, Ellipsis, GraduationCap, Info, Minus, Printer, SlidersHorizontal, type LucideIcon } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScreenHeader } from '@/app/Shell';
 import { CURRENT } from '@/data/registry';
-import { creditChanges, termLabel, type Line, type Notice } from '@/engine';
+import { creditChanges, shortTerm, termLabel, type Line, type Notice } from '@/engine';
 import { go } from '@/lib/route';
 import { cn, num, plural, signed } from '@/lib/utils';
 import { useModel, type Model } from '@/state/model';
@@ -12,6 +13,12 @@ import { Button } from '@/ui/button';
 import { Card, CardHead, Code, HeadLink } from '@/ui/card';
 import { stepColor, useStepStroke, useWidth } from '@/ui/charts';
 import { Segmented } from '@/ui/controls';
+import { majorOf } from '@/data/registry';
+import { minorFit } from '@/features/degrees/useDegrees';
+import { RulerMini } from '@/features/path/Ruler';
+import { lastTerm, rulerTerms, usePath } from '@/features/path/usePath';
+import { printSummary } from '@/features/print/Print';
+import { useStore } from '@/state/store';
 import { DegreePanel } from './Degree';
 
 export function Overview() {
@@ -24,26 +31,30 @@ export function Overview() {
       <ScreenHeader
         eyebrow={
           <>
-            {m.catalog.program} ·{' '}
+            {m.catalog.variant ? `${m.catalog.short}, ${m.catalog.variant.label}` : m.catalog.program} ·{' '}
             <button type="button" onClick={() => ui.degree(true)} className="underline decoration-fg-3/40 decoration-dotted underline-offset-[3px] transition-colors hover:text-fg">
               Batch {m.catalog.batch}
             </button>
           </>
         }
         title="Overview"
-        actions={<DegreeButton />}
-        mobileActions={<DegreeButton />}
+        actions={<DegreeMenu />}
+        mobileActions={<DegreeMenu />}
       />
       <div className="flex flex-col gap-7 md:gap-6">
         <Notices m={m} />
         <Hero m={m} />
         <Asides m={m} />
+        <PathCard m={m} />
         <div className="grid grid-cols-1 gap-7 md:gap-6 lg:grid-cols-12 lg:items-start">
           <div className="flex min-w-0 flex-col gap-7 md:gap-6 lg:col-span-7">
             <Cgpa m={m} />
             <Todo m={m} />
           </div>
-          <Groups m={m} className="lg:col-span-5" />
+          <div className="flex min-w-0 flex-col gap-7 md:gap-6 lg:col-span-5">
+            <Groups m={m} />
+            <Minors m={m} />
+          </div>
         </div>
         <AllCourses m={m} />
       </div>
@@ -52,18 +63,31 @@ export function Overview() {
   );
 }
 
-/** Opens the degree panel: checklist year, credits, pre-med, specialization, exemptions. */
-function DegreeButton() {
+/** What the audit assumes, other degrees, and a page to take to an advisor. */
+function DegreeMenu() {
+  const items: [string, LucideIcon, () => void][] = [
+    ['Degree options', SlidersHorizontal, () => ui.degree(true)],
+    ['Compare degrees', GraduationCap, () => go('degrees')],
+    ['Print for your advisor', Printer, printSummary],
+  ];
   return (
-    <button
-      type="button"
-      aria-label="Degree options"
-      title="Degree options"
-      onClick={() => ui.degree(true)}
-      className="grid size-10 place-items-center rounded-[12px] bg-surface text-fg-2 shadow-soft transition-colors hover:text-fg press md:size-9 md:rounded-[10px]"
-    >
-      <Ellipsis className="size-[18px]" strokeWidth={1.75} />
-    </button>
+    <Menu.Root modal={false}>
+      <Menu.Trigger
+        aria-label="More"
+        className="grid size-10 place-items-center rounded-[12px] bg-surface text-fg-2 shadow-soft transition-colors hover:text-fg press data-[state=open]:text-fg md:size-9 md:rounded-[10px]"
+      >
+        <Ellipsis className="size-[18px]" strokeWidth={1.75} />
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content align="end" sideOffset={8} className="z-50 min-w-[220px] rounded-xl bg-surface p-1 shadow-pop data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1">
+          {items.map(([label, Icon, run]) => (
+            <Menu.Item key={label} onSelect={run} className="flex h-10 items-center gap-3 rounded-lg px-3 text-base outline-none data-[highlighted]:bg-surface-2">
+              <Icon className="size-4 text-fg-3" strokeWidth={1.5} />{label}
+            </Menu.Item>
+          ))}
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu.Root>
   );
 }
 
@@ -75,9 +99,11 @@ function notice(n: Notice, m: Model): { text: ReactNode; action?: [string, () =>
   const transcript: [string, () => void] = ['Review', () => go('transcript')];
   switch (n.kind) {
     case 'scope':
-      return { text: `Only ${n.major} of ${n.total} courses are ${m.catalog.majorDepts.join(' or ')}. This audit covers ${m.catalog.program} only.` };
+      return { text: `Only ${n.major} of ${n.total} courses are ${m.catalog.majorDepts.join(' or ')}. Is ${m.catalog.program} your major?`, action: ['Change', () => ui.degree(true)] };
+    case 'major':
+      return { text: `Your courses so far fit more than one major. Using ${m.catalog.program}.`, action: ['Choose', () => ui.degree(true)] };
     case 'entry':
-      return { text: `No checklist for ${n.year} entry yet. Using Batch ${m.catalog.batch} (${m.catalog.catalogYear}).`, action: ['Change', () => ui.degree(true)] };
+      return { text: `No catalog for ${n.year} entry here. Using Batch ${m.catalog.batch} (${m.catalog.catalogYear}).`, action: ['Change', () => ui.degree(true)] };
     case 'grade':
       return {
         text: n.rows.length === 1
@@ -132,14 +158,14 @@ function Hero({ m }: { m: Model }) {
           <h2 className="display text-[24px] leading-tight md:text-[28px]">{v.headline}</h2>
           <p className="mt-1.5 text-md text-fg-2 md:mt-1">{v.detail}</p>
         </div>
-        {r.need > 0 ? (
+        {r.need > 0 || r.missing.length ? (
           <Button variant="primary" size="lg" className="hidden md:inline-flex" onClick={() => go('planner')}>Plan {m.termEntry.label}</Button>
         ) : null}
       </div>
       <Gauge m={m} />
       <Figures m={m} />
       {/* Phones: at the bottom of the card, within thumb reach. */}
-      {r.need > 0 ? (
+      {r.need > 0 || r.missing.length ? (
         <button
           type="button"
           onClick={() => go('planner')}
@@ -260,6 +286,57 @@ function Figures({ m }: { m: Model }) {
         );
       })}
     </div>
+  );
+}
+
+/* ---------- The whole degree as a ruler, first term to last ---------- */
+
+function PathCard({ m }: { m: Model }) {
+  const path = usePath(m);
+  const terms = useMemo(() => rulerTerms(m.transcript.rows, m.result, path), [m.transcript, m.result, path]);
+  const end = lastTerm(path);
+  if (!end || terms.length < 2) return null;
+  return (
+    <Card className="pb-5 md:pb-6">
+      <CardHead
+        title={`Graduate in ${termLabel(end)}`}
+        sub={`${plural(path.terms.length, 'more semester')} on the suggested path`}
+        action={<HeadLink onClick={() => go('path')}>Path</HeadLink>}
+      />
+      <button type="button" onClick={() => go('path')} aria-label="Open the path to graduation" className="mt-5 block w-full px-5 text-left md:px-6">
+        <RulerMini terms={terms} />
+        <span className="mt-2 flex gap-1 md:gap-1.5" aria-hidden>
+          {terms.map((t, i) => (
+            <span key={t.term} className={cn('num min-w-0 flex-1 truncate text-center text-[10px]', t.past ? 'text-fg-3' : 'text-fg', i % 2 && 'max-md:invisible')}>{shortTerm(t.term)}</span>
+          ))}
+        </span>
+      </button>
+    </Card>
+  );
+}
+
+/* ---------- Minors followed from the Degrees screen ---------- */
+
+function Minors({ m }: { m: Model }) {
+  const ids = useStore((s) => s.minors);
+  const fits = useMemo(() => (m.bundle && ids.length
+    ? m.bundle.majors.filter((x) => x.id !== majorOf(m.catalog)).flatMap((x) => (x.minors ?? []).filter((n) => ids.includes(n.id)).map((n) => minorFit(m.transcript.rows, m.bundle!, x, n))) : []), [m.bundle, m.catalog, m.transcript, ids]);
+  if (!fits.length) return null;
+  return (
+    <Card className="pb-3">
+      <CardHead title={fits.length === 1 ? 'Minor' : 'Minors'} action={<HeadLink onClick={() => go('degrees')}>Degrees</HeadLink>} />
+      <ul className="mt-3">
+        {fits.map((n) => (
+          <li key={n.id}>
+            <button type="button" onClick={() => go('degrees', `minor.${n.id}`)} className="flex w-full items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-surface-2/60 md:px-6">
+              <Ring done={n.have} ip={n.doing} total={n.total} />
+              <span className="min-w-0 flex-1 truncate text-base">{n.label}</span>
+              <span className="num shrink-0 text-sm text-fg-2">{n.left ? `${n.left} cr left` : 'Complete'}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
 
@@ -548,7 +625,8 @@ function Todo({ m, className }: { m: Model; className?: string }) {
   const r = m.result;
   const named = r.missing.filter((l) => !l.slot);
   const slots = r.missing.filter((l) => l.slot);
-  const offered = (code: string) => (m.sections[code]?.length ?? 0) > 0;
+  // An accepted alternative counts as offered: ENGL 106 runs in place of WRCM 101.
+  const runs = (l: Line) => [l.code, ...(l.alts ?? [])].find((c) => (m.sections[c]?.length ?? 0) > 0);
   const open = (intent: Parameters<typeof ui.intent>[0]) => { ui.intent(intent); go('planner'); };
   const empty = !named.length && !slots.length && !r.free;
 
@@ -558,12 +636,13 @@ function Todo({ m, className }: { m: Model; className?: string }) {
       const status = l.readiness === 'blocked'
         ? <span className="text-bad">Needs {pending}</span>
         : l.readiness === 'wait' ? <>After {pending}</> : null;
-      const notOffered = m.term && !offered(l.code) ? <span className="text-warn">Not offered in {m.termEntry.label}</span> : null;
+      const at = runs(l);
+      const notOffered = !m.term ? null : !at ? <span className="text-warn">Not offered in {m.termEntry.label}</span> : at !== l.code ? <>Take <span className="num">{at}</span></> : null;
       const first = notOffered ?? status;
       const full = first && l.evidence ? <>{first} · {l.evidence}</> : first ?? (l.evidence || null);
-      return { key: l.key, code: l.code, title: l.title, status: full, credits: l.credits, onClick: () => open({ course: l.code }) };
+      return { key: l.key, code: l.code, title: l.title, status: full, credits: l.credits, onClick: () => open({ course: at ?? l.code }) };
     }),
-    ...slots.map((l) => ({ key: l.key, code: '', title: l.code, status: <span className="num">{(l.depts ?? []).join(' · ')}</span>, credits: l.credits, onClick: () => open({ group: l.group }) })),
+    ...slots.map((l) => ({ key: l.key, code: '', title: l.code, status: <span className="num">{l.evidence}</span>, credits: l.credits, onClick: () => open({ group: l.group }) })),
     ...(r.free > 0 ? [{ key: 'free', code: '', title: 'Free electives', status: 'Any course', credits: r.free, onClick: () => open({ group: 'free' }) }] : []),
   ];
 
@@ -608,7 +687,7 @@ function StateIcon({ state }: { state: Line['state'] | 'done' | 'ip' }) {
   const c = 'size-4 shrink-0';
   if (state === 'done') return <Check className={cn(c, 'text-fg-2')} strokeWidth={1.75} aria-label="Done" />;
   if (state === 'ip') return <Clock3 className={cn(c, 'text-doing-ink')} strokeWidth={1.5} aria-label="In progress" />;
-  if (state === 'exempt') return <Minus className={cn(c, 'text-fg-3')} strokeWidth={1.5} aria-label="Exempt" />;
+  if (state === 'exempt' || state === 'covered') return <Minus className={cn(c, 'text-fg-3')} strokeWidth={1.5} aria-label={state === 'covered' ? 'Covered' : 'Exempt'} />;
   return <Circle className={cn(c, 'text-fg/25')} strokeWidth={1.5} aria-label="Left" />;
 }
 
@@ -662,7 +741,7 @@ function AllCourses({ m }: { m: Model }) {
 }
 
 function CourseLine({ l }: { l: Pick<Line, 'code' | 'title' | 'state' | 'grade' | 'term' | 'credits' | 'slot' | 'evidence'> }) {
-  const sub = l.state === 'done' ? termLabel(l.term) : l.state === 'ip' ? `In progress · ${termLabel(l.term)}` : l.state === 'exempt' ? 'Exempt' : l.slot ? l.evidence : '';
+  const sub = l.state === 'done' ? termLabel(l.term) : l.state === 'ip' ? `In progress · ${termLabel(l.term)}` : l.state === 'exempt' ? 'Exempt' : l.state === 'covered' ? 'Nothing extra to take' : l.slot ? l.evidence : '';
   const note = l.evidence && !l.slot && l.state !== 'exempt' ? l.evidence : '';
   return (
     <li className="flex max-w-full items-center gap-3 overflow-hidden px-5 py-3 md:px-0 md:py-2">
@@ -679,7 +758,7 @@ function CourseLine({ l }: { l: Pick<Line, 'code' | 'title' | 'state' | 'grade' 
           </p>
         ) : null}
       </div>
-      <span className={cn('num w-8 shrink-0 text-right text-sm', l.state === 'done' ? 'text-fg' : 'text-fg-3')}>{l.state === 'done' ? l.grade : l.credits}</span>
+      <span className={cn('num w-8 shrink-0 text-right text-sm', l.state === 'done' ? 'text-fg' : 'text-fg-3')}>{l.state === 'done' ? l.grade : l.credits || ''}</span>
     </li>
   );
 }

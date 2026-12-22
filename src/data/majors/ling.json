@@ -1,0 +1,168 @@
+{
+  "id": "ling",
+  "program": "Linguistics",
+  "short": "Linguistics",
+  "depts": ["LING"],
+  "years": {
+    "2023-24": {
+      "degree": "Bachelor of Studies Linguistics",
+      "page": 84,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "LING 207", "LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413", "LING 495",
+        { "code": "LING 498", "credits": 0, "title": "Internship" }, "LING 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Linguistics electives",
+          "slot": "Linguistics elective",
+          "credits": 15,
+          "depts": ["LING"]
+        }
+      ],
+      "notes": [
+        "LING 498 (internship) carries no credits in this catalog.",
+        "The catalog leaves the remaining courses to your interests and career goals without naming them; LING courses are counted here."
+      ],
+      "minors": [
+        {
+          "id": "ling-minor",
+          "label": "Linguistics",
+          "page": 84,
+          "stated": { "major": 24 },
+          "core": ["LING 207", "LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413"],
+          "electives": [],
+          "notes": []
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "Bachelor of Studies in Linguistics",
+      "page": 113,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "LING 207", "LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413", "LING 495",
+        "LING 498", "LING 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Linguistics electives",
+          "slot": "Linguistics elective",
+          "credits": 12,
+          "depts": ["LING"]
+        }
+      ],
+      "notes": [
+        "The catalog leaves the remaining courses to your interests and career goals without naming them; LING courses are counted here."
+      ],
+      "minors": [
+        {
+          "id": "ling-minor",
+          "label": "Linguistics",
+          "page": 113,
+          "stated": { "major": 18 },
+          "core": ["LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413"],
+          "electives": [],
+          "notes": [],
+          "known": [
+            "The catalog asks for 18 credits \"consisting of\" these seven courses, but seven courses are 21 credits. Ask the department whether six are enough."
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "Bachelor of Studies in Linguistics",
+      "page": 139,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "major": 48 },
+      "core": [
+        "LING 207", "LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413", "LING 495",
+        "LING 498", "LING 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Linguistics electives",
+          "slot": "Linguistics elective",
+          "credits": 12,
+          "depts": ["LING"]
+        }
+      ],
+      "notes": [
+        "The catalog leaves the remaining courses to your interests and career goals without naming them; LING courses are counted here."
+      ],
+      "minors": [
+        {
+          "id": "ling-minor",
+          "label": "Linguistics",
+          "page": 139,
+          "stated": { "major": 18 },
+          "minGpa": 2,
+          "core": ["LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413"],
+          "electives": [],
+          "notes": [],
+          "known": [
+            "The catalog asks for 18 credits \"consisting of\" these seven courses, but seven courses are 21 credits. Ask the department whether six are enough."
+          ]
+        }
+      ]
+    },
+    "2026-27": {
+      "degree": "Bachelor of Science in Linguistics",
+      "page": 160,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 33, "elective": 21, "major": 54 },
+      "core": [
+        "LING 207", "LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413", "LING 495",
+        "LING 498", "LING 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Linguistics electives",
+          "slot": "Linguistics elective",
+          "credits": 21,
+          "depts": ["LING"]
+        }
+      ],
+      "notes": [
+        "The catalog leaves the remaining courses to your interests and career goals without naming them; LING courses are counted here."
+      ],
+      "minors": [
+        {
+          "id": "ling-minor",
+          "label": "Linguistics",
+          "page": 161,
+          "stated": { "core": 12, "elective": 6, "major": 18 },
+          "minGpa": 2,
+          "core": [],
+          "electives": [
+            {
+              "id": "list",
+              "label": "Linguistics courses",
+              "slot": "Linguistics course",
+              "need": 6,
+              "each": 3,
+              "depts": ["LING"],
+              "courses": [
+                "LING 217", "LING 301", "LING 302", "LING 304", "LING 319", "LING 410", "LING 413", "LING 414"
+              ]
+            }
+          ],
+          "notes": [],
+          "known": [
+            "The catalog's summary gives 4 core and 2 elective courses, but it then says to choose any 6 of the 8 listed without marking which are core."
+          ]
+        }
+      ]
+    }
+  }
+}

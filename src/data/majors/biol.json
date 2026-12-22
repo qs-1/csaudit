@@ -1,0 +1,203 @@
+{
+  "id": "biol",
+  "program": "Biological Sciences",
+  "short": "Biology",
+  "depts": ["BIOL"],
+  "years": {
+    "2026-27": {
+      "degree": "BS Biological Sciences",
+      "page": 224,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 34, "elective": 20, "major": 54 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222", "BIOL 313/MBIO 313", "BIOL 315/MBIO 315",
+        "BIOL 323/ENVR 323/MBIO 323", "BIOL 403", "BIOL 498", "BIOL 499"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biology electives, 200 level or above",
+          "slot": "Biology elective",
+          "credits": 20,
+          "depts": ["BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "also": [{ "label": "Chemistry courses, any level", "credits": 8, "depts": ["CHEM"], "minLevel": 100 }],
+      "notes": [
+        "Students must also take 8 credits of chemistry courses (any level, 100 to 400), chosen with the faculty advisor.",
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Ask the advisor before counting a course with another code.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "known": [
+        "The summary table says 35 core and 19 elective credits, but the course table lists 34 core and 20 elective credits. Both add up to 54."
+      ],
+      "minors": [
+        {
+          "id": "biol-minor",
+          "label": "Biological Sciences",
+          "page": 225,
+          "stated": { "core": 14, "elective": 4, "major": 18 },
+          "minGpa": 2,
+          "core": ["BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Biology electives, 200 level or above",
+              "slot": "Biology elective",
+              "credits": 4,
+              "depts": ["BIOL"],
+              "minLevel": 200
+            }
+          ],
+          "notes": ["Open to students in all disciplines with a CGPA of at least 2.5."]
+        }
+      ]
+    },
+    "2025-26": {
+      "degree": "BS Biological Sciences",
+      "page": 194,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 29, "elective": 19, "major": 48 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222", "BIOL 313", "BIOL 315",
+        "BIOL 323/ENVR 323/MBIO 323", "BIOL 403"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biology electives, 200 level or above",
+          "slot": "Biology elective",
+          "credits": 19,
+          "depts": ["BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "also": [{ "label": "Chemistry courses, any level", "credits": 8, "depts": ["CHEM"], "minLevel": 100 }],
+      "notes": [
+        "Students must also take 8 credits of chemistry courses (any level, 100 to 400), chosen with the faculty advisor.",
+        "Only students with a CGPA of 2.75 or above are eligible for BIOL 498 (internship) or BIOL 499 (research), on the recommendation of the Departmental Committee.",
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Ask the advisor before counting a course with another code.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "biol-minor",
+          "label": "Biological Sciences",
+          "page": 195,
+          "minGpa": 2,
+          "core": ["BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222"],
+          "electives": [
+            {
+              "id": "elec",
+              "label": "Biology electives, 200 level or above",
+              "slot": "Biology elective",
+              "credits": 4,
+              "depts": ["BIOL"],
+              "minLevel": 200
+            }
+          ],
+          "notes": ["Open to students in all disciplines with a CGPA of at least 2.5."]
+        }
+      ]
+    },
+    "2024-25": {
+      "degree": "BS Biological Sciences",
+      "page": 162,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 29, "elective": 19, "major": 48 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222", "BIOL 313", "BIOL 315",
+        "BIOL 323/ENVR 323/MBIO 323", "BIOL 403"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biology electives, 200 level or above",
+          "slot": "Biology elective",
+          "credits": 19,
+          "depts": ["BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "also": [{ "label": "Chemistry courses, any level", "credits": 8, "depts": ["CHEM"], "minLevel": 100 }],
+      "notes": [
+        "Students must also take 8 credits of chemistry courses (any level, 100 to 400), chosen with the faculty advisor.",
+        "Only students with a CGPA of 2.75 or above are eligible for BIOL 498 (internship) or BIOL 499 (research), on the recommendation of the Departmental Committee.",
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Ask the advisor before counting a course with another code.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "biol-minor",
+          "label": "Biological Sciences",
+          "page": 163,
+          "core": ["BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222"],
+          "electives": [
+            {
+              "id": "upper",
+              "label": "Biology courses, 300 or 400 level",
+              "slot": "Biology elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["BIOL"],
+              "minLevel": 300
+            }
+          ],
+          "notes": ["Open to students in Chemistry and Physics with a CGPA of at least 2.5."]
+        }
+      ]
+    },
+    "2023-24": {
+      "degree": "BS Biological Sciences",
+      "page": 196,
+      "total": 124,
+      "minMajor": 2,
+      "stated": { "core": 29, "elective": 19, "major": 48 },
+      "core": [
+        "BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222", "BIOL 313", "BIOL 315",
+        "BIOL 323/ENVR 323/MBIO 323", "BIOL 403"
+      ],
+      "electives": [
+        {
+          "id": "elec",
+          "label": "Biology electives, 200 level or above",
+          "slot": "Biology elective",
+          "credits": 19,
+          "depts": ["BIOL"],
+          "minLevel": 200
+        }
+      ],
+      "also": [{ "label": "Chemistry courses, any level", "credits": 8, "depts": ["CHEM"], "minLevel": 100 }],
+      "notes": [
+        "Students must also take 8 credits of chemistry courses (any level, 100 to 400), chosen with the faculty advisor.",
+        "Only students with a CGPA of 2.75 or above are eligible for BIOL 498 (internship) or BIOL 499 (research), on the recommendation of the Departmental Committee.",
+        "The catalog says electives are courses \"offered by the department\" without naming course codes. Ask the advisor before counting a course with another code.",
+        "A cross-listed course only counts towards the degree when it is taken under the code for your own program."
+      ],
+      "minors": [
+        {
+          "id": "biol-minor",
+          "label": "Biological Sciences",
+          "page": 196,
+          "core": ["BIOL 201/MBIO 201", "BIOL 203/MBIO 203", "BIOL 221", "BIOL 222"],
+          "electives": [
+            {
+              "id": "upper",
+              "label": "Biology courses, 300 or 400 level",
+              "slot": "Biology elective",
+              "need": 3,
+              "each": 3,
+              "depts": ["BIOL"],
+              "minLevel": 300
+            }
+          ],
+          "notes": ["Open to students in Chemistry and Physics with a CGPA of at least 2.5."]
+        }
+      ]
+    }
+  }
+}

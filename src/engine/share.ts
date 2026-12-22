@@ -64,7 +64,7 @@ export function icsFor(secs: Section[], start: Date, weeks: number, label: strin
   const now = new Date();
   const created = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FCCU CS Audit//Planner//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(label)}`,
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FCCU Audit//Planner//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(label)}`,
     'BEGIN:VTIMEZONE', 'TZID:Asia/Karachi', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0500', 'TZOFFSETTO:+0500', 'TZNAME:PKT', 'END:STANDARD', 'END:VTIMEZONE',
   ];
   secs.forEach((s, si) => s.meetings.forEach((m, mi) => {

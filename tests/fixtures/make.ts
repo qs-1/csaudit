@@ -1,5 +1,8 @@
 // Synthetic, anonymised transcripts. No real student data. Shapes follow what the parser expects.
+import { accepts, audit, level } from '../../src/engine/audit';
 import { GP } from '../../src/engine/gpa';
+import { buildPath } from '../../src/engine/path';
+import { DEFAULT_ASSUMPTIONS, type Catalog, type Row } from '../../src/engine/types';
 
 export interface Spec { term: string; code: string; title: string; grade: string | null; att: number; rep?: boolean }
 export type Style = 'chrome' | 'safari' | 'firefox';
@@ -51,4 +54,42 @@ export function paste(specs: Spec[], style: Style = 'chrome'): string {
   }
   out.push(`Undergraduate Institutional Totals 0 ${att} ${ern} ${fmt(pts)} ${fmt(att ? pts / att : 0)}`);
   return out.join('\n');
+}
+
+/** The first `n` terms of a degree, taken exactly as its suggested path has them, with a real course in every open slot. */
+export function followed(cat: Catalog, courses: Record<string, { t: string; cr?: number; pre?: string[][] }>, n = Infinity): Row[] {
+  const info = (c: string) => { const x = courses[c]; return x ? { title: x.t, credits: x.cr ?? 3, pre: x.pre ?? [] } : undefined; };
+  const blank = audit({ rows: [] }, cat, DEFAULT_ASSUMPTIONS);
+  const path = buildPath(blank, cat, { start: `${cat.admits[0]} Fall`, course: info });
+  const taken = new Set(blank.lines.flatMap((l) => (l.slot ? [] : [l.code, ...(l.alts ?? [])])));
+  const pools = new Map(cat.groups.flatMap((g) => (g.kind === 'pool' ? [[g.id, g] as const] : [])));
+  const rows: Row[] = [];
+  const take = (term: string, code: string, title: string, credits: number, lab = false) => {
+    taken.add(code);
+    rows.push({ term, code, title, sec: 'A', grade: 'B', ip: false, rep: false, lab, att: credits, ern: credits, pts: credits * 3 } as Row);
+  };
+  /** A course for an open slot: the one fewest other pools could use, so nothing else goes short. */
+  const fill = (term: string, group: string, credits: number) => {
+    const pool = pools.get(group);
+    if (!pool) return take(term, `FREE ${300 + rows.length}`, 'Free elective', credits);
+    const best = [...new Set([...(pool.courses ?? []), ...(pool.plus ?? []), ...Object.keys(courses)])]
+      .filter((c) => !taken.has(c) && level(c) < 500 && accepts(pool, c) && (pool.creditsNeed !== undefined || (courses[c]?.cr ?? 3) >= credits)
+        && !(pool.distinct && rows.some((r) => r.lab && r.code.split(' ')[0] === c.split(' ')[0])))
+      .map((c) => ({ c, cr: courses[c]?.cr ?? 3, uses: [...pools.values()].filter((g) => accepts(g, c)).length }))
+      .sort((x, y) => x.uses - y.uses || y.cr - x.cr)[0];
+    if (!best) throw new Error(`${cat.id}: nothing left for ${group}`);
+    take(term, best.c, courses[best.c]?.t ?? best.c, best.cr, pool.lab);
+  };
+  for (const t of path.terms.slice(0, n)) for (const i of t.items) {
+    if (i.slot) fill(t.term, i.group, i.credits);
+    else take(t.term, i.code, i.title, i.credits);
+  }
+  // Slots are sized at three credits; courses aren't. What that leaves open is taken in a last term.
+  if (n >= path.terms.length) for (let k = 0; k < 4; k++) {
+    const r = audit({ rows }, cat, DEFAULT_ASSUMPTIONS);
+    if (!r.need) break;
+    for (const l of r.missing) if (l.slot) fill('2035 Summer', l.group, l.credits);
+    if (r.free > 0) fill('2035 Summer', 'free', r.free);
+  }
+  return rows;
 }
