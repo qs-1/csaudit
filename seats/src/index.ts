@@ -282,7 +282,7 @@ async function feedback(req: Request, env: Env) {
   const res = await fetch(env.DISCORD_WEBHOOK, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'CS Audit feedback', allowed_mentions: { parse: [] }, embeds: [{ description: message, color: 0xff8484, fields, timestamp: new Date(now).toISOString() }] }),
+    body: JSON.stringify({ username: 'FCCU Audit feedback', allowed_mentions: { parse: [] }, embeds: [{ description: message, color: 0xff8484, fields, timestamp: new Date(now).toISOString() }] }),
     redirect: 'manual',
     signal: AbortSignal.timeout(8_000),
   }).catch(() => null);
