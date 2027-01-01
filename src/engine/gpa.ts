@@ -153,11 +153,33 @@ export function termCourses(rows: Row[], r: Pick<Result, 'lines' | 'extra' | 're
   return [...out.values()].sort((a, b) => a.code.localeCompare(b.code));
 }
 
+/** A course whose grade is already posted in a term that still has courses in progress. Its grade can't be picked. */
+export interface PostedCourse { code: string; title: string; credits: number; major: boolean; term: string; grade: string; pts: number; retake: boolean }
+
+/** The posted grades of `term`. With the courses in progress they make up the whole term. W, I, P and NP are listed but don't count. */
+export function postedCourses(rows: Row[], term: string, cat: Catalog): PostedCourse[] {
+  return rows
+    .filter((r) => r.term === term && r.code && !r.ip)
+    .map((r) => ({
+      code: r.code, title: r.title, credits: r.att || r.ern, major: isMajor(r.code, cat), term, grade: r.grade, pts: r.pts,
+      retake: rows.some((o) => o.code === r.code && o.rep && o.term !== term),
+    }))
+    .sort((a, b) => a.code.localeCompare(b.code));
+}
+
+/** Whether a posted grade is part of the term GPA. */
+export const inTermGpa = (c: Pick<PostedCourse, 'grade' | 'credits'>) => c.grade in GP && c.credits > 0;
+
+/** `picked` counts the picks alone. `credits` and `termGpa` cover the picks and the term's posted grades. */
 export interface TermProjection { picked: number; credits: number; termGpa: number; cgpa: number; mgpa: number; att: number; qp: number; matt: number; mqp: number }
 
-/** The CGPA if the picked grades come true. A course without a pick leaves things as they are (a retake keeps its old grade). */
-export function projectTerm(s: Stats, courses: TermCourse[], picks: Record<string, string | undefined>): TermProjection {
+/**
+ * The CGPA if the picked grades come true. A course without a pick leaves things as they are (a retake keeps its old grade).
+ * `posted` are the term's grades already in: they count in the term GPA only, because `s` holds them already.
+ */
+export function projectTerm(s: Stats, courses: TermCourse[], picks: Record<string, string | undefined>, posted: PostedCourse[] = []): TermProjection {
   let qp = s.qp, att = s.att, mqp = s.mqp, matt = s.matt, tqp = 0, tcr = 0, picked = 0;
+  for (const c of posted) if (inTermGpa(c)) { tqp += c.pts; tcr += c.credits; }
   for (const c of courses) {
     const g = picks[c.code];
     if (!g || !(g in GP) || c.credits <= 0) continue;
@@ -171,21 +193,37 @@ export function projectTerm(s: Stats, courses: TermCourse[], picks: Record<strin
   return { picked, credits: tcr, termGpa: tcr ? tqp / tcr : 0, cgpa: att ? qp / att : 0, mgpa: matt ? mqp / matt : 0, att, qp, matt, mqp };
 }
 
-export interface TermStep extends TermProjection { term: string; courses: TermCourse[] }
+export interface TermStep extends TermProjection { term: string; courses: TermCourse[]; posted: PostedCourse[] }
 
 /**
  * The courses grouped by term, oldest first, each with its own term GPA and the CGPA after it. A transcript can hold
  * two terms in progress (the current one and the next, once registered), and each term's CGPA counts the picks before it.
+ * `posted` gives the grades already in for a term, as grades come in one course at a time.
  */
-export function projectTerms(s: Stats, courses: TermCourse[], picks: Record<string, string | undefined>): TermStep[] {
+export function projectTerms(s: Stats, courses: TermCourse[], picks: Record<string, string | undefined>, posted: (term: string) => PostedCourse[] = () => []): TermStep[] {
   const terms = sortTerms([...new Set(courses.map((c) => c.term))]);
   const out: TermStep[] = [];
   let base = s;
   for (const term of terms) {
     const these = courses.filter((c) => c.term === term);
-    const p = projectTerm(base, these, picks);
-    out.push({ ...p, term, courses: these });
+    const graded = posted(term);
+    const p = projectTerm(base, these, picks, graded);
+    out.push({ ...p, term, courses: these, posted: graded });
     base = { att: p.att, qp: p.qp, cgpa: p.cgpa, matt: p.matt, mqp: p.mqp, mgpa: p.mgpa };
   }
   return out;
+}
+
+/**
+ * The CGPA line: terms as graded, then the terms with picks. A term graded in part is in `series` with the posted grades
+ * alone, so its own picks take its place there. `partial` is that term: its term GPA isn't final yet.
+ */
+export function projectSeries(series: TermPoint[], steps: TermStep[]): { real: TermPoint[]; ghosts: TermPoint[]; partial?: string } {
+  const last = series[series.length - 1]?.term;
+  const open = steps.find((x) => x.term === last && x.courses.some((c) => c.credits > 0));
+  const real = open?.picked ? series.slice(0, -1) : series;
+  const ghosts = steps
+    .filter((x) => x.picked && !real.some((p) => p.term === x.term))
+    .map((x) => ({ term: x.term, gpa: x.termGpa, cgpa: x.cgpa, credits: x.credits, att: x.credits }));
+  return { real, ghosts, ...(open ? { partial: open.term } : {}) };
 }
