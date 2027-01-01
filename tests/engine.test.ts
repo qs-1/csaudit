@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import catalog from '../src/data/programs/cs-2023-24.json';
 import catalog26 from '../src/data/programs/cs-2026-27.json';
 import { audit, creditChanges, matchSlots } from '../src/engine/audit';
-import { applyRetakes, gradeHint, projectTerm, projectTerms, replacedByIp, retakeOptions, solveTarget, stats, termCourses, termSeries } from '../src/engine/gpa';
+import { applyRetakes, gradeHint, postedCourses, projectSeries, projectTerm, projectTerms, replacedByIp, retakeOptions, solveTarget, stats, termCourses, termSeries } from '../src/engine/gpa';
 import { isScheduleTranscript, linesFromItems, markdownTable, parseTranscript, selfCheck, tableText } from '../src/engine/parse';
 import { autofill, clash, coverage, explainNone, groupByCourse, isLabSection, labCourses, loadOf, roleContext, unfit, zoneFor } from '../src/engine/plan';
 import { notices } from '../src/engine/notices';
@@ -603,6 +603,103 @@ describe('gpa', () => {
     expect(gradeHint(3.7)).toBe('A- or better');
     expect(gradeHint(3.85)).toBe('Between A- and A');
     expect(gradeHint(4)).toBe("Straight A's");
+  });
+});
+
+describe('a term with some grades posted and some still to come', () => {
+  const FALL = '2026 Fall';
+  const posted = (code: string, grade: string, att = 3): Spec => ({ term: FALL, code, title: 'Some Course', grade, att });
+  const pending = (term: string, code: string, att = 3): Spec => ({ term, code, title: 'Some Course', grade: null, att });
+  const look = (specs: Spec[], picks: Record<string, string> = {}) => {
+    const t = parseTranscript(paste(specs));
+    const s = stats(t.rows, cat);
+    const cs = termCourses(t.rows, audit(t, cat, DEFAULT_ASSUMPTIONS), cat);
+    const steps = projectTerms(s, cs, picks, (term) => postedCourses(t.rows, term, cat));
+    const series = termSeries(t.rows);
+    return { s, steps, series, line: projectSeries(series, steps) };
+  };
+  // COMP 311 is graded (B+); COMP 401 (1 cr) and COMP 497A (3 cr) are not.
+  const HALF = [...without(MAIN, 'COMP 311'), posted('COMP 311', 'B+')];
+
+  it('keeps the whole term together: posted grades beside the courses in progress', () => {
+    const { steps } = look(HALF);
+    expect(steps).toHaveLength(1);
+    expect(steps[0]!.term).toBe(FALL);
+    expect(steps[0]!.posted.map((c) => [c.code, c.grade, c.credits])).toEqual([['COMP 311', 'B+', 3]]);
+    expect(codes(steps[0]!.courses)).toEqual(['COMP 401', 'COMP 497A']);
+  });
+  it('counts posted grades once: in the term GPA with the picks, and not again in the CGPA', () => {
+    const none = look(HALF);
+    expect(none.steps[0]!.picked).toBe(0);
+    expect(none.steps[0]!.termGpa).toBeCloseTo(3.3, 9);
+    expect(none.steps[0]!.cgpa).toBeCloseTo(none.s.cgpa, 9);
+    const { s, steps } = look(HALF, { 'COMP 497A': 'C', 'COMP 401': 'A' });
+    expect(steps[0]!.picked).toBe(2);
+    expect(steps[0]!.credits).toBe(7);
+    expect(steps[0]!.termGpa).toBeCloseTo((3.3 * 3 + 2 * 3 + 4) / 7, 9);
+    expect(steps[0]!.cgpa).toBeCloseTo((s.qp + 2 * 3 + 4) / (s.att + 4), 9);
+  });
+  it('lands where the transcript does once the picked grades are posted', () => {
+    const { steps } = look(HALF, { 'COMP 497A': 'B', 'COMP 401': 'A-' });
+    const full = look([...without(HALF, 'COMP 497A', 'COMP 401'), posted('COMP 497A', 'B'), posted('COMP 401', 'A-', 1)]);
+    const end = full.series.at(-1)!;
+    expect(steps[0]!.termGpa).toBeCloseTo(end.gpa, 6);
+    expect(steps[0]!.cgpa).toBeCloseTo(end.cgpa, 6);
+    expect(full.steps).toEqual([]); // fully graded: nothing to pick
+    expect(full.line).toEqual({ real: full.series, ghosts: [] });
+  });
+  it('shows the term once on the line, and moves it with the picks', () => {
+    const none = look(HALF).line;
+    expect(none.partial).toBe(FALL);
+    expect(none.real.at(-1)!.term).toBe(FALL);
+    expect(none.ghosts).toEqual([]);
+    const { steps, line } = look(HALF, { 'COMP 497A': 'C' });
+    expect([...line.real, ...line.ghosts].filter((p) => p.term === FALL)).toHaveLength(1);
+    expect(line.real.at(-1)!.term).toBe('2026 Summer');
+    expect(line.ghosts).toEqual([{ term: FALL, gpa: steps[0]!.termGpa, cgpa: steps[0]!.cgpa, credits: 6, att: 6 }]);
+  });
+  it('a term with nothing posted works as before', () => {
+    const { steps, line, series } = look(MAIN, { 'COMP 311': 'A' });
+    expect(steps[0]!.posted).toEqual([]);
+    expect(steps[0]!.termGpa).toBe(4);
+    expect(line.partial).toBeUndefined();
+    expect(line.real).toEqual(series);
+    expect(line.ghosts.map((p) => p.term)).toEqual([FALL]);
+  });
+  it('lists W, I, P and NP but leaves them out of the term GPA', () => {
+    const { steps } = look([...HALF, posted('HIST 101', 'W', 0), posted('SOCL 102', 'P', 0), posted('HIST 102', 'NP', 0), posted('PSYC 102', 'I', 0)], { 'COMP 497A': 'C' });
+    expect(steps[0]!.posted).toHaveLength(5);
+    expect(steps[0]!.termGpa).toBeCloseTo((3.3 + 2) / 2, 9);
+  });
+  it('a course without credits, posted or pending, does not count or keep the term open', () => {
+    const graded = [...without(MAIN, 'COMP 401', 'COMP 497A', 'COMP 311'), posted('COMP 311', 'B+')];
+    const t = parseTranscript(paste([...graded, posted('CSCS 106', 'A', 0), pending(FALL, 'CSCS 107', 0)]));
+    const s = stats(t.rows, cat);
+    const lab = { code: 'CSCS 107', title: 'Lab', credits: 0, major: true, term: FALL };
+    const steps = projectTerms(s, [lab], { 'CSCS 107': 'A' }, (term) => postedCourses(t.rows, term, cat));
+    expect(steps[0]!.picked).toBe(0);
+    expect(steps[0]!.termGpa).toBeCloseTo(3.3, 9);
+    expect(steps[0]!.cgpa).toBeCloseTo(s.cgpa, 9);
+    expect(projectSeries(termSeries(t.rows), steps).partial).toBeUndefined();
+  });
+  it('a posted retake and a pending one each replace their old grade once', () => {
+    const old = (code: string) => (r: Spec): Spec => (r.code === code ? { ...r, grade: 'D', rep: code === 'CSCS 201' } : r);
+    const base = HALF.map(old('CSCS 201')).map(old('CSCS 203'));
+    const { s, steps } = look([...base, posted('CSCS 201', 'A'), pending(FALL, 'CSCS 203')], { 'CSCS 203': 'B' });
+    expect(steps[0]!.posted.map((c) => [c.code, c.retake])).toEqual([['COMP 311', false], ['CSCS 201', true]]);
+    expect(steps[0]!.termGpa).toBeCloseTo((3.3 + 4 + 3) / 3, 9);
+    expect(steps[0]!.cgpa).toBeCloseTo((s.qp - 3 + 9) / s.att, 9);
+  });
+  it('next term, already registered, starts from this term with its picks', () => {
+    const { s, steps, line } = look([...HALF, pending('2027 Spring', 'COMP 421')], { 'COMP 497A': 'C', 'COMP 421': 'A' });
+    expect(steps.map((x) => [x.term, codes(x.posted), codes(x.courses)])).toEqual([[FALL, ['COMP 311'], ['COMP 401', 'COMP 497A']], ['2027 Spring', [], ['COMP 421']]]);
+    expect(steps[1]!.termGpa).toBe(4);
+    expect(steps[1]!.cgpa).toBeCloseTo((s.qp + 6 + 12) / (s.att + 6), 9);
+    expect(line.ghosts.map((p) => p.term)).toEqual([FALL, '2027 Spring']);
+    // Picks for next term alone leave this term as it stands.
+    const ahead = look([...HALF, pending('2027 Spring', 'COMP 421')], { 'COMP 421': 'A' }).line;
+    expect(ahead.real.at(-1)!.term).toBe(FALL);
+    expect(ahead.ghosts.map((p) => p.term)).toEqual(['2027 Spring']);
   });
 });
 

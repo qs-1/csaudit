@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { ScreenHeader } from '@/app/Shell';
-import { applyRetakes, GP, GRADES, gradeHint, projectTerms, replacedByIp, retakeOptions, shortTerm, solveTarget, termCourses, termLabel, type Stats, type TermCourse, type TermProjection, type TermStep } from '@/engine';
+import { applyRetakes, GP, GRADES, gradeHint, inTermGpa, postedCourses, projectSeries, projectTerms, replacedByIp, retakeOptions, shortTerm, solveTarget, termCourses, termLabel, type PostedCourse, type Stats, type TermCourse, type TermPoint, type TermProjection, type TermStep } from '@/engine';
 import { cn, num, signed } from '@/lib/utils';
 import { useModel, type Model } from '@/state/model';
 import { actions, useStore } from '@/state/store';
@@ -13,12 +13,12 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * The courses in progress, by term (the current one and the next, once registered), and what the picked grades would
- * make of the CGPA. Picks share the store with retakes.
+ * make of the CGPA. Each term also holds the grades it already has. Picks share the store with retakes.
  */
 function useThisTerm(m: Model | null) {
   const picks = useStore((s) => s.retakes);
   const courses = useMemo(() => (m ? termCourses(m.transcript.rows, m.result, m.catalog) : []), [m]);
-  const terms = m ? projectTerms(m.result.stats, courses.filter((c) => c.term), picks) : [];
+  const terms = m ? projectTerms(m.result.stats, courses.filter((c) => c.term), picks, (term) => postedCourses(m.transcript.rows, term, m.catalog)) : [];
   return { courses, terms, picks };
 }
 
@@ -46,14 +46,12 @@ type ThisTermState = ReturnType<typeof useThisTerm>;
 function History({ m, t, className }: { m: Model; t: ThisTermState; className?: string }) {
   const s = m.result.stats;
   // With grades picked for a term in progress, the line goes on dotted: where the CGPA would land after each term.
-  const ghosts = t.terms
-    .filter((x) => x.picked && !m.series.some((p) => p.term === x.term))
-    .map((x) => ({ term: x.term, gpa: x.termGpa, cgpa: x.cgpa, credits: x.credits, att: x.credits }));
-  const real = m.series;
+  const { real, ghosts, partial } = projectSeries(m.series, t.terms);
   const pts = [...real, ...ghosts];
   const [active, setActive] = useState<number | null>(null);
-  const best = real.reduce((a, p) => (p.gpa > (a?.gpa ?? -1) ? p : a), real[0]);
-  const first = real[0];
+  // A term still waiting for grades can't be the best term yet.
+  const best = m.series.filter((p) => p.term !== partial).reduce<TermPoint | undefined>((a, p) => (p.gpa > (a?.gpa ?? -1) ? p : a), undefined);
+  const first = m.series[0];
   const a = active !== null ? pts[active] : null;
   const aGhost = active !== null && active >= real.length;
   const lo = Math.min(m.catalog.minCgpa, ...pts.map((p) => Math.min(p.cgpa, p.gpa))) - 0.2;
@@ -63,14 +61,14 @@ function History({ m, t, className }: { m: Model; t: ThisTermState; className?: 
     <Card className={cn('px-5 pb-5 pt-6 md:px-7 md:pb-7 md:pt-7', className)}>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <p className="text-sm text-fg-3">{a ? `${termLabel(a.term)}${aGhost ? ', with your picks' : ''}` : 'Cumulative GPA'}</p>
+          <p className="text-sm text-fg-3">{a ? `${termLabel(a.term)}${aGhost ? ', with your picks' : a.term === partial ? ', grades so far' : ''}` : 'Cumulative GPA'}</p>
           <p className={cn('display tnum mt-2 text-[48px] leading-none md:text-[56px]', below && !a && 'text-bad')}>
             {a ? num(a.cgpa) : s.att ? num(s.cgpa) : '–'}
           </p>
           <p className="mt-2.5 h-5 text-sm text-fg-3">
             {a ? (
               <>Term <span className="tnum text-fg-2">{num(a.gpa)}</span> over {a.credits} cr</>
-            ) : first && real.length > 1 ? (
+            ) : first && m.series.length > 1 ? (
               <><span className="tnum text-fg-2">{signed(s.cgpa - first.cgpa)}</span> since {termLabel(first.term)}</>
             ) : null}
           </p>
@@ -227,22 +225,38 @@ function Target({ m, t, className }: { m: Model; t: ThisTermState; className?: s
 
 /* ---------- This term: pick the grade you expect in each course, see the GPA it makes ---------- */
 
-/** One card per term in progress: the current term, then the next once registered. The next term's CGPA counts this term's picks. */
+/**
+ * One card per term in progress: the current term, then the next once registered. It lists the whole term: posted grades
+ * are fixed, the rest can be picked. The next term's CGPA counts this term's picks.
+ */
 function ThisTerm({ m, t, step, next, className }: { m: Model; t: ThisTermState; step: TermStep; next: boolean; className?: string }) {
   const s = m.result.stats;
   const label = termLabel(step.term);
+  const graded = step.posted.some(inTermGpa);
+  const open = step.courses.some((c) => c.credits > 0);
+  const list = [...step.posted, ...step.courses].sort((a, b) => a.code.localeCompare(b.code));
   const clear = () => step.courses.forEach((c) => actions.retake(c.code, undefined));
   return (
     <Card className={cn('pb-3', className)}>
       <CardHead
         title={next ? 'Next term' : 'This term'}
-        sub={step.picked ? <>{label} · <button type="button" onClick={clear} className="underline decoration-line underline-offset-4 hover:text-fg">Clear</button></> : `${label}. Pick the grade you expect in each course.`}
-        action={step.picked ? <Projected s={s} p={step} /> : undefined}
+        sub={step.picked ? <>{label} · <button type="button" onClick={clear} className="underline decoration-line underline-offset-4 hover:text-fg">Clear</button></> : open || !graded ? `${label}. Pick the grade you expect in each course${step.posted.length ? ' still to be graded' : ''}.` : label}
+        action={step.picked ? <Projected s={s} p={step} /> : graded ? <SoFar p={step} open={open} /> : undefined}
       />
       <ul className="mt-4">
-        {step.courses.map((c) => <TermRow key={c.code} c={c} pick={t.picks[c.code]} />)}
+        {list.map((c, i) => ('grade' in c ? <PostedRow key={`${c.code}:${i}`} c={c} /> : <TermRow key={c.code} c={c} pick={t.picks[c.code]} />))}
       </ul>
     </Card>
+  );
+}
+
+/** The term GPA from the posted grades alone, before anything is picked. */
+function SoFar({ p, open }: { p: TermProjection; open: boolean }) {
+  return (
+    <div className="text-right">
+      <p className="tnum text-[22px] font-medium leading-7">{num(p.termGpa)}</p>
+      <p className="text-xs text-fg-3">{open ? 'Term so far' : 'Term'}</p>
+    </div>
   );
 }
 
@@ -294,6 +308,24 @@ function TermRow({ c, pick }: { c: TermCourse; pick: string | undefined }) {
           ))}
         </div>
       ) : null}
+    </li>
+  );
+}
+
+/** A course whose grade is posted: the same row, with the grade in place of the choices. */
+function PostedRow({ c }: { c: PostedCourse }) {
+  return (
+    <li className="flex items-center gap-4 border-t border-line px-5 py-4 first:border-t-0 md:gap-6 md:px-6">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-base"><Code className="mr-2">{c.code}</Code>{c.title}</p>
+        <p className="mt-0.5 text-xs text-fg-3">
+          {inTermGpa(c) ? `${c.credits} cr` : c.credits ? `${c.credits} cr, not in the GPA` : 'Not in the GPA'}{c.major ? ' · major' : ''}{c.retake ? ' · retake' : ''}
+        </p>
+      </div>
+      <p className="flex shrink-0 items-baseline gap-2.5">
+        <span className="text-xs text-fg-3">Posted</span>
+        <span className="num min-w-[38px] text-center text-base font-medium">{c.grade}</span>
+      </p>
     </li>
   );
 }
